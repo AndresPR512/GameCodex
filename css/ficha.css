@@ -89,11 +89,56 @@
 }
 .ficha-vacia p { color: var(--color-text-muted); margin: var(--espacio-3) 0 var(--espacio-5); }
 
+/* ---------- Videojuegos similares (HU-11) ---------- */
+.ficha-similares { margin-top: var(--espacio-7); }
+
+.similares-lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espacio-5);
+}
+
+.similar-tarjeta { position: relative; }
+
+.similar-cuerpo { display: flex; flex-direction: column; gap: var(--espacio-3); }
+.similar-cuerpo .etiquetas { margin-bottom: 0; }
+
+.similar-titulo { margin: 0; font-size: var(--text-base); }
+
+/* Todo el cuadro de la tarjeta es clicable gracias al enlace del título */
+.similar-titulo a { color: var(--color-text); }
+.similar-titulo a:hover { text-decoration: none; color: var(--color-secondary); }
+.similar-titulo a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* El foco se marca en toda la tarjeta, no solo en el título */
+.similar-titulo a:focus-visible { outline: none; }
+.similar-tarjeta:focus-within {
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
+}
+
+.similar-tarjeta .ficha-sin-imagen { background: var(--color-surface-2); }
+
+.similares-vacio {
+  grid-column: 1 / -1;
+  padding: var(--espacio-6);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
 /* ---------- Responsivo ---------- */
+@media (min-width: 1400px) {
+  .similares-lista { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 @media (max-width: 900px) {
   .ficha { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .ficha-info { padding: var(--espacio-4); }
   .ficha-volver { display: block; }
+  .similares-lista { grid-template-columns: 1fr; }
 }
