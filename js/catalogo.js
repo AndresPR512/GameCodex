@@ -1,14 +1,22 @@
-// HU-04 — Adrián: catálogo de videojuegos.
+// HU-04 y HU-05 — Adrián: catálogo de videojuegos con buscador por nombre.
 // Dibuja una tarjeta por cada elemento del arreglo "juegos" de js/juegos.js.
 // Cada juego nuevo que se agregue a juegos.js aparece solo.
 // Cada tarjeta enlaza a ficha.html?id=<id> (HU-09).
+// Las tarjetas se crean una sola vez; el buscador solo muestra u oculta las que coinciden.
 
 (function () {
   "use strict";
 
   const lista = document.getElementById("catalogo-lista");
   const contador = document.getElementById("catalogo-contador");
+  const buscador = document.getElementById("catalogo-buscador");
+  const sinResultados = document.getElementById("catalogo-sin-resultados");
+  const sinResultadosTexto = document.getElementById("catalogo-sin-resultados-texto");
+  const botonLimpiar = document.getElementById("catalogo-limpiar");
   if (!lista) return;
+
+  // Una entrada por juego: { juego, tarjeta, nombreNormalizado }
+  const items = [];
 
   // ---------- Utilidades ----------
   // Crea un elemento usando textContent (los datos nunca se insertan como HTML).
@@ -17,6 +25,16 @@
     if (clase) el.className = clase;
     if (texto !== undefined) el.textContent = texto;
     return el;
+  }
+
+  // Minúsculas, sin tildes y sin espacios sobrantes: "  Pokémon " -> "pokemon"
+  function normalizar(texto) {
+    return String(texto)
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
   }
 
   function crearEstrellas(valoracion) {
@@ -73,6 +91,44 @@
     return tarjeta;
   }
 
+  // ---------- Búsqueda (HU-05) ----------
+  // Cuando lleguen los filtros (HU-06 a HU-08), basta con añadir más condiciones aquí.
+  function coincide(item, texto) {
+    return item.nombreNormalizado.includes(texto);
+  }
+
+  function textoContador(visibles, consulta) {
+    if (!consulta) {
+      return items.length === 1 ? "1 videojuego" : items.length + " videojuegos";
+    }
+    const palabra = visibles === 1 ? "resultado" : "resultados";
+    return visibles + " " + palabra + " para «" + consulta + "»";
+  }
+
+  // Muestra u oculta las tarjetas según lo escrito en el buscador
+  function actualizar() {
+    const consulta = buscador ? buscador.value.trim() : "";
+    const texto = normalizar(consulta);
+    let visibles = 0;
+
+    items.forEach(function (item) {
+      const mostrar = !texto || coincide(item, texto);
+      item.tarjeta.classList.toggle("oculto", !mostrar);
+      if (mostrar) visibles++;
+    });
+
+    if (contador) contador.textContent = textoContador(visibles, consulta);
+
+    if (sinResultados) {
+      const vacio = visibles === 0;
+      sinResultados.classList.toggle("oculto", !vacio);
+      if (vacio && sinResultadosTexto) {
+        sinResultadosTexto.textContent =
+          "No encontramos videojuegos que coincidan con «" + consulta + "». Revisa la ortografía o prueba con otro nombre.";
+      }
+    }
+  }
+
   // ---------- Pantalla ----------
   function mostrarMensaje(texto) {
     lista.replaceChildren(crear("p", "catalogo-estado", texto));
@@ -92,13 +148,27 @@
 
     const fragmento = document.createDocumentFragment();
     juegos.forEach(function (juego) {
-      fragmento.appendChild(crearTarjeta(juego));
+      const tarjeta = crearTarjeta(juego);
+      items.push({ juego: juego, tarjeta: tarjeta, nombreNormalizado: normalizar(juego.nombre) });
+      fragmento.appendChild(tarjeta);
     });
     lista.replaceChildren(fragmento);
 
-    if (contador) {
-      contador.textContent = juegos.length === 1 ? "1 videojuego" : juegos.length + " videojuegos";
+    if (buscador) {
+      buscador.addEventListener("input", actualizar);
+      // Evita que Enter recargue la página si algún día el buscador queda dentro de un formulario
+      buscador.addEventListener("keydown", function (evento) {
+        if (evento.key === "Enter") evento.preventDefault();
+      });
     }
+    if (botonLimpiar && buscador) {
+      botonLimpiar.addEventListener("click", function () {
+        buscador.value = "";
+        actualizar();
+        buscador.focus();
+      });
+    }
+    actualizar();
   }
 
   mostrarCatalogo();

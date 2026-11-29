@@ -89,3 +89,31 @@
   text-align: center;
   color: var(--color-text-muted);
 }
+/* ---------- 4. Buscador (HU-05) ---------- */
+.buscador-campo {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+  max-width: 560px;
+}
+
+.buscador-icono {
+  position: absolute;
+  top: 50%;
+  left: var(--espacio-4);
+  width: 1.1rem;
+  height: 1.1rem;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+  transition: color var(--transition);
+}
+.buscador-campo:focus-within .buscador-icono { color: var(--color-secondary); }
+
+/* Deja espacio a la izquierda para la lupa */
+.buscador-campo .buscador { padding-left: calc(var(--espacio-4) + 1.1rem + var(--espacio-3)); }
+.buscador-campo .buscador:hover { background: var(--color-surface-2); }
+
+/* Mensaje sin resultados: botón debajo del texto */
+.catalogo-estado .btn { margin-top: var(--espacio-4); }
+.catalogo-estado p { margin-bottom: 0; }

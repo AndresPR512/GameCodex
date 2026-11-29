@@ -34,8 +34,26 @@
                     <p id="catalogo-contador" aria-live="polite"></p>
                 </div>
 
+                <!-- HU-05: buscador por nombre; catalogo.js filtra las tarjetas mientras se escribe -->
+                <div class="herramientas" role="search">
+                    <div class="buscador-campo">
+                        <label for="catalogo-buscador" class="sr-only">Buscar videojuegos por nombre</label>
+                        <svg class="buscador-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input id="catalogo-buscador" class="buscador" type="search" placeholder="Buscar videojuegos…" autocomplete="off" spellcheck="false">
+                    </div>
+                </div>
+
                 <!-- Tarjetas: catalogo.js dibuja aquí cada videojuego -->
                 <div id="catalogo-lista" class="cuadricula catalogo-lista"></div>
+
+                <!-- HU-05: mensaje cuando la búsqueda no encuentra nada -->
+                <div id="catalogo-sin-resultados" class="catalogo-estado oculto">
+                    <p id="catalogo-sin-resultados-texto"></p>
+                    <button type="button" id="catalogo-limpiar" class="btn btn-secundario">Limpiar búsqueda</button>
+                </div>
             </div>
         </section>
     </main>
