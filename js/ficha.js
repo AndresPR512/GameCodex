@@ -1,6 +1,7 @@
 // HU-09 — Juan: ficha reutilizable de videojuego.
 // Se abre como ficha.html?id=3 y busca ese id en el arreglo "juegos" de js/juegos.js.
 // HU-11 — Juan: sección de videojuegos similares (por géneros compartidos).
+// HU-12 — Juan: botón de favorito (usa js/favoritos.js, que debe cargarse antes).
 
 (function () {
   "use strict";
@@ -190,7 +191,12 @@
     // Información
     const info = crear("div", "ficha-info");
     info.appendChild(crear("span", "ficha-seccion", "Consultar videojuegos"));
-    info.appendChild(crear("h1", null, juego.nombre));
+
+    // Título y botón de favorito (si js/favoritos.js no cargó, la ficha funciona sin el botón)
+    const filaTitulo = crear("div", "ficha-titulo-fila");
+    filaTitulo.appendChild(crear("h1", null, juego.nombre));
+    if (window.Favoritos) filaTitulo.appendChild(window.Favoritos.crearBoton(juego));
+    info.appendChild(filaTitulo);
 
     const valoracion = crear("div", "ficha-valoracion");
     valoracion.appendChild(crearEstrellas(juego.valoracion));
