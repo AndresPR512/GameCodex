@@ -7,20 +7,36 @@
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/menu.css">
-    <!-- Agregar css/favoritos.css cuando se desarrolle esta sección. -->
+    <link rel="stylesheet" href="css/favoritos.css">
     <script src="js/menu.js" defer></script>
-    <!-- Agregar los scripts de esta sección durante su desarrollo. -->
+    <script src="js/juegos.js" defer></script>
+    <script src="js/favoritos.js" defer></script>
+    <script src="js/favoritos-pagina.js" defer></script>
 </head>
 <body data-pagina="favoritos">
     <!-- HU-02: aquí se insertará el menú lateral compartido mediante menu.js. -->
     <nav id="menu-lateral" aria-label="Navegación principal"></nav>
 
-    <main id="contenido-principal">
-        <header>
-            <h1>Favoritos</h1>
-            <p>Lista de videojuegos favoritos (Versión 2).</p>
+    <main id="contenido-principal" class="contenido-principal">
+        <header class="hero favoritos-hero">
+            <div class="contenedor">
+                <span class="favoritos-epica">Consultar videojuegos</span>
+                <h1>Tus videojuegos <span class="texto-degradado">favoritos</span></h1>
+                <p>Los títulos que guardaste para consultarlos rápido. Se conservan en este navegador aunque cierres la página.</p>
+            </div>
         </header>
-        <!-- TODO (HU-12): desarrollar el contenido de esta página. -->
+
+        <section class="seccion" aria-labelledby="titulo-favoritos">
+            <div class="contenedor">
+                <div class="encabezado-seccion">
+                    <h2 id="titulo-favoritos">Videojuegos guardados</h2>
+                    <p id="favoritos-contador" aria-live="polite"></p>
+                </div>
+
+                <!-- HU-12: favoritos-pagina.js dibuja aquí las tarjetas de los juegos guardados. -->
+                <div id="favoritos-lista" class="cuadricula"></div>
+            </div>
+        </section>
     </main>
 
     <!-- Pie de página compartido; se completará junto con HU-02. -->
