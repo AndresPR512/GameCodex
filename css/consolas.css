@@ -1,0 +1,316 @@
+/* ==========================================================================
+   GameCodex — consolas.css (HU-14)
+   Solo estilos propios de la página de consolas y plataformas.
+   Lo común está en base.css. Todos los valores salen de variables.css.
+   Misma línea visual que generos.css.
+   ========================================================================== */
+
+/* ---------- 1. Banner (hero) con brillo animado ---------- */
+.plataformas-hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: var(--borde);
+}
+
+/* Franja de luz que cruza el banner lentamente */
+.plataformas-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    color-mix(in srgb, var(--epic-4) 18%, transparent) 50%,
+    transparent 70%
+  );
+  background-size: 250% 100%;
+  animation: consolas-brillo 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.plataformas-hero .contenedor { position: relative; z-index: 1; }
+
+/* Título: entra desenfocado y con las letras juntas (basado en Animista, focus-in-expand) */
+.plataformas-hero h1 {
+  animation: consolas-titulo-enfoque 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+/* Etiqueta de la épica "Aprender sobre videojuegos" */
+.plataformas-epica {
+  display: inline-block;
+  margin-bottom: var(--espacio-4);
+  padding: var(--espacio-1) var(--espacio-3);
+  border: 1px solid var(--epic-4);
+  border-radius: var(--radius-pill);
+  color: var(--epic-4);
+  font-size: var(--text-xs);
+  font-weight: var(--peso-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- 2. Atajos a cada plataforma ---------- */
+.plataformas-atajos { margin-bottom: var(--espacio-6); }
+
+/* Son enlaces con el aspecto de los chips de base.css */
+.plataformas-atajos .chip {
+  text-decoration: none;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+.plataformas-atajos .chip:hover { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+
+/* ---------- 3. Tarjeta de plataforma ---------- */
+/* Cada tarjeta recibe --acento desde el HTML (una variable de variables.css) */
+.plataforma-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: var(--espacio-6); /* para consolas.html#xbox */
+  /* Entrada escalonada: "backwards" evita que bloquee el hover al terminar */
+  animation: consolas-entrada 0.6s ease backwards;
+}
+.plataforma-card:nth-child(1) { animation-delay: 0s; }
+.plataforma-card:nth-child(2) { animation-delay: 0.1s; }
+.plataforma-card:nth-child(3) { animation-delay: 0.2s; }
+.plataforma-card:nth-child(4) { animation-delay: 0.3s; }
+.plataforma-card:nth-child(5) { animation-delay: 0.4s; }
+
+/* Borde superior con degradado que se desplaza */
+.plataforma-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 3;
+  background: linear-gradient(90deg, var(--acento), var(--color-secondary), var(--epic-4), var(--acento));
+  background-size: 300% 100%;
+  animation: consolas-borde 6s linear infinite;
+}
+
+/* Tarjeta destacada al llegar con #ancla */
+.plataforma-card:target { border-color: var(--acento); box-shadow: var(--shadow); }
+
+/* ---------- 4. Visual de la tarjeta ---------- */
+.plataforma-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--acento), var(--color-surface-2));
+}
+
+/* Icono grande que flota suavemente */
+.plataforma-icono {
+  font-size: 4rem;
+  line-height: 1;
+  animation: consolas-flotar 4s ease-in-out infinite;
+}
+
+/* Portadas de los juegos (consolas.js): ocupan todo el visual, con el mismo tamaño en todas.
+   La nueva entra con un fundido y un zoom lento que se aleja (estilo Steam / Game Pass). */
+.plataforma-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.14);
+  transition: opacity 0.9s ease, transform 0.9s ease, filter var(--transition);
+}
+.plataforma-visual img.activa {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.9s ease, transform 6s linear, filter var(--transition);
+}
+.plataforma-card:hover .plataforma-visual img { filter: saturate(1.25) brightness(1.08); }
+
+/* Foto propia de la plataforma (no es portada de juego): siempre visible */
+.plataforma-visual img.plataforma-foto { opacity: 1; transform: none; }
+
+/* Si hay foto, el título de la tarjeta basta: no se repite el nombre sobre la imagen */
+.plataforma-visual:has(img.plataforma-foto) .plataforma-visual-nombre { display: none; }
+
+/* Nombre del videojuego que se muestra y cantidad de juegos, sobre la portada */
+.plataforma-juego,
+.plataforma-contador {
+  position: absolute;
+  top: var(--espacio-3);
+  z-index: 2;
+  padding: 2px var(--espacio-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--text-xs);
+  font-weight: var(--peso-semibold);
+}
+.plataforma-juego {
+  left: var(--espacio-3);
+  max-width: calc(100% - 7rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.plataforma-juego:empty { display: none; }
+.plataforma-juego.entra { animation: consolas-nombre-entra 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.plataforma-contador { right: var(--espacio-3); }
+
+/* Oscurece la parte baja para que el nombre se lea bien */
+.plataforma-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--color-surface), transparent 60%);
+}
+
+/* Nombre de la plataforma sobre el visual */
+.plataforma-visual-nombre {
+  position: absolute;
+  left: var(--espacio-4);
+  bottom: var(--espacio-3);
+  z-index: 2;
+  font-family: var(--font-title);
+  font-size: var(--text-h3);
+  font-weight: var(--peso-black);
+  color: var(--color-text);
+}
+
+/* Destello diagonal que cruza el visual al pasar el mouse */
+.plataforma-visual::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  z-index: 1;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    color-mix(in srgb, var(--color-text) 28%, transparent),
+    transparent
+  );
+  transform: skewX(-20deg) translateX(0);
+  opacity: 0;
+  pointer-events: none;
+}
+.plataforma-card:hover .plataforma-visual::before { animation: consolas-destello 0.9s ease-out; }
+
+/* ---------- 5. Contenido de la tarjeta ---------- */
+.plataforma-card .tarjeta-cuerpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espacio-3);
+}
+.plataforma-card .tarjeta-cuerpo p { margin: 0; }
+.plataforma-card h3 { color: var(--acento); }
+
+.plataforma-ideal { color: var(--color-text); font-size: var(--text-sm); }
+.plataforma-ideal strong { color: var(--acento); font-weight: var(--peso-semibold); }
+
+/* Subtítulos internos (Características, Ventajas, Juegos) */
+.plataforma-subtitulo {
+  font-family: var(--font-title);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--epic-4);
+}
+
+/* Listas con viñeta personalizada */
+.plataforma-lista { display: grid; gap: var(--espacio-1); padding: 0; list-style: none; font-size: var(--text-sm); }
+.plataforma-lista li { position: relative; padding-left: var(--espacio-4); }
+.plataforma-lista li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--color-secondary);
+}
+/* Las ventajas llevan una marca distinta */
+.plataforma-ventajas li::before { content: "✓"; color: var(--color-success); }
+
+.plataforma-ejemplos,
+.plataforma-catalogo { padding: 0; list-style: none; margin-bottom: 0; }
+.plataforma-catalogo a { color: inherit; }
+.plataforma-catalogo a:hover { color: var(--color-text); text-decoration: underline; }
+
+/* Botón "Ver los N juegos" (aparece cuando hay muchos) */
+.plataforma-mas {
+  align-self: flex-start;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--peso-medio);
+}
+.plataforma-mas:hover { text-decoration: underline; }
+
+/* Aviso cuando la plataforma no tiene juegos en el catálogo */
+.plataforma-nota { color: var(--color-text-muted); font-size: var(--text-sm); }
+
+.plataforma-card .btn { margin-top: auto; }
+
+/* ---------- 6. Cuadrícula ---------- */
+.plataformas-lista { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+
+/* ---------- 7. Animaciones ---------- */
+@keyframes consolas-brillo {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0 0; }
+}
+@keyframes consolas-titulo-enfoque {
+  0% {
+    letter-spacing: -0.5em;
+    filter: blur(12px);
+    opacity: 0;
+  }
+  100% {
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+@keyframes consolas-entrada {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes consolas-borde {
+  to { background-position: 300% 0; }
+}
+@keyframes consolas-flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes consolas-nombre-entra {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes consolas-destello {
+  0% { transform: skewX(-20deg) translateX(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: skewX(-20deg) translateX(520%); opacity: 0; }
+}
+
+/* ---------- 8. Responsivo ---------- */
+@media (max-width: 600px) {
+  .plataformas-lista { grid-template-columns: 1fr; }
+  .plataformas-atajos { margin-bottom: var(--espacio-5); }
+  .plataforma-icono { font-size: 3.2rem; }
+}
+
+/* ---------- 9. Movimiento reducido: sin animaciones ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .plataformas-hero::after,
+  .plataformas-hero h1,
+  .plataforma-card,
+  .plataforma-card::before,
+  .plataforma-icono,
+  .plataforma-juego.entra,
+  .plataforma-card:hover .plataforma-visual::before { animation: none; }
+  .plataforma-visual img,
+  .plataforma-card:hover .plataforma-visual img { transform: none; transition: none; }
+}
