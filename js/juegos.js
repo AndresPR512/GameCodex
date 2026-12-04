@@ -221,6 +221,17 @@ const juegos = [
   },
   {
     id: 21,
+    nombre: "Five Nights at Freddy's 3",
+    anio: 2015,
+    desarrolladora: "Scott Cawthon",
+    genero: ["Terror","Supervivencia","Estrategia"],
+    plataformas: ["PC","Android","iOS","Switch","PlayStation","Xbox"],
+    descripcion: "Sobrevive como guardia nocturno en Fazbear's Fright, una atracción de terror inspirada en las antiguas pizzerías, mientras vigilas las cámaras, reparas sistemas y evitas los ataques de Springtrap.",
+    valoracion: 4.7,
+    imagen: "img/juegos/five-nights-at-freddys-3.jpg"
+  },
+  {
+    id: 22,
     nombre: "Five Nights at Freddy's 4",
     anio: 2015,
     desarrolladora: "Scott Cawthon",
@@ -231,7 +242,62 @@ const juegos = [
     imagen: "img/juegos/five-nights-at-freddys-4.jpg"
   },
   {
-    id: 22,
+    id: 23,
+    nombre: "Five Nights at Freddy's: Sister Location",
+    anio: 2016,
+    desarrolladora: "Scott Cawthon",
+    genero: ["Terror","Supervivencia","Aventura"],
+    plataformas: ["PC","Android","iOS","Switch","PlayStation","Xbox"],
+    descripcion: "Trabaja como técnico nocturno en Circus Baby's Entertainment and Rental, realiza tareas de mantenimiento y descubre los misterios de una instalación subterránea habitada por animatrónicos avanzados.",
+    valoracion: 4.8,
+    imagen: "img/juegos/five-nights-at-freddys-sister-location.jpg"
+  },
+  {
+    id: 24,
+    nombre: "Freddy Fazbear's Pizzeria Simulator",
+    anio: 2017,
+    desarrolladora: "Scott Cawthon",
+    genero: ["Terror","Simulación","Estrategia"],
+    plataformas: ["PC","Android","iOS","Switch","PlayStation","Xbox"],
+    descripcion: "Administra tu propia pizzería de Freddy Fazbear, compra atracciones y organiza el restaurante mientras descubres que las tareas nocturnas esconden peligrosos secretos relacionados con los animatrónicos.",
+    valoracion: 4.8,
+    imagen: "img/juegos/five-nights-at-freddys-pizzeria-simulator.jpg"
+  },
+  {
+    id: 25,
+    nombre: "Ultimate Custom Night",
+    anio: 2018,
+    desarrolladora: "Scott Cawthon",
+    genero: ["Terror","Supervivencia","Estrategia"],
+    plataformas: ["PC","Android","iOS","Switch","PlayStation","Xbox"],
+    descripcion: "Personaliza tu propia noche de terror seleccionando hasta 50 animatrónicos de la saga Five Nights at Freddy's, ajusta sus dificultades y utiliza diferentes sistemas de seguridad para sobrevivir.",
+    valoracion: 4.8,
+    imagen: "img/juegos/five-nights-at-freddys-ultimate-custom-night.jpg"
+  },
+  {
+    id: 26,
+    nombre: "Five Nights at Freddy's: Security Breach",
+    anio: 2021,
+    desarrolladora: "Steel Wool Studios",
+    genero: ["Terror","Supervivencia","Aventura"],
+    plataformas: ["PC","PlayStation","Xbox","Switch"],
+    descripcion: "Acompaña a Gregory mientras intenta sobrevivir durante una noche en el enorme Freddy Fazbear's Mega Pizzaplex, explorando sus instalaciones y evitando animatrónicos peligrosos con la ayuda de Glamrock Freddy.",
+    valoracion: 4.6,
+    imagen: "img/juegos/five-nights-at-freddys-security-breach.jpg"
+  },
+  {
+    id: 27,
+    nombre: "Five Nights at Freddy's: Secret of the Mimic",
+    anio: 2025,
+    desarrolladora: "Steel Wool Studios",
+    genero: ["Terror","Supervivencia","Aventura"],
+    plataformas: ["PC","PlayStation","Xbox","Switch"],
+    descripcion: "Explora el misterioso taller abandonado de Murray's Costume Manor, descubre los secretos de Edwin Murray y escapa del Mimic, un animatrónico capaz de adoptar diferentes apariencias.",
+    valoracion: 4.8,
+    imagen: "img/juegos/five-nights-at-freddys-secret-of-the-mimic.jpg"
+  },
+  {
+    id: 28,
     nombre: "Geometry Dash",
     anio: 2013,
     desarrolladora: "RobTop Games",
@@ -242,7 +308,7 @@ const juegos = [
     imagen: "img/juegos/geometry-dash.jpg"
   },
   {
-    id: 23,
+    id: 29,
     nombre: "Blasphemous",
     anio: 2019,
     desarrolladora: "The Game Kitchen",
@@ -253,7 +319,7 @@ const juegos = [
     imagen: "img/juegos/blasphemous.jpg"
   },
   {
-    id: 24,
+    id: 30,
     nombre: "Vampire Survivors",
     anio: 2022,
     desarrolladora: "poncle",
@@ -264,7 +330,7 @@ const juegos = [
     imagen: "img/juegos/vampire-survivors.jpg"
   },
   {
-    id: 25,
+    id: 31,
     nombre: "Inside",
     anio: 2016,
     desarrolladora: "Playdead",
@@ -275,7 +341,7 @@ const juegos = [
     imagen: "img/juegos/inside.jpg"
   },
   {
-    id: 26,
+    id: 32,
     nombre: "Inscryption",
     anio: 2021,
     desarrolladora: "Daniel Mullins Games",
@@ -286,7 +352,7 @@ const juegos = [
     imagen: "img/juegos/inscryption.jpg"
   },
   {
-    id: 27,
+    id: 33,
     nombre: "Disco Elysium: The Final Cut",
     anio: 2021,
     desarrolladora: "ZA/UM",
@@ -297,7 +363,7 @@ const juegos = [
     imagen: "img/juegos/disco-elysium-the-final-cut.jpg"
   },
   {
-    id: 28,
+    id: 34,
     nombre: "Hotline Miami Collection",
     anio: 2019,
     desarrolladora: "Dennaton Games",
@@ -308,7 +374,7 @@ const juegos = [
     imagen: "img/juegos/hotline-miami-collection.jpg"
   },
   {
-    id: 29,
+    id: 35,
     nombre: "Return of the Obra Dinn",
     anio: 2018,
     desarrolladora: "Lucas Pope",
@@ -319,7 +385,7 @@ const juegos = [
     imagen: "img/juegos/return-of-the-obra-dinn.jpg"
   },
   {
-    id: 30,
+    id: 36,
     nombre: "The Stanley Parable: Ultra Deluxe",
     anio: 2022,
     desarrolladora: "Crows Crows Crows",
@@ -330,7 +396,7 @@ const juegos = [
     imagen: "img/juegos/the-stanley-parable-ultra-deluxe.jpg"
   },
   {
-    id: 31,
+    id: 37,
     nombre: "Papers, Please",
     anio: 2013,
     desarrolladora: "Lucas Pope",
@@ -341,7 +407,7 @@ const juegos = [
     imagen: "img/juegos/papers-please.jpg"
   },
   {
-    id: 32,
+    id: 38,
     nombre: "Slime Rancher",
     anio: 2017,
     desarrolladora: "Monomi Park",
@@ -352,7 +418,7 @@ const juegos = [
     imagen: "img/juegos/slime-rancher.jpg"
   },
   {
-    id: 33,
+    id: 39,
     nombre: "Slime Rancher 2",
     anio: 2022,
     desarrolladora: "Monomi Park",
@@ -363,7 +429,7 @@ const juegos = [
     imagen: "img/juegos/slime-rancher-2.jpg"
   },
   {
-    id: 34,
+    id: 40,
     nombre: "It Takes Two",
     anio: 2021,
     desarrolladora: "Hazelight Studios",
@@ -374,7 +440,7 @@ const juegos = [
     imagen: "img/juegos/it-takes-two.jpg"
   },
   {
-    id: 35,
+    id: 41,
     nombre: "Split Fiction",
     anio: 2025,
     desarrolladora: "Hazelight Studios",
@@ -385,7 +451,7 @@ const juegos = [
     imagen: "img/juegos/split-fiction.jpg"
   },
   {
-    id: 36,
+    id: 42,
     nombre: "PEAK",
     anio: 2025,
     desarrolladora: "Aggro Crab y Landfall",
@@ -396,7 +462,7 @@ const juegos = [
     imagen: "img/juegos/peak.jpg"
   },
   {
-    id: 37,
+    id: 43,
     nombre: "R.E.P.O.",
     anio: 2025,
     desarrolladora: "semiwork",
@@ -407,7 +473,7 @@ const juegos = [
     imagen: "img/juegos/repo.jpg"
   },
   {
-    id: 38,
+    id: 44,
     nombre: "Fall Guys",
     anio: 2020,
     desarrolladora: "Mediatonic",
@@ -418,7 +484,7 @@ const juegos = [
     imagen: "img/juegos/fall-guys.jpg"
   },
   {
-    id: 39,
+    id: 45,
     nombre: "Bloons TD 6",
     anio: 2018,
     desarrolladora: "Ninja Kiwi",
@@ -429,7 +495,7 @@ const juegos = [
     imagen: "img/juegos/bloons-td-6.jpg"
   },
   {
-    id: 40,
+    id: 46,
     nombre: "Super Mario 64",
     anio: 1996,
     desarrolladora: "Nintendo EAD",
@@ -440,7 +506,40 @@ const juegos = [
     imagen: "img/juegos/super-mario-64.jpg"
   },
   {
-    id: 41,
+    id: 47,
+    nombre: "Super Mario Sunshine",
+    anio: 2002,
+    desarrolladora: "Nintendo EAD",
+    genero: ["Plataformas","Aventura"],
+    plataformas: ["GameCube","Switch"],
+    descripcion: "Acompaña a Mario en Isla Delfino, usa el dispositivo acuático F.L.U.D.D. para limpiar la contaminación, recuperar los Soles y descubrir quién está detrás de los problemas de la isla.",
+    valoracion: 4.7,
+    imagen: "img/juegos/super-mario-sunshine.jpg"
+  },
+  {
+    id: 48,
+    nombre: "Super Mario Galaxy",
+    anio: 2007,
+    desarrolladora: "Nintendo EAD Tokyo",
+    genero: ["Plataformas","Aventura"],
+    plataformas: ["Wii","Switch","Switch 2"],
+    descripcion: "Viaja con Mario por galaxias y pequeños planetas con gravedad propia, reúne Superestrellas y recibe la ayuda de Rosalina para rescatar a Peach.",
+    valoracion: 4.9,
+    imagen: "img/juegos/super-mario-galaxy.jpg"
+  },
+  {
+    id: 49,
+    nombre: "Super Mario Galaxy 2",
+    anio: 2010,
+    desarrolladora: "Nintendo EAD Tokyo",
+    genero: ["Plataformas","Aventura"],
+    plataformas: ["Wii","Switch","Switch 2"],
+    descripcion: "Explora nuevas galaxias junto a Yoshi, utiliza diferentes transformaciones y supera desafíos de gravedad mientras recuperas estrellas y enfrentas a Bowser.",
+    valoracion: 4.9,
+    imagen: "img/juegos/super-mario-galaxy-2.jpg"
+  },
+  {
+    id: 50,
     nombre: "Super Mario Odyssey",
     anio: 2017,
     desarrolladora: "Nintendo EPD",
@@ -451,7 +550,18 @@ const juegos = [
     imagen: "img/juegos/super-mario-odyssey.jpg"
   },
   {
-    id: 42,
+    id: 51,
+    nombre: "Super Mario 3D World + Bowser's Fury",
+    anio: 2021,
+    desarrolladora: "Nintendo EPD",
+    genero: ["Plataformas","Aventura","Cooperativo"],
+    plataformas: ["Switch"],
+    descripcion: "Disfruta de la aventura multijugador de Super Mario 3D World y explora el Lago Felino con Bowser Jr. para detener a un gigantesco Bowser furioso.",
+    valoracion: 4.9,
+    imagen: "img/juegos/super-mario-3d-world-bowsers-fury.jpg"
+  },
+  {
+    id: 52,
     nombre: "Super Mario Bros. Wonder",
     anio: 2023,
     desarrolladora: "Nintendo EPD",
@@ -462,7 +572,7 @@ const juegos = [
     imagen: "img/juegos/super-mario-bros-wonder.jpg"
   },
   {
-    id: 43,
+    id: 53,
     nombre: "Super Mario Maker 2",
     anio: 2019,
     desarrolladora: "Nintendo EPD",
@@ -473,7 +583,7 @@ const juegos = [
     imagen: "img/juegos/super-mario-maker-2.jpg"
   },
   {
-    id: 44,
+    id: 54,
     nombre: "Mario Kart 8 Deluxe",
     anio: 2017,
     desarrolladora: "Nintendo EPD",
@@ -484,7 +594,7 @@ const juegos = [
     imagen: "img/juegos/mario-kart-8-deluxe.jpg"
   },
   {
-    id: 45,
+    id: 55,
     nombre: "Mario Kart World",
     anio: 2025,
     desarrolladora: "Nintendo EPD",
@@ -495,7 +605,7 @@ const juegos = [
     imagen: "img/juegos/mario-kart-world.jpg"
   },
   {
-    id: 46,
+    id: 56,
     nombre: "Super Mario Party Jamboree",
     anio: 2024,
     desarrolladora: "Nintendo Cube",
@@ -506,7 +616,7 @@ const juegos = [
     imagen: "img/juegos/super-mario-party-jamboree.jpg"
   },
   {
-    id: 47,
+    id: 57,
     nombre: "Captain Toad: Treasure Tracker",
     anio: 2014,
     desarrolladora: "Nintendo EPD",
@@ -517,18 +627,128 @@ const juegos = [
     imagen: "img/juegos/captain-toad-treasure-tracker.jpg"
   },
   {
-    id: 48,
-    nombre: "The Legend of Zelda: Ocarina of Time (2026)",
-    anio: 2026,
-    desarrolladora: "Nintendo EPD",
-    genero: ["Acción","Aventura"],
-    plataformas: ["Switch 2"],
-    descripcion: "Revive la aventura de Link en Hyrule en una nueva versión de Ocarina of Time creada para Nintendo Switch 2.",
-    valoracion: 4.9,
-    imagen: "img/juegos/the-legend-of-zelda-ocarina-of-time-2026.jpg"
+    id: 58,
+    nombre: "Luigi's Mansion",
+    anio: 2001,
+    desarrolladora: "Nintendo EAD",
+    genero: ["Aventura","Puzles","Acción"],
+    plataformas: ["GameCube","Nintendo 3DS"],
+    descripcion: "Explora una mansión embrujada con Luigi, utiliza la aspiradora Poltergust 3000 para atrapar fantasmas y rescata a Mario en su primera aventura como protagonista.",
+    valoracion: 4.7,
+    imagen: "img/juegos/luigis-mansion.jpg"
   },
   {
-    id: 49,
+    id: 59,
+    nombre: "Luigi's Mansion 2 HD",
+    anio: 2024,
+    desarrolladora: "Tantalus Media;Next Level Games",
+    genero: ["Aventura","Puzles","Acción"],
+    plataformas: ["Switch"],
+    descripcion: "Ayuda a Luigi a recorrer varias mansiones encantadas, capturar fantasmas con la Succionaentes y recuperar los fragmentos de la Luna Oscura en esta remasterización HD.",
+    valoracion: 4.7,
+    imagen: "img/juegos/luigis-mansion-2-hd.jpg"
+  },
+  {
+    id: 60,
+    nombre: "Luigi's Mansion 3",
+    anio: 2019,
+    desarrolladora: "Next Level Games",
+    genero: ["Aventura","Puzles","Acción"],
+    plataformas: ["Switch"],
+    descripcion: "Investiga un hotel embrujado piso por piso con Luigi y Gomiluigi, resuelve acertijos y captura fantasmas para rescatar a sus amigos.",
+    valoracion: 4.9,
+    imagen: "img/juegos/luigis-mansion-3.jpg"
+  },
+  {
+    id: 61,
+    nombre: "Paper Mario: The Origami King",
+    anio: 2020,
+    desarrolladora: "Intelligent Systems",
+    genero: ["Aventura","Rol","Puzles"],
+    plataformas: ["Switch"],
+    descripcion: "Ayuda a Mario y Olivia a liberar el Reino Champiñón de las cintas del rey Olly, resolver acertijos y superar batallas con anillos giratorios.",
+    valoracion: 4.7,
+    imagen: "img/juegos/paper-mario-the-origami-king.jpg"
+  },
+  {
+    id: 62,
+    nombre: "Paper Mario: The Thousand-Year Door (2024)",
+    anio: 2024,
+    desarrolladora: "Intelligent Systems",
+    genero: ["Rol","Aventura","Turnos"],
+    plataformas: ["Switch"],
+    descripcion: "Acompaña a Mario y sus aliados en una aventura de papel por Villa Viciosa para reunir las Gemas Estelares y descubrir el misterio de la Puerta Milenaria en su nueva versión para Switch.",
+    valoracion: 4.9,
+    imagen: "img/juegos/paper-mario-the-thousand-year-door.jpg"
+  },
+  {
+    id: 63,
+    nombre: "Mario & Luigi: Brothership",
+    anio: 2024,
+    desarrolladora: "Acquire;Nintendo",
+    genero: ["Rol","Aventura","Turnos"],
+    plataformas: ["Switch"],
+    descripcion: "Viaja con Mario y Luigi por las islas de Concordia a bordo de la isla Navegante, combina ataques de los hermanos y restablece las conexiones del archipiélago.",
+    valoracion: 4.7,
+    imagen: "img/juegos/mario-&-luigi-brothership.jpg"
+  },
+  {
+    id: 64,
+    nombre: "Donkey Kong Country Returns HD",
+    anio: 2025,
+    desarrolladora: "Forever Entertainment;Retro Studios",
+    genero: ["Plataformas","Acción","Cooperativo"],
+    plataformas: ["Switch"],
+    descripcion: "Recorre junglas, cuevas y templos con Donkey Kong y Diddy Kong para recuperar sus plátanos robados, con gráficos HD y niveles adicionales.",
+    valoracion: 4.7,
+    imagen: "img/juegos/donkey-kong-country-returns-hd.jpg"
+  },
+  {
+    id: 65,
+    nombre: "Donkey Kong Country: Tropical Freeze",
+    anio: 2014,
+    desarrolladora: "Retro Studios",
+    genero: ["Plataformas","Acción","Cooperativo"],
+    plataformas: ["Wii U","Switch"],
+    descripcion: "Recupera la isla de Donkey Kong de los invasores vikingos con la ayuda de Diddy, Dixie y Cranky a través de niveles llenos de obstáculos y secretos.",
+    valoracion: 4.9,
+    imagen: "img/juegos/donkey-kong-country-tropical-freeze.jpg"
+  },
+  {
+    id: 66,
+    nombre: "Donkey Kong Bananza",
+    anio: 2025,
+    desarrolladora: "Nintendo EPD",
+    genero: ["Plataformas","Acción","Aventura"],
+    plataformas: ["Switch 2"],
+    descripcion: "Explora un mundo subterráneo destructible con Donkey Kong y Pauline, rompe el terreno, reúne gemas y transforma tus habilidades para superar obstáculos.",
+    valoracion: 4.9,
+    imagen: "img/juegos/donkey-kong-bananza.jpg"
+  },
+  {
+    id: 67,
+    nombre: "The Legend of Zelda: Ocarina of Time (1998)",
+    anio: 1998,
+    desarrolladora: "Nintendo EAD",
+    genero: ["Acción","Aventura","Puzles"],
+    plataformas: ["Nintendo 64","GameCube","Nintendo 3DS","Switch"],
+    descripcion: "Acompaña a Link a través del tiempo en Hyrule, resuelve templos, aprende melodías con la ocarina y enfrenta a Ganondorf en el clásico de Nintendo 64.",
+    valoracion: 4.9,
+    imagen: "img/juegos/the-legend-of-zelda-ocarina-of-time.jpg"
+  },
+  {
+    id: 68,
+    nombre: "The Legend of Zelda: Majora's Mask",
+    anio: 2000,
+    desarrolladora: "Nintendo EAD",
+    genero: ["Acción","Aventura","Puzles"],
+    plataformas: ["Nintendo 64","GameCube","Nintendo 3DS","Switch"],
+    descripcion: "Vive un ciclo de tres días en Términa, usa máscaras con poderes especiales y evita que la Luna caiga sobre el mundo.",
+    valoracion: 4.9,
+    imagen: "img/juegos/the-legend-of-zelda-majoras-mask.jpg"
+  },
+  {
+    id: 69,
     nombre: "The Legend of Zelda: The Wind Waker",
     anio: 2002,
     desarrolladora: "Nintendo EAD",
@@ -539,7 +759,7 @@ const juegos = [
     imagen: "img/juegos/the-legend-of-zelda-wind-waker.jpg"
   },
   {
-    id: 50,
+    id: 70,
     nombre: "The Legend of Zelda: Twilight Princess",
     anio: 2006,
     desarrolladora: "Nintendo EAD",
@@ -550,7 +770,7 @@ const juegos = [
     imagen: "img/juegos/the-legend-of-zelda-twilight-princess.jpg"
   },
   {
-    id: 51,
+    id: 71,
     nombre: "The Legend of Zelda: Skyward Sword",
     anio: 2011,
     desarrolladora: "Nintendo EAD",
@@ -561,7 +781,7 @@ const juegos = [
     imagen: "img/juegos/the-legend-of-zelda-skyward-sword.jpg"
   },
   {
-    id: 52,
+    id: 72,
     nombre: "The Legend of Zelda: Breath of the Wild",
     anio: 2017,
     desarrolladora: "Nintendo EPD",
@@ -572,7 +792,7 @@ const juegos = [
     imagen: "img/juegos/the-legend-of-zelda-breath-of-the-wild.jpg"
   },
   {
-    id: 53,
+    id: 73,
     nombre: "The Legend of Zelda: Tears of the Kingdom",
     anio: 2023,
     desarrolladora: "Nintendo EPD",
@@ -583,7 +803,84 @@ const juegos = [
     imagen: "img/juegos/the-legend-of-zelda-tears-of-the-kingdom.jpg"
   },
   {
-    id: 54,
+    id: 74,
+    nombre: "The Legend of Zelda: Ocarina of Time (2026)",
+    anio: 2026,
+    desarrolladora: "Nintendo EPD",
+    genero: ["Acción","Aventura"],
+    plataformas: ["Switch 2"],
+    descripcion: "Revive la aventura de Link en Hyrule en una nueva versión de Ocarina of Time creada para Nintendo Switch 2.",
+    valoracion: 4.9,
+    imagen: "img/juegos/the-legend-of-zelda-ocarina-of-time-2026.jpg"
+  },
+  {
+    id: 75,
+    nombre: "Pokémon Sword / Shield",
+    anio: 2019,
+    desarrolladora: "Game Freak",
+    genero: ["Rol","Aventura","Turnos"],
+    plataformas: ["Switch"],
+    descripcion: "Recorre la región de Galar, captura y entrena Pokémon, desafía gimnasios en grandes estadios y descubre el fenómeno Dinamax para convertirte en campeón.",
+    valoracion: 4.6,
+    imagen: "img/juegos/pokemon-sword-shield.jpg"
+  },
+  {
+    id: 76,
+    nombre: "Pokémon Scarlet / Violet",
+    anio: 2022,
+    desarrolladora: "Game Freak",
+    genero: ["Rol","Aventura","Mundo abierto"],
+    plataformas: ["Switch"],
+    descripcion: "Explora libremente la región de Paldea, participa en distintas historias, conoce Pokémon con teracristalización y descubre los secretos del Área Cero.",
+    valoracion: 4.6,
+    imagen: "img/juegos/pokemon-scarlet-violet.jpg"
+  },
+  {
+    id: 77,
+    nombre: "Pokémon Legends: Arceus",
+    anio: 2022,
+    desarrolladora: "Game Freak",
+    genero: ["Rol","Acción","Aventura"],
+    plataformas: ["Switch"],
+    descripcion: "Explora la antigua región de Hisui, investiga Pokémon en su hábitat, completa la primera Pokédex de la región y desentraña los misterios del Monte Corona.",
+    valoracion: 4.9,
+    imagen: "img/juegos/pokemon-legends-arceus.jpg"
+  },
+  {
+    id: 78,
+    nombre: "Pokémon Legends: Z-A",
+    anio: 2025,
+    desarrolladora: "Game Freak",
+    genero: ["Rol","Acción","Aventura"],
+    plataformas: ["Switch","Switch 2"],
+    descripcion: "Explora Ciudad Luminalia durante su transformación urbana, descubre las batallas Pokémon en tiempo real y participa en combates con megaevoluciones.",
+    valoracion: 4.8,
+    imagen: "img/juegos/pokemon-legends-z-a.jpg"
+  },
+  {
+    id: 79,
+    nombre: "Pokémon Pokopia",
+    anio: 2026,
+    desarrolladora: "Koei Tecmo Games;Game Freak;The Pokémon Company",
+    genero: ["Simulación","Construcción","Aventura"],
+    plataformas: ["Switch 2"],
+    descripcion: "Controla a un Ditto con apariencia humana, construye hábitats, cultiva recursos y transforma el entorno para crear un hogar acogedor junto a diversos Pokémon.",
+    valoracion: 4.8,
+    imagen: "img/juegos/pokemon-pokopia.jpg"
+  },
+  {
+    id: 80,
+    nombre: "Metroid Prime Remastered",
+    anio: 2023,
+    desarrolladora: "Retro Studios",
+    genero: ["Acción","Aventura","Exploración","Disparos"],
+    plataformas: ["Switch"],
+    descripcion: "Explora el planeta Tallon IV como Samus Aran, investiga los experimentos de los Piratas Espaciales, descubre nuevas habilidades y enfrenta criaturas peligrosas en esta versión remasterizada del clásico Metroid Prime.",
+    valoracion: 4.9,
+    imagen: "img/juegos/metroid-prime-remastered.jpg"
+  },
+  {
+    id: 81,
     nombre: "Metroid Dread",
     anio: 2021,
     desarrolladora: "MercurySteam;Nintendo EPD",
@@ -594,7 +891,7 @@ const juegos = [
     imagen: "img/juegos/metroid-dread.jpg"
   },
   {
-    id: 55,
+    id: 82,
     nombre: "Metroid Ravenous",
     anio: 2027,
     desarrolladora: "MercurySteam",
@@ -605,7 +902,18 @@ const juegos = [
     imagen: "img/juegos/metroid-ravenous.jpg"
   },
   {
-    id: 56,
+    id: 83,
+    nombre: "Star Fox (2026)",
+    anio: 2026,
+    desarrolladora: "Nintendo",
+    genero: ["Acción","Disparos","Ciencia ficción"],
+    plataformas: ["Switch 2"],
+    descripcion: "Pilota el Arwing de Fox McCloud y combate por el sistema Lylat junto al equipo Star Fox en una reinterpretación cinematográfica de la aventura de Star Fox 64.",
+    valoracion: 4.7,
+    imagen: "img/juegos/star-fox.jpg"
+  },
+  {
+    id: 84,
     nombre: "Super Smash Bros. Ultimate",
     anio: 2018,
     desarrolladora: "Bandai Namco Studios;Sora Ltd.",
@@ -616,7 +924,7 @@ const juegos = [
     imagen: "img/juegos/super-smash-bros-ultimate.jpg"
   },
   {
-    id: 57,
+    id: 85,
     nombre: "Fire Emblem: Three Houses",
     anio: 2019,
     desarrolladora: "Intelligent Systems;Koei Tecmo",
@@ -627,7 +935,7 @@ const juegos = [
     imagen: "img/juegos/fire-emblem-three-houses.jpg"
   },
   {
-    id: 58,
+    id: 86,
     nombre: "Fire Emblem: Fortune's Weave",
     anio: 2026,
     desarrolladora: "Intelligent Systems",
@@ -638,7 +946,7 @@ const juegos = [
     imagen: "img/juegos/fire-emblem-fortunes-weave.jpg"
   },
   {
-    id: 59,
+    id: 87,
     nombre: "Xenoblade Chronicles: Definitive Edition",
     anio: 2020,
     desarrolladora: "Monolith Soft",
@@ -649,7 +957,7 @@ const juegos = [
     imagen: "img/juegos/xenoblade-chronicles-definitive-edition.jpg"
   },
   {
-    id: 60,
+    id: 88,
     nombre: "Xenoblade Chronicles 2",
     anio: 2017,
     desarrolladora: "Monolith Soft",
@@ -660,7 +968,7 @@ const juegos = [
     imagen: "img/juegos/xenoblade-chronicles-2.jpg"
   },
   {
-    id: 61,
+    id: 89,
     nombre: "Xenoblade Chronicles 3",
     anio: 2022,
     desarrolladora: "Monolith Soft",
@@ -671,7 +979,7 @@ const juegos = [
     imagen: "img/juegos/xenoblade-chronicles-3.jpg"
   },
   {
-    id: 62,
+    id: 90,
     nombre: "Xenoblade Chronicles X: Definitive Edition",
     anio: 2025,
     desarrolladora: "Monolith Soft",
@@ -682,7 +990,7 @@ const juegos = [
     imagen: "img/juegos/xenoblade-chronicles-x-definitive-edition.jpg"
   },
   {
-    id: 63,
+    id: 91,
     nombre: "Xenoblade Genesis",
     anio: 2027,
     desarrolladora: "Monolith Soft",
@@ -693,7 +1001,106 @@ const juegos = [
     imagen: "img/juegos/xenoblade-genesis.jpg"
   },
   {
-    id: 64,
+    id: 92,
+    nombre: "Splatoon",
+    anio: 2015,
+    desarrolladora: "Nintendo EAD",
+    genero: ["Acción","Disparos","Multijugador"],
+    plataformas: ["Wii U"],
+    descripcion: "Enfréntate en guerras territoriales con los inkling, cubre escenarios con tinta de tu equipo y alterna entre forma humana y de calamar.",
+    valoracion: 4.7,
+    imagen: "img/juegos/splatoon.jpg"
+  },
+  {
+    id: 93,
+    nombre: "Splatoon 2",
+    anio: 2017,
+    desarrolladora: "Nintendo EPD",
+    genero: ["Acción","Disparos","Multijugador"],
+    plataformas: ["Switch"],
+    descripcion: "Participa en batallas territoriales, domina nuevas armas, colabora en Salmon Run y rescata a los grandes ídolos en el modo historia.",
+    valoracion: 4.8,
+    imagen: "img/juegos/splatoon-2.jpg"
+  },
+  {
+    id: 94,
+    nombre: "Splatoon 3",
+    anio: 2022,
+    desarrolladora: "Nintendo EPD",
+    genero: ["Acción","Disparos","Multijugador"],
+    plataformas: ["Switch"],
+    descripcion: "Participa en combates de tinta en Tintelia, utiliza nuevas armas y movimientos y explora una campaña contra los octarianos en Alterna.",
+    valoracion: 4.8,
+    imagen: "img/juegos/splatoon-3.jpg"
+  },
+  {
+    id: 95,
+    nombre: "Splatoon Raiders",
+    anio: 2026,
+    desarrolladora: "Nintendo",
+    genero: ["Acción","Disparos","Aventura"],
+    plataformas: ["Switch 2"],
+    descripcion: "Embárcate en una aventura centrada en un jugador por las islas Espiral, usa artilugios y armas de tinta, enfrenta hordas de enemigos y busca tesoros.",
+    valoracion: 4.7,
+    imagen: "img/juegos/splatoon-raiders.jpg"
+  },
+  {
+    id: 96,
+    nombre: "Pikmin 1+2",
+    anio: 2023,
+    desarrolladora: "Nintendo EAD",
+    genero: ["Estrategia","Aventura","Puzles"],
+    plataformas: ["Switch"],
+    descripcion: "Disfruta de las dos primeras aventuras de Olimar, organiza pequeños Pikmin para transportar objetos, combatir criaturas y superar obstáculos mientras exploras planetas desconocidos.",
+    valoracion: 4.8,
+    imagen: "img/juegos/pikmin_1_2.jpg"
+  },
+  {
+    id: 97,
+    nombre: "Pikmin 3 Deluxe",
+    anio: 2020,
+    desarrolladora: "Nintendo EAD;Eighting",
+    genero: ["Estrategia","Aventura","Puzles"],
+    plataformas: ["Switch"],
+    descripcion: "Dirige a tres exploradores y a grupos de Pikmin con distintas habilidades para recolectar alimentos, luchar contra criaturas y completar misiones cooperativas.",
+    valoracion: 4.8,
+    imagen: "img/juegos/pikmin_3_deluxe.jpg"
+  },
+  {
+    id: 98,
+    nombre: "Pikmin 4",
+    anio: 2023,
+    desarrolladora: "Nintendo EPD;Eighting",
+    genero: ["Estrategia","Aventura","Puzles"],
+    plataformas: ["Switch"],
+    descripcion: "Personaliza a un miembro del Cuerpo de Rescate, lidera Pikmin y trabaja con el perro Ochin para encontrar náufragos y explorar nuevas zonas.",
+    valoracion: 4.9,
+    imagen: "img/juegos/pikmin_4.jpg"
+  },
+  {
+    id: 99,
+    nombre: "Kirby and the Forgotten Land",
+    anio: 2022,
+    desarrolladora: "HAL Laboratory",
+    genero: ["Plataformas","Aventura","Acción"],
+    plataformas: ["Switch"],
+    descripcion: "Explora un mundo tridimensional abandonado con Kirby, rescata a los Waddle Dees y utiliza habilidades de copia y la transformación transmórfica.",
+    valoracion: 4.9,
+    imagen: "img/juegos/kirby-and-the-forgotten-land.jpg"
+  },
+  {
+    id: 100,
+    nombre: "Kirby and the World Beyond",
+    anio: 2027,
+    desarrolladora: "HAL Laboratory",
+    genero: ["Plataformas","Aventura","Mundo abierto"],
+    plataformas: ["Switch 2"],
+    descripcion: "Acompaña a Kirby y a su nueva aliada Thelecia en una aventura de mundo abierto más allá de una misteriosa muralla que rodea Dream Land.",
+    valoracion: -1,
+    imagen: "img/juegos/kirby-and-the-world-beyond.jpg"
+  },
+  {
+    id: 101,
     nombre: "Animal Crossing: New Horizons",
     anio: 2020,
     desarrolladora: "Nintendo EPD",
@@ -704,7 +1111,7 @@ const juegos = [
     imagen: "img/juegos/animal-crossing-new-horizons.jpg"
   },
   {
-    id: 65,
+    id: 102,
     nombre: "Tomodachi Life: Living the Dream",
     anio: 2026,
     desarrolladora: "Nintendo",
@@ -715,7 +1122,139 @@ const juegos = [
     imagen: "img/juegos/tomodachi-life-living-the-dream.jpg"
   },
   {
-    id: 66,
+    id: 103,
+    nombre: "Monster Hunter: World",
+    anio: 2018,
+    desarrolladora: "Capcom",
+    genero: ["Acción","Rol","Cooperativo"],
+    plataformas: ["PlayStation","Xbox","PC"],
+    descripcion: "Viaja al Nuevo Mundo como cazador, rastrea monstruos gigantes en ecosistemas vivos y recolecta materiales para mejorar equipo y armas.",
+    valoracion: 4.9,
+    imagen: "img/juegos/monster-hunter-world.jpg"
+  },
+  {
+    id: 104,
+    nombre: "Monster Hunter Rise",
+    anio: 2021,
+    desarrolladora: "Capcom",
+    genero: ["Acción","Rol","Cooperativo"],
+    plataformas: ["Switch","PC","PlayStation","Xbox"],
+    descripcion: "Caza monstruos alrededor de la aldea Kamura, desplázate con cordópteros y lucha en equipo para fabricar nuevas armas y armaduras.",
+    valoracion: 4.8,
+    imagen: "img/juegos/monster-hunter-rise.jpg"
+  },
+  {
+    id: 105,
+    nombre: "Monster Hunter Wilds",
+    anio: 2025,
+    desarrolladora: "Capcom",
+    genero: ["Acción","Rol","Cooperativo"],
+    plataformas: ["PC","PlayStation","Xbox","Switch 2"],
+    descripcion: "Explora las Tierras Prohibidas, sigue el rastro de criaturas en ecosistemas cambiantes y participa en cacerías con armas, monturas y aliados.",
+    valoracion: 4.8,
+    imagen: "img/juegos/monster-hunter-wilds.jpg"
+  },
+  {
+    id: 106,
+    nombre: "Bayonetta",
+    anio: 2009,
+    desarrolladora: "PlatinumGames",
+    genero: ["Acción","Aventura"],
+    plataformas: ["PlayStation","Xbox","PC","Wii U","Switch"],
+    descripcion: "Controla a la bruja de Umbra Bayonetta, combina ataques espectaculares y poderes mágicos para luchar contra ángeles mientras recupera sus recuerdos.",
+    valoracion: 4.8,
+    imagen: "img/juegos/bayonetta.jpg"
+  },
+  {
+    id: 107,
+    nombre: "Bayonetta 2",
+    anio: 2014,
+    desarrolladora: "PlatinumGames",
+    genero: ["Acción","Aventura"],
+    plataformas: ["Wii U","Switch"],
+    descripcion: "Acompaña a Bayonetta en un viaje al infierno para rescatar a Jeanne y enfrenta enemigos sobrenaturales con nuevas armas y combos.",
+    valoracion: 4.9,
+    imagen: "img/juegos/bayonetta-2.jpg"
+  },
+  {
+    id: 108,
+    nombre: "Bayonetta 3",
+    anio: 2022,
+    desarrolladora: "PlatinumGames",
+    genero: ["Acción","Aventura"],
+    plataformas: ["Switch"],
+    descripcion: "Combate amenazas que ponen en peligro diferentes universos junto a Bayonetta, usa invocaciones demoníacas y descubre nuevas versiones de la bruja.",
+    valoracion: 4.8,
+    imagen: "img/juegos/bayonetta-3.jpg"
+  },
+  {
+    id: 109,
+    nombre: "Kingdom Hearts",
+    anio: 2002,
+    desarrolladora: "Square",
+    genero: ["Rol","Acción","Aventura"],
+    plataformas: ["PlayStation","Xbox","PC","Switch"],
+    descripcion: "Acompaña a Sora, Donald y Goofy por mundos de Disney, combate a los sincorazón y usa la Llave Espada para buscar a sus amigos.",
+    valoracion: 4.9,
+    imagen: "img/juegos/kingdom-hearts.jpg"
+  },
+  {
+    id: 110,
+    nombre: "Kingdom Hearts II",
+    anio: 2005,
+    desarrolladora: "Square Enix",
+    genero: ["Rol","Acción","Aventura"],
+    plataformas: ["PlayStation","Xbox","PC","Switch"],
+    descripcion: "Continúa la aventura de Sora, Donald y Goofy por mundos de Disney mientras enfrentas a la Organización XIII y descubres el poder de la Llave Espada.",
+    valoracion: 4.9,
+    imagen: "img/juegos/kingdom-hearts-2.jpg"
+  },
+  {
+    id: 111,
+    nombre: "Kingdom Hearts III",
+    anio: 2019,
+    desarrolladora: "Square Enix",
+    genero: ["Rol","Acción","Aventura"],
+    plataformas: ["PlayStation","Xbox","PC","Switch"],
+    descripcion: "Viaja con Sora, Donald y Goofy por nuevos mundos de Disney y Pixar para enfrentar al maestro Xehanort y cerrar la saga del Buscador de la Oscuridad.",
+    valoracion: 4.8,
+    imagen: "img/juegos/kingdom-hearts-3.jpg"
+  },
+  {
+    id: 112,
+    nombre: "Kingdom Hearts HD 1.5 + 2.5 ReMIX",
+    anio: 2017,
+    desarrolladora: "Square Enix",
+    genero: ["Rol","Acción","Aventura"],
+    plataformas: ["PlayStation","Xbox","PC","Switch"],
+    descripcion: "Revive seis experiencias de la saga Kingdom Hearts en una colección remasterizada que reúne entregas principales, precuelas y escenas cinematográficas.",
+    valoracion: 4.9,
+    imagen: "img/juegos/kingdom-hearts-hd-1.5+2.5-remix.jpg"
+  },
+  {
+    id: 113,
+    nombre: "Kingdom Hearts Birth by Sleep",
+    anio: 2010,
+    desarrolladora: "Square Enix",
+    genero: ["Rol","Acción","Aventura"],
+    plataformas: ["PSP","PlayStation","Xbox","PC","Switch"],
+    descripcion: "Conoce las historias entrelazadas de Terra, Aqua y Ventus antes de los acontecimientos del primer Kingdom Hearts, con estilos de combate diferentes.",
+    valoracion: 4.8,
+    imagen: "img/juegos/kingdom-hearts-birth-by-sleep.jpg"
+  },
+  {
+    id: 114,
+    nombre: "Kingdom Hearts 3D: Dream Drop Distance",
+    anio: 2012,
+    desarrolladora: "Square Enix",
+    genero: ["Rol","Acción","Aventura"],
+    plataformas: ["Nintendo 3DS","PlayStation","Xbox","PC","Switch"],
+    descripcion: "Acompaña a Sora y Riku durante su examen de Maestría de la Llave Espada, explora mundos dormidos y combate junto a los Atrapasueños.",
+    valoracion: 4.7,
+    imagen: "img/juegos/kingdom-hearts-dream-drop-distance.jpg"
+  },
+  {
+    id: 115,
     nombre: "God of War III",
     anio: 2010,
     desarrolladora: "Santa Monica Studio",
@@ -726,7 +1265,7 @@ const juegos = [
     imagen: "img/juegos/god-of-war-3.jpg"
   },
   {
-    id: 67,
+    id: 116,
     nombre: "God of War (2018)",
     anio: 2018,
     desarrolladora: "Santa Monica Studio",
@@ -737,7 +1276,7 @@ const juegos = [
     imagen: "img/juegos/god-of-war-4.jpg"
   },
   {
-    id: 68,
+    id: 117,
     nombre: "God of War Ragnarök",
     anio: 2022,
     desarrolladora: "Santa Monica Studio",
@@ -748,7 +1287,7 @@ const juegos = [
     imagen: "img/juegos/god-of-war-ragnarok.jpg"
   },
   {
-    id: 69,
+    id: 118,
     nombre: "God of War Laufey",
     anio: 2027,
     desarrolladora: "Santa Monica Studio",
@@ -759,7 +1298,7 @@ const juegos = [
     imagen: "img/juegos/god-of-war-laufey.jpg"
   },
   {
-    id: 70,
+    id: 119,
     nombre: "The Last of Us Part I",
     anio: 2022,
     desarrolladora: "Naughty Dog",
@@ -770,7 +1309,7 @@ const juegos = [
     imagen: "img/juegos/the-last-of-us-part-i.jpg"
   },
   {
-    id: 71,
+    id: 120,
     nombre: "The Last of Us Part II",
     anio: 2020,
     desarrolladora: "Naughty Dog",
@@ -781,7 +1320,7 @@ const juegos = [
     imagen: "img/juegos/the-last-of-us-part-ii.jpg"
   },
   {
-    id: 72,
+    id: 121,
     nombre: "Astro Bot",
     anio: 2024,
     desarrolladora: "Team Asobi",
@@ -792,7 +1331,7 @@ const juegos = [
     imagen: "img/juegos/astrobot.jpg"
   },
   {
-    id: 73,
+    id: 122,
     nombre: "Marvel's Spider-Man",
     anio: 2018,
     desarrolladora: "Insomniac Games",
@@ -803,7 +1342,7 @@ const juegos = [
     imagen: "img/juegos/marvel-spider-man.jpg"
   },
   {
-    id: 74,
+    id: 123,
     nombre: "Marvel's Spider-Man: Miles Morales",
     anio: 2020,
     desarrolladora: "Insomniac Games",
@@ -814,7 +1353,7 @@ const juegos = [
     imagen: "img/juegos/marvel-spider-man-miles-morales.jpg"
   },
   {
-    id: 75,
+    id: 124,
     nombre: "Marvel's Spider-Man 2",
     anio: 2023,
     desarrolladora: "Insomniac Games",
@@ -825,62 +1364,7 @@ const juegos = [
     imagen: "img/juegos/marvel-spider-man-2.jpg"
   },
   {
-    id: 76,
-    nombre: "Horizon Forbidden West",
-    anio: 2022,
-    desarrolladora: "Guerrilla Games",
-    genero: ["Acción","Rol","Mundo abierto"],
-    plataformas: ["PlayStation","PC"],
-    descripcion: "Explora nuevas tierras con Aloy para detener una amenaza que pone en peligro la vida del planeta.",
-    valoracion: 4.8,
-    imagen: "img/juegos/horizon-forbidden-west.jpg"
-  },
-  {
-    id: 77,
-    nombre: "Ghost of Tsushima",
-    anio: 2020,
-    desarrolladora: "Sucker Punch Productions",
-    genero: ["Acción","Aventura","Mundo abierto"],
-    plataformas: ["PlayStation","PC"],
-    descripcion: "Defiende la isla de Tsushima como Jin Sakai y adapta tus técnicas a la invasión mongola.",
-    valoracion: 4.8,
-    imagen: "img/juegos/ghost-of-tsushima.jpg"
-  },
-  {
-    id: 78,
-    nombre: "Ghost of Yōtei",
-    anio: 2025,
-    desarrolladora: "Sucker Punch Productions",
-    genero: ["Acción","Aventura","Mundo abierto"],
-    plataformas: ["PlayStation"],
-    descripcion: "Acompaña a Atsu en una aventura de venganza ambientada en las tierras próximas al monte Yōtei.",
-    valoracion: 4.8,
-    imagen: "img/juegos/ghost-of-yotei.jpg"
-  },
-  {
-    id: 79,
-    nombre: "Ratchet & Clank: Rift Apart",
-    anio: 2021,
-    desarrolladora: "Insomniac Games",
-    genero: ["Acción","Plataformas","Aventura"],
-    plataformas: ["PlayStation","PC"],
-    descripcion: "Salta entre dimensiones con Ratchet, Clank y Rivet para impedir los planes de un emperador robótico.",
-    valoracion: 4.7,
-    imagen: "img/juegos/ratchet-&-clank-rift-apart.jpg"
-  },
-  {
-    id: 80,
-    nombre: "Gran Turismo 7",
-    anio: 2022,
-    desarrolladora: "Polyphony Digital",
-    genero: ["Carreras","Simulación","Deportes"],
-    plataformas: ["PlayStation"],
-    descripcion: "Colecciona automóviles y compite en circuitos de todo el mundo con conducción realista.",
-    valoracion: 4.7,
-    imagen: "img/juegos/gran-turismo-7.jpg"
-  },
-  {
-    id: 81,
+    id: 125,
     nombre: "Marvel's Wolverine",
     anio: 2026,
     desarrolladora: "Insomniac Games",
@@ -891,7 +1375,194 @@ const juegos = [
     imagen: "img/juegos/marvel-wolverine.jpg"
   },
   {
-    id: 82,
+    id: 126,
+    nombre: "Horizon Forbidden West",
+    anio: 2022,
+    desarrolladora: "Guerrilla Games",
+    genero: ["Acción","Rol","Mundo abierto"],
+    plataformas: ["PlayStation","PC"],
+    descripcion: "Explora nuevas tierras con Aloy para detener una amenaza que pone en peligro la vida del planeta.",
+    valoracion: 4.8,
+    imagen: "img/juegos/horizon-forbidden-west.jpg"
+  },
+  {
+    id: 127,
+    nombre: "Ghost of Tsushima",
+    anio: 2020,
+    desarrolladora: "Sucker Punch Productions",
+    genero: ["Acción","Aventura","Mundo abierto"],
+    plataformas: ["PlayStation","PC"],
+    descripcion: "Defiende la isla de Tsushima como Jin Sakai y adapta tus técnicas a la invasión mongola.",
+    valoracion: 4.8,
+    imagen: "img/juegos/ghost-of-tsushima.jpg"
+  },
+  {
+    id: 128,
+    nombre: "Ghost of Yōtei",
+    anio: 2025,
+    desarrolladora: "Sucker Punch Productions",
+    genero: ["Acción","Aventura","Mundo abierto"],
+    plataformas: ["PlayStation"],
+    descripcion: "Acompaña a Atsu en una aventura de venganza ambientada en las tierras próximas al monte Yōtei.",
+    valoracion: 4.8,
+    imagen: "img/juegos/ghost-of-yotei.jpg"
+  },
+  {
+    id: 129,
+    nombre: "Stellar Blade",
+    anio: 2024,
+    desarrolladora: "SHIFT UP",
+    genero: ["Acción","Aventura"],
+    plataformas: ["PlayStation","PC","Switch 2"],
+    descripcion: "Acompaña a EVE en una Tierra posapocalíptica, enfrenta a los Naytibos y descubre los secretos de la humanidad mediante combates ágiles y exploración.",
+    valoracion: 4.8,
+    imagen: "img/juegos/stellar-blade.jpg"
+  },
+  {
+    id: 130,
+    nombre: "Metal Gear Solid",
+    anio: 1998,
+    desarrolladora: "Konami Computer Entertainment Japan",
+    genero: ["Acción","Sigilo","Aventura"],
+    plataformas: ["PlayStation","PC","Switch","Xbox"],
+    descripcion: "Infiltra la base de Shadow Moses como Solid Snake para detener una amenaza nuclear, evitando a los guardias y descubriendo conspiraciones militares.",
+    valoracion: 4.9,
+    imagen: "img/juegos/metal-gear-solid.jpg"
+  },
+  {
+    id: 131,
+    nombre: "Metal Gear Solid 2: Sons of Liberty",
+    anio: 2001,
+    desarrolladora: "Konami Computer Entertainment Japan",
+    genero: ["Acción","Sigilo","Aventura"],
+    plataformas: ["PlayStation","Xbox","PC","Switch"],
+    descripcion: "Investiga un incidente en un petrolero y una instalación marítima mientras controlas a Snake y Raiden en una historia de espionaje y manipulación de la información.",
+    valoracion: 4.9,
+    imagen: "img/juegos/metal-gear-solid-2.jpg"
+  },
+  {
+    id: 132,
+    nombre: "Metal Gear Solid 3: Snake Eater",
+    anio: 2004,
+    desarrolladora: "Konami Computer Entertainment Japan",
+    genero: ["Acción","Sigilo","Supervivencia"],
+    plataformas: ["PlayStation","Xbox","PC","Switch"],
+    descripcion: "Viaja a una selva soviética durante la Guerra Fría como Naked Snake, camúflate, consigue provisiones y enfrenta a la unidad Cobra para cumplir una misión crucial.",
+    valoracion: 4.9,
+    imagen: "img/juegos/metal-gear-solid-3.jpg"
+  },
+  {
+    id: 133,
+    nombre: "Metal Gear Solid 4: Guns of the Patriots",
+    anio: 2008,
+    desarrolladora: "Kojima Productions",
+    genero: ["Acción","Sigilo","Aventura"],
+    plataformas: ["PlayStation","Xbox","PC","Switch","Switch 2"],
+    descripcion: "Acompaña a un envejecido Solid Snake en un mundo dominado por compañías militares privadas y tecnología de control del campo de batalla.",
+    valoracion: 4.9,
+    imagen: "img/juegos/metal-gear-solid-4.jpg"
+  },
+  {
+    id: 134,
+    nombre: "Metal Gear Solid V: The Phantom Pain",
+    anio: 2015,
+    desarrolladora: "Kojima Productions",
+    genero: ["Acción","Sigilo","Mundo abierto"],
+    plataformas: ["PlayStation","Xbox","PC"],
+    descripcion: "Dirige a Venom Snake en misiones de infiltración abiertas durante los años ochenta, administra Mother Base y desarrolla nuevas tácticas y equipo.",
+    valoracion: 4.9,
+    imagen: "img/juegos/metal-gear-solid-5.jpg"
+  },
+  {
+    id: 135,
+    nombre: "Metal Gear Rising: Revengeance",
+    anio: 2013,
+    desarrolladora: "PlatinumGames",
+    genero: ["Acción","Hack and slash","Ciencia ficción"],
+    plataformas: ["PlayStation","Xbox","PC"],
+    descripcion: "Controla al cíborg Raiden y usa su espada de alta frecuencia para enfrentarte a poderosos enemigos en combates veloces y espectaculares.",
+    valoracion: 4.8,
+    imagen: "img/juegos/metal-gear-rising-revengeance.jpg"
+  },
+  {
+    id: 136,
+    nombre: "Metal Gear Solid Delta: Snake Eater",
+    anio: 2025,
+    desarrolladora: "Konami Digital Entertainment",
+    genero: ["Acción","Sigilo","Supervivencia"],
+    plataformas: ["PlayStation","Xbox","PC"],
+    descripcion: "Revive la misión de Naked Snake durante la Guerra Fría en una nueva versión de Snake Eater con gráficos modernos y mecánicas de infiltración actualizadas.",
+    valoracion: 4.8,
+    imagen: "img/juegos/metal-gear-solid-delta.jpg"
+  },
+  {
+    id: 137,
+    nombre: "Death Stranding",
+    anio: 2019,
+    desarrolladora: "Kojima Productions",
+    genero: ["Acción","Aventura","Mundo abierto"],
+    plataformas: ["PlayStation","PC","Xbox"],
+    descripcion: "Controla a Sam Porter Bridges y conecta asentamientos de una Norteamérica fragmentada mientras transportas suministros y evitas amenazas sobrenaturales.",
+    valoracion: 4.8,
+    imagen: "img/juegos/death-stranding.jpg"
+  },
+  {
+    id: 138,
+    nombre: "Death Stranding 2: On the Beach",
+    anio: 2025,
+    desarrolladora: "Kojima Productions",
+    genero: ["Acción","Aventura","Mundo abierto"],
+    plataformas: ["PlayStation","PC"],
+    descripcion: "Acompaña a Sam en un nuevo viaje para conectar comunidades más allá de las Ciudades Unidas de América, recorriendo paisajes cambiantes y enfrentando nuevos peligros.",
+    valoracion: 4.9,
+    imagen: "img/juegos/death-stranding-2-on-the-beach.jpg"
+  },
+  {
+    id: 139,
+    nombre: "Alan Wake 2",
+    anio: 2023,
+    desarrolladora: "Remedy Entertainment",
+    genero: ["Terror","Supervivencia","Aventura"],
+    plataformas: ["PC","PlayStation","Xbox"],
+    descripcion: "Investiga crímenes sobrenaturales como Saga Anderson y acompaña al escritor Alan Wake mientras intenta escapar de un lugar dominado por la oscuridad.",
+    valoracion: 4.9,
+    imagen: "img/juegos/alan-wake-2.jpg"
+  },
+  {
+    id: 140,
+    nombre: "Ratchet & Clank: Rift Apart",
+    anio: 2021,
+    desarrolladora: "Insomniac Games",
+    genero: ["Acción","Plataformas","Aventura"],
+    plataformas: ["PlayStation","PC"],
+    descripcion: "Salta entre dimensiones con Ratchet, Clank y Rivet para impedir los planes de un emperador robótico.",
+    valoracion: 4.7,
+    imagen: "img/juegos/ratchet-&-clank-rift-apart.jpg"
+  },
+  {
+    id: 141,
+    nombre: "Gran Turismo 7",
+    anio: 2022,
+    desarrolladora: "Polyphony Digital",
+    genero: ["Carreras","Simulación","Deportes"],
+    plataformas: ["PlayStation"],
+    descripcion: "Colecciona automóviles y compite en circuitos de todo el mundo con conducción realista.",
+    valoracion: 4.7,
+    imagen: "img/juegos/gran-turismo-7.jpg"
+  },
+  {
+    id: 142,
+    nombre: "Forza Horizon 6",
+    anio: 2026,
+    desarrolladora: "Playground Games",
+    genero: ["Carreras","Mundo abierto","Simulación"],
+    plataformas: ["Xbox","PC"],
+    descripcion: "Explora paisajes de Japón en un festival automovilístico de mundo abierto, colecciona vehículos y participa en carreras y desafíos por diferentes regiones.",
+    valoracion: 4.8,
+    imagen: "img/juegos/forza-horizon-6.jpg"
+  },
+  {
+    id: 143,
     nombre: "Bloodborne",
     anio: 2015,
     desarrolladora: "FromSoftware",
@@ -902,7 +1573,29 @@ const juegos = [
     imagen: "img/juegos/bloodborne.jpg"
   },
   {
-    id: 83,
+    id: 144,
+    nombre: "Dark Souls III",
+    anio: 2016,
+    desarrolladora: "FromSoftware",
+    genero: ["Rol","Acción","Fantasía oscura"],
+    plataformas: ["PC","PlayStation","Xbox"],
+    descripcion: "Explora el reino de Lothric, enfrenta enemigos formidables y decide el destino de la Primera Llama en un desafiante juego de rol y acción.",
+    valoracion: 4.9,
+    imagen: "img/juegos/dark-souls-3.jpg"
+  },
+  {
+    id: 145,
+    nombre: "Elden Ring",
+    anio: 2022,
+    desarrolladora: "FromSoftware",
+    genero: ["Rol","Acción","Mundo abierto"],
+    plataformas: ["PC","PlayStation","Xbox","Switch 2"],
+    descripcion: "Recorre las Tierras Intermedias como un Sinluz, derrota semidioses y descubre secretos para convertirte en señor del Círculo de Elden.",
+    valoracion: 4.9,
+    imagen: "img/juegos/elden-ring.jpg"
+  },
+  {
+    id: 146,
     nombre: "Sackboy: A Big Adventure",
     anio: 2020,
     desarrolladora: "Sumo Digital",
@@ -913,7 +1606,18 @@ const juegos = [
     imagen: "img/juegos/sackboy-a-big-adventure.jpg"
   },
   {
-    id: 84,
+    id: 147,
+    nombre: "Baldur's Gate 3",
+    anio: 2023,
+    desarrolladora: "Larian Studios",
+    genero: ["Rol","Turnos","Fantasía","Cooperativo"],
+    plataformas: ["PC","PlayStation","Xbox"],
+    descripcion: "Crea a tu aventurero, viaja por los Reinos Olvidados y toma decisiones que transforman una historia de magia, parásitos y poder basada en Dungeons & Dragons.",
+    valoracion: 4.9,
+    imagen: "img/juegos/baldurs-gate-3.jpg"
+  },
+  {
+    id: 148,
     nombre: "Detroit: Become Human",
     anio: 2018,
     desarrolladora: "Quantic Dream",
@@ -924,7 +1628,7 @@ const juegos = [
     imagen: "img/juegos/detroit-become-human.jpg"
   },
   {
-    id: 85,
+    id: 149,
     nombre: "Final Fantasy VII Remake",
     anio: 2020,
     desarrolladora: "Square Enix",
@@ -935,7 +1639,7 @@ const juegos = [
     imagen: "img/juegos/final-fantasy-vii-remake.jpg"
   },
   {
-    id: 86,
+    id: 150,
     nombre: "Final Fantasy VII Rebirth",
     anio: 2024,
     desarrolladora: "Square Enix",
@@ -946,7 +1650,7 @@ const juegos = [
     imagen: "img/juegos/final-fantasy-vii-rebirth.jpg"
   },
   {
-    id: 87,
+    id: 151,
     nombre: "Final Fantasy VII Revelation",
     anio: 2027,
     desarrolladora: "Square Enix",
@@ -957,7 +1661,7 @@ const juegos = [
     imagen: "img/juegos/final-fantasy-vii-revelation.jpg"
   },
   {
-    id: 88,
+    id: 152,
     nombre: "Final Fantasy XVI",
     anio: 2023,
     desarrolladora: "Square Enix",
@@ -968,7 +1672,29 @@ const juegos = [
     imagen: "img/juegos/final-fantasy-xvi.jpg"
   },
   {
-    id: 89,
+    id: 153,
+    nombre: "Persona 5 Royal",
+    anio: 2019,
+    desarrolladora: "P-Studio;Atlus",
+    genero: ["Rol","Turnos","Social"],
+    plataformas: ["PlayStation","PC","Switch","Xbox"],
+    descripcion: "Vive la doble vida de un estudiante en Tokio y un Ladrón Fantasma, fortalece vínculos y cambia los corazones de adultos corruptos.",
+    valoracion: 4.9,
+    imagen: "img/juegos/persona-5-royal.jpg"
+  },
+  {
+    id: 154,
+    nombre: "Persona 3 Reload",
+    anio: 2024,
+    desarrolladora: "P-Studio;Atlus",
+    genero: ["Rol","Turnos","Social"],
+    plataformas: ["PC","PlayStation","Xbox","Switch 2"],
+    descripcion: "Únete al grupo SEES, investiga la Hora Oscura y combate sombras en el Tártaro mientras desarrollas amistades y equilibras tu vida escolar.",
+    valoracion: 4.9,
+    imagen: "img/juegos/persona-3-reload.jpg"
+  },
+  {
+    id: 155,
     nombre: "Grand Theft Auto: Vice City",
     anio: 2002,
     desarrolladora: "Rockstar North",
@@ -979,7 +1705,7 @@ const juegos = [
     imagen: "img/juegos/grand-theft-auto-vice-city.jpg"
   },
   {
-    id: 90,
+    id: 156,
     nombre: "Grand Theft Auto: San Andreas",
     anio: 2004,
     desarrolladora: "Rockstar North",
@@ -990,7 +1716,7 @@ const juegos = [
     imagen: "img/juegos/grand-theft-auto-san-andreas.jpg"
   },
   {
-    id: 91,
+    id: 157,
     nombre: "Grand Theft Auto IV",
     anio: 2008,
     desarrolladora: "Rockstar North",
@@ -1001,7 +1727,7 @@ const juegos = [
     imagen: "img/juegos/grand-theft-auto-iv.jpg"
   },
   {
-    id: 92,
+    id: 158,
     nombre: "Grand Theft Auto V",
     anio: 2013,
     desarrolladora: "Rockstar North",
@@ -1012,7 +1738,7 @@ const juegos = [
     imagen: "img/juegos/grand-theft-auto-v.jpg"
   },
   {
-    id: 93,
+    id: 159,
     nombre: "Grand Theft Auto VI",
     anio: 2026,
     desarrolladora: "Rockstar Games",
@@ -1023,7 +1749,7 @@ const juegos = [
     imagen: "img/juegos/grand-theft-auto-vi.jpg"
   },
   {
-    id: 94,
+    id: 160,
     nombre: "Red Dead Redemption 2",
     anio: 2018,
     desarrolladora: "Rockstar Studios",
@@ -1034,7 +1760,7 @@ const juegos = [
     imagen: "img/juegos/red-dead-redemption-2.jpg"
   },
   {
-    id: 95,
+    id: 161,
     nombre: "Resident Evil 2 (Remake)",
     anio: 2019,
     desarrolladora: "Capcom",
@@ -1045,7 +1771,18 @@ const juegos = [
     imagen: "img/juegos/resident-evil-2-remake.jpg"
   },
   {
-    id: 96,
+    id: 162,
+    nombre: "Resident Evil 3 (Remake)",
+    anio: 2020,
+    desarrolladora: "Capcom",
+    genero: ["Terror","Acción","Supervivencia"],
+    plataformas: ["PC","PlayStation","Xbox"],
+    descripcion: "Ayuda a Jill Valentine a escapar de Raccoon City durante un brote zombi mientras el implacable Némesis la persigue.",
+    valoracion: 4.6,
+    imagen: "img/juegos/resident-evil-3-remake.jpg"
+  },
+  {
+    id: 163,
     nombre: "Resident Evil 4 (Remake)",
     anio: 2023,
     desarrolladora: "Capcom",
@@ -1056,7 +1793,29 @@ const juegos = [
     imagen: "img/juegos/resident-evil-4-remake.jpg"
   },
   {
-    id: 97,
+    id: 164,
+    nombre: "Resident Evil Village",
+    anio: 2021,
+    desarrolladora: "Capcom",
+    genero: ["Terror","Acción","Supervivencia"],
+    plataformas: ["PC","PlayStation","Xbox","Switch","Switch 2"],
+    descripcion: "Acompaña a Ethan Winters en una aldea europea llena de criaturas y misterios mientras busca a su hija y enfrenta a poderosos enemigos.",
+    valoracion: 4.8,
+    imagen: "img/juegos/resident-evil-village.jpg"
+  },
+  {
+    id: 165,
+    nombre: "Resident Evil Requiem",
+    anio: 2026,
+    desarrolladora: "Capcom",
+    genero: ["Terror","Acción","Supervivencia"],
+    plataformas: ["PC","PlayStation","Xbox","Switch 2"],
+    descripcion: "Alterna entre la analista del FBI Grace Ashcroft y Leon S. Kennedy en una nueva pesadilla de supervivencia vinculada con los secretos de Raccoon City.",
+    valoracion: 4.9,
+    imagen: "img/juegos/resident-evil-requiem.jpg"
+  },
+  {
+    id: 166,
     nombre: "Street Fighter 6",
     anio: 2023,
     desarrolladora: "Capcom",
@@ -1067,7 +1826,62 @@ const juegos = [
     imagen: "img/juegos/street-fighter-6.jpg"
   },
   {
-    id: 98,
+    id: 167,
+    nombre: "Mortal Kombat 1",
+    anio: 2023,
+    desarrolladora: "NetherRealm Studios",
+    genero: ["Lucha","Acción","Multijugador"],
+    plataformas: ["PC","PlayStation","Xbox","Switch"],
+    descripcion: "Descubre un universo reinventado por Liu Kang y participa en combates brutales utilizando luchadores clásicos y aliados de apoyo Kameo.",
+    valoracion: 4.7,
+    imagen: "img/juegos/mortal-kombat-1.jpg"
+  },
+  {
+    id: 168,
+    nombre: "Call of Duty 4: Modern Warfare",
+    anio: 2007,
+    desarrolladora: "Infinity Ward",
+    genero: ["Acción","Disparos","Multijugador"],
+    plataformas: ["PC","PlayStation","Xbox"],
+    descripcion: "Participa en una campaña militar moderna con soldados de élite en misiones internacionales y enfréntate a otros jugadores en combates competitivos.",
+    valoracion: 4.8,
+    imagen: "img/juegos/cod-modern-warfare-4.jpg"
+  },
+  {
+    id: 169,
+    nombre: "Call of Duty: Black Ops II",
+    anio: 2012,
+    desarrolladora: "Treyarch",
+    genero: ["Acción","Disparos","Multijugador"],
+    plataformas: ["PC","PlayStation","Xbox","Wii U"],
+    descripcion: "Alterna entre conflictos de la Guerra Fría y el futuro cercano en una campaña con decisiones, además de modos multijugador y Zombis.",
+    valoracion: 4.8,
+    imagen: "img/juegos/cod-black-ops-2.jpg"
+  },
+  {
+    id: 170,
+    nombre: "Call of Duty: Warzone",
+    anio: 2020,
+    desarrolladora: "Infinity Ward;Raven Software",
+    genero: ["Battle Royale","Acción","Disparos","Multijugador"],
+    plataformas: ["PC","PlayStation","Xbox"],
+    descripcion: "Compite en un campo de batalla gratuito a gran escala, consigue armamento y sobrevive a otros escuadrones mientras el mapa reduce su zona segura.",
+    valoracion: 4.7,
+    imagen: "img/juegos/cod-warzone.jpg"
+  },
+  {
+    id: 171,
+    nombre: "Gears of War: E-Day",
+    anio: 2026,
+    desarrolladora: "The Coalition",
+    genero: ["Acción","Disparos","Cooperativo"],
+    plataformas: ["Xbox","PC"],
+    descripcion: "Acompaña a Marcus Fenix y Dominic Santiago durante el Día de la Emergencia, cuando los Locust atacan por primera vez la superficie de Sera.",
+    valoracion: 4.8,
+    imagen: "img/juegos/gears-of-war-e-day.jpg"
+  },
+  {
+    id: 172,
     nombre: "Halo Infinite",
     anio: 2021,
     desarrolladora: "343 Industries",
@@ -1078,18 +1892,150 @@ const juegos = [
     imagen: "img/juegos/halo-infinite.jpg"
   },
   {
-    id: 99,
-    nombre: "Fortnite",
-    anio: 2017,
-    desarrolladora: "Epic Games",
-    genero: ["Battle Royale","Acción"],
-    plataformas: ["PC","Switch","PlayStation","Xbox","Android"],
-    descripcion: "Compite contra otros jugadores en una isla, consigue recursos y lucha por ser el último superviviente.",
-    valoracion: 4.7,
-    imagen: "img/juegos/fortnite.jpg"
+    id: 173,
+    nombre: "Halo: The Master Chief Collection",
+    anio: 2014,
+    desarrolladora: "343 Industries",
+    genero: ["Acción","Disparos","Ciencia ficción","Multijugador"],
+    plataformas: ["Xbox","PC"],
+    descripcion: "Revive varias campañas de la saga Halo protagonizadas por el Jefe Maestro y disfruta de sus mapas y modos multijugador en una sola colección.",
+    valoracion: 4.9,
+    imagen: "img/juegos/halo-the-master-chief-collection.jpg"
   },
   {
-    id: 100,
+    id: 174,
+    nombre: "Halo: Combat Evolved",
+    anio: 2001,
+    desarrolladora: "Bungie",
+    genero: ["Acción","Disparos","Ciencia ficción"],
+    plataformas: ["Xbox","PC"],
+    descripcion: "Controla al Jefe Maestro durante una guerra contra el Covenant, explora un misterioso mundo artificial con forma de anillo y descubre los secretos de Halo mientras luchas por salvar a la humanidad.",
+    valoracion: 4.9,
+    imagen: "img/juegos/halo-combat-evolved.jpg"
+  },
+  {
+    id: 175,
+    nombre: "Starfield",
+    anio: 2023,
+    desarrolladora: "Bethesda Game Studios",
+    genero: ["Rol","Acción","Mundo abierto","Ciencia ficción"],
+    plataformas: ["PC","Xbox","PlayStation"],
+    descripcion: "Explora planetas y sistemas estelares como integrante de Constelación, construye naves espaciales y desentraña el misterio de los artefactos antiguos.",
+    valoracion: 4.5,
+    imagen: "img/juegos/starfield.jpg"
+  },
+  {
+    id: 176,
+    nombre: "Microsoft Flight Simulator",
+    anio: 2020,
+    desarrolladora: "Asobo Studio",
+    genero: ["Simulación","Aviación"],
+    plataformas: ["PC","Xbox"],
+    descripcion: "Pilota aeronaves por una recreación a gran escala del planeta, sigue rutas de vuelo y experimenta condiciones meteorológicas dinámicas y aeropuertos reales.",
+    valoracion: 4.8,
+    imagen: "img/juegos/microsoft-flight-simulator.jpg"
+  },
+  {
+    id: 177,
+    nombre: "Age of Empires II: The Age of Kings",
+    anio: 1999,
+    desarrolladora: "Ensemble Studios",
+    genero: ["Estrategia","Estrategia en tiempo real","Histórico"],
+    plataformas: ["PC"],
+    descripcion: "Desarrolla civilizaciones medievales, reúne recursos, construye ejércitos y conquista a tus rivales en campañas históricas y partidas estratégicas.",
+    valoracion: 4.9,
+    imagen: "img/juegos/age-of-empires-2.jpg"
+  },
+  {
+    id: 178,
+    nombre: "The Elder Scrolls V: Skyrim",
+    anio: 2011,
+    desarrolladora: "Bethesda Game Studios",
+    genero: ["Rol","Acción","Mundo abierto"],
+    plataformas: ["PC","PlayStation","Xbox","Switch"],
+    descripcion: "Explora libremente la provincia de Skyrim como el Sangre de Dragón, completa misiones, aprende gritos y enfrenta dragones en un enorme mundo de fantasía.",
+    valoracion: 4.9,
+    imagen: "img/juegos/the-elder-scrolls-5-skyrim.jpg"
+  },
+  {
+    id: 179,
+    nombre: "Fallout 4",
+    anio: 2015,
+    desarrolladora: "Bethesda Game Studios",
+    genero: ["Rol","Acción","Mundo abierto"],
+    plataformas: ["PC","PlayStation","Xbox"],
+    descripcion: "Sobrevive en la Commonwealth después de una guerra nuclear, crea asentamientos, personaliza equipo y busca a tu hijo desaparecido.",
+    valoracion: 4.8,
+    imagen: "img/juegos/fallout-4.jpg"
+  },
+  {
+    id: 180,
+    nombre: "Fallout: New Vegas",
+    anio: 2010,
+    desarrolladora: "Obsidian Entertainment",
+    genero: ["Rol","Acción","Mundo abierto"],
+    plataformas: ["PC","PlayStation","Xbox"],
+    descripcion: "Recorre el desierto de Mojave como el Mensajero, decide el futuro de New Vegas y toma partido entre facciones enfrentadas.",
+    valoracion: 4.9,
+    imagen: "img/juegos/fallout-new-vegas.jpg"
+  },
+  {
+    id: 181,
+    nombre: "Fallout 76",
+    anio: 2018,
+    desarrolladora: "Bethesda Game Studios",
+    genero: ["Rol","Supervivencia","Multijugador","Mundo abierto"],
+    plataformas: ["PC","PlayStation","Xbox"],
+    descripcion: "Abandona el Refugio 76 y reconstruye los Apalaches en una experiencia multijugador con exploración, misiones, construcción y criaturas mutantes.",
+    valoracion: 4.4,
+    imagen: "img/juegos/fallout-76.jpg"
+  },
+  {
+    id: 182,
+    nombre: "DOOM Eternal",
+    anio: 2020,
+    desarrolladora: "id Software",
+    genero: ["Acción","Disparos","Ciencia ficción"],
+    plataformas: ["PC","PlayStation","Xbox","Switch"],
+    descripcion: "Controla al Doom Slayer y enfrenta hordas demoníacas con un arsenal devastador, movilidad extrema y combates rápidos a lo largo de diferentes mundos.",
+    valoracion: 4.9,
+    imagen: "img/juegos/doom-eternal.jpg"
+  },
+  {
+    id: 183,
+    nombre: "Diablo IV",
+    anio: 2023,
+    desarrolladora: "Blizzard Entertainment",
+    genero: ["Rol","Acción","Mundo abierto","Multijugador"],
+    plataformas: ["PC","PlayStation","Xbox","Switch 2"],
+    descripcion: "Recorre Santuario, personaliza a tu héroe y enfréntate a demonios en mazmorras y eventos de mundo compartido mientras combates la amenaza de Lilith.",
+    valoracion: 4.8,
+    imagen: "img/juegos/diablo-4.jpg"
+  },
+  {
+    id: 184,
+    nombre: "Crash Bandicoot N. Sane Trilogy",
+    anio: 2017,
+    desarrolladora: "Vicarious Visions",
+    genero: ["Plataformas","Acción","Aventura"],
+    plataformas: ["PlayStation","Xbox","PC","Switch"],
+    descripcion: "Disfruta de versiones renovadas de las tres primeras aventuras de Crash, supera niveles de plataformas y enfrenta a los villanos de la serie.",
+    valoracion: 4.8,
+    imagen: "img/juegos/crash-bandicoot-n-sane-trilogy.jpg"
+  },
+  {
+    id: 185,
+    nombre: "Crash Bandicoot 4: It's About Time",
+    anio: 2020,
+    desarrolladora: "Toys for Bob",
+    genero: ["Plataformas","Acción","Aventura"],
+    plataformas: ["PlayStation","Xbox","PC","Switch"],
+    descripcion: "Viaja entre dimensiones con Crash y Coco, domina las máscaras cuánticas y evita los planes de Neo Cortex y N. Tropy.",
+    valoracion: 4.8,
+    imagen: "img/juegos/crash-bandicoot-4.jpg"
+  },
+  {
+    id: 186,
     nombre: "Cyberpunk 2077",
     anio: 2020,
     desarrolladora: "CD Projekt Red",
@@ -1100,315 +2046,18 @@ const juegos = [
     imagen: "img/juegos/cyberpunk-2077.jpg"
   },
   {
-    id: 101,
-    nombre: "Roblox",
-    anio: 2006,
-    desarrolladora: "Roblox Corporation",
-    genero: ["Sandbox","Multijugador","Creación"],
-    plataformas: ["PC","Android","iOS","Xbox","PlayStation"],
-    descripcion: "Explora miles de experiencias creadas por otros usuarios, juega con amigos y desarrolla tus propios mundos virtuales.",
-    valoracion: 4.6,
-    imagen: "img/juegos/roblox.jpg"
-  },
-  {
-    id: 102,
-    nombre: "FIFA 23",
-    anio: 2022,
-    desarrolladora: "EA Sports",
-    genero: ["Deportes","Fútbol","Simulación"],
-    plataformas: ["PC","PlayStation","Xbox","Switch"],
-    descripcion: "Disfruta de partidos de fútbol con equipos y jugadores de distintas ligas, compite en torneos y construye tu propio equipo.",
-    valoracion: 4.5,
-    imagen: "img/juegos/fifa-23.jpg"
-  },
-  {
-    id: 103,
-    nombre: "EA Sports FC 24",
-    anio: 2023,
-    desarrolladora: "EA Sports",
-    genero: ["Deportes","Fútbol","Simulación"],
-    plataformas: ["PC","PlayStation","Xbox","Switch"],
-    descripcion: "Compite en partidos de fútbol con clubes y selecciones, desarrolla tu equipo en Ultimate Team y disfruta de diferentes modos de juego.",
-    valoracion: 4.6,
-    imagen: "img/juegos/ea-sports-fc-24.jpg"
-  },
-  {
-    id: 104,
-    nombre: "Plants vs. Zombies",
-    anio: 2009,
-    desarrolladora: "PopCap Games",
-    genero: ["Estrategia","Defensa de torres","Zombis"],
-    plataformas: ["PC","Android","iOS","PlayStation","Xbox"],
-    descripcion: "Defiende tu hogar de hordas de zombis colocando diferentes plantas con habilidades especiales en tu jardín.",
-    valoracion: 4.9,
-    imagen: "img/juegos/plants-vs-zombies.jpg"
-  },
-  {
-    id: 105,
-    nombre: "Plants vs. Zombies 2",
-    anio: 2013,
-    desarrolladora: "PopCap Games",
-    genero: ["Estrategia","Defensa de torres","Zombis"],
-    plataformas: ["Android","iOS"],
-    descripcion: "Viaja a través de diferentes épocas históricas y utiliza plantas con habilidades únicas para detener nuevas oleadas de zombis.",
-    valoracion: 4.8,
-    imagen: "img/juegos/plants-vs-zombies-2.jpg"
-  },
-  {
-    id: 106,
-    nombre: "Brawl Stars",
-    anio: 2018,
-    desarrolladora: "Supercell",
-    genero: ["Acción","Multijugador"],
-    plataformas: ["Android","iOS"],
-    descripcion: "Participa en combates multijugador utilizando personajes con habilidades únicas en diferentes modos de juego.",
-    valoracion: 4.6,
-    imagen: "img/juegos/brawl-stars.jpg"
-  },
-  {
-    id: 107,
-    nombre: "Clash Royale",
-    anio: 2016,
-    desarrolladora: "Supercell",
-    genero: ["Estrategia","Cartas"],
-    plataformas: ["Android","iOS"],
-    descripcion: "Enfréntate a otros jugadores en duelos estratégicos utilizando cartas, tropas y hechizos para destruir sus torres.",
-    valoracion: 4.5,
-    imagen: "img/juegos/clash-royale.jpg"
-  },
-  {
-    id: 108,
-    nombre: "Clash of Clans",
-    anio: 2012,
-    desarrolladora: "Supercell",
-    genero: ["Estrategia","Construcción","Multijugador"],
-    plataformas: ["Android","iOS"],
-    descripcion: "Construye y mejora tu aldea, entrena tropas, forma clanes y participa en batallas contra otros jugadores.",
-    valoracion: 4.7,
-    imagen: "img/juegos/clash-of-clans.jpg"
-  },
-  {
-    id: 109,
-    nombre: "Free Fire",
+    id: 187,
+    nombre: "Fortnite",
     anio: 2017,
-    desarrolladora: "Garena",
-    genero: ["Battle Royale","Acción","Supervivencia"],
-    plataformas: ["Android","iOS"],
-    descripcion: "Participa en partidas de supervivencia donde debes conseguir armas y recursos para enfrentarte a otros jugadores.",
-    valoracion: 4.5,
-    imagen: "img/juegos/free-fire.jpg"
-  },
-  {
-    id: 110,
-    nombre: "Stumble Guys",
-    anio: 2021,
-    desarrolladora: "Scopely",
-    genero: ["Plataformas","Multijugador","Party"],
-    plataformas: ["PC","Android","iOS","PlayStation","Xbox"],
-    descripcion: "Compite en circuitos de obstáculos contra otros jugadores e intenta llegar a la meta sin quedar eliminado.",
-    valoracion: 4.3,
-    imagen: "img/juegos/stumble-guys.jpg"
-  },
-  {
-    id: 111,
-    nombre: "Hill Climb Racing",
-    anio: 2012,
-    desarrolladora: "Fingersoft",
-    genero: ["Carreras","Arcade","Simulación"],
-    plataformas: ["Android","iOS","PC"],
-    descripcion: "Conduce vehículos por terrenos irregulares, supera colinas y obstáculos, recoge monedas y mejora tus automóviles.",
-    valoracion: 4.6,
-    imagen: "img/juegos/hill-climb-racing.jpg"
-  },
-  {
-    id: 112,
-    nombre: "GeoGuessr",
-    anio: 2013,
-    desarrolladora: "GeoGuessr AB",
-    genero: ["Geografía","Trivia","Exploración"],
-    plataformas: ["PC","Android","iOS"],
-    descripcion: "Explora ubicaciones aleatorias mediante Google Street View e intenta adivinar en qué lugar del mundo te encuentras utilizando pistas del entorno.",
-    valoracion: 4.6,
-    imagen: "img/juegos/geoguessr.jpg"
-  },
-  {
-    id: 113,
-    nombre: "Gorilla Tag",
-    anio: 2022,
-    desarrolladora: "Another Axiom",
-    genero: ["Multijugador","Acción","Realidad virtual"],
-    plataformas: ["PC","Meta Quest"],
-    descripcion: "Controla un gorila mediante movimientos de manos para correr, trepar y escapar de otros jugadores.",
-    valoracion: 4.4,
-    imagen: "img/juegos/gorilla-tag.jpg"
-  },
-  {
-    id: 114,
-    nombre: "We Were Here Together",
-    anio: 2019,
-    desarrolladora: "Total Mayhem Games",
-    genero: ["Aventura","Puzles","Cooperativo"],
-    plataformas: ["PC","PlayStation","Xbox"],
-    descripcion: "Resuelve acertijos junto a otro jugador utilizando la comunicación por radio para escapar de un misterioso castillo y sus alrededores.",
+    desarrolladora: "Epic Games",
+    genero: ["Battle Royale","Acción"],
+    plataformas: ["PC","Switch","PlayStation","Xbox","Android"],
+    descripcion: "Compite contra otros jugadores en una isla, consigue recursos y lucha por ser el último superviviente.",
     valoracion: 4.7,
-    imagen: "img/juegos/we-were-here-together.jpg"
+    imagen: "img/juegos/fortnite.jpg"
   },
   {
-    id: 115,
-    nombre: "The Past Within",
-    anio: 2022,
-    desarrolladora: "Rusty Lake",
-    genero: ["Aventura","Puzles","Cooperativo"],
-    plataformas: ["PC","Android","iOS"],
-    descripcion: "Resuelve misterios junto a otra persona desde dos perspectivas diferentes, una en el pasado y otra en el futuro.",
-    valoracion: 4.7,
-    imagen: "img/juegos/the-past-within.jpg"
-  },
-  {
-    id: 116,
-    nombre: "Do Not Feed the Monkeys",
-    anio: 2018,
-    desarrolladora: "Fictiorama Studios",
-    genero: ["Simulación","Estrategia","Aventura"],
-    plataformas: ["PC","Switch","PlayStation"],
-    descripcion: "Observa a diferentes personas mediante cámaras de vigilancia, descubre sus secretos y decide si intervenir en sus vidas.",
-    valoracion: 4.5,
-    imagen: "img/juegos/do-not-feed-the-monkeys.jpg"
-  },
-  {
-    id: 117,
-    nombre: "Rodeo Stampede",
-    anio: 2016,
-    desarrolladora: "Featherweight",
-    genero: ["Acción","Arcade","Endless Runner"],
-    plataformas: ["Android","iOS"],
-    descripcion: "Monta animales salvajes, esquiva obstáculos y captura nuevas especies para ampliar tu zoológico.",
-    valoracion: 4.5,
-    imagen: "img/juegos/rodeo-stampede.jpg"
-  },
-  {
-    id: 118,
-    nombre: "Pou",
-    anio: 2012,
-    desarrolladora: "Zakeh",
-    genero: ["Simulación","Mascota virtual"],
-    plataformas: ["Android","iOS"],
-    descripcion: "Adopta una mascota virtual, aliméntala, báñala, juega con ella y personaliza su apariencia.",
-    valoracion: 4.4,
-    imagen: "img/juegos/pou.jpg"
-  },
-  {
-    id: 119,
-    nombre: "BOMBANANA!",
-    anio: 2026,
-    desarrolladora: "Lefto Studio",
-    genero: ["Cooperativo","Puzles","Casual","Multijugador"],
-    plataformas: ["PC","Roblox"],
-    descripcion: "Trabaja en equipo con otros jugadores para desactivar bombas. Cada participante tiene habilidades y limitaciones diferentes, por lo que deberán comunicarse y resolver acertijos antes de que termine el tiempo.",
-    valoracion: 4.8,
-    imagen: "img/juegos/bombanana.jpg"
-  },
-  {
-    id: 120,
-    nombre: "Dragon City",
-    anio: 2012,
-    desarrolladora: "Social Point",
-    genero: ["Simulación","Estrategia","Casual"],
-    plataformas: ["Android","iOS"],
-    descripcion: "Cría y alimenta dragones de distintos elementos, construye tu propia ciudad y enfréntate a otros jugadores en combates por turnos.",
-    valoracion: 4.4,
-    imagen: "img/juegos/dragon-city.jpg"
-  },
-  {
-    id: 121,
-    nombre: "Fruit Ninja",
-    anio: 2010,
-    desarrolladora: "Halfbrick Studios",
-    genero: ["Arcade","Casual","Acción"],
-    plataformas: ["Android","iOS"],
-    descripcion: "Desliza el dedo por la pantalla para cortar frutas voladoras, evita las bombas y consigue combos para lograr la mayor puntuación posible.",
-    valoracion: 4.5,
-    imagen: "img/juegos/fruit-ninja.jpg"
-  },
-  {
-    id: 122,
-    nombre: "Subway Surfers",
-    anio: 2012,
-    desarrolladora: "SYBO Games y Kiloo",
-    genero: ["Endless Runner","Arcade","Acción"],
-    plataformas: ["Android","iOS"],
-    descripcion: "Corre por las vías del tren, esquiva obstáculos y trenes en movimiento, recoge monedas y desbloquea nuevos personajes y tablas.",
-    valoracion: 4.6,
-    imagen: "img/juegos/subway-surfers.jpg"
-  },
-  {
-    id: 123,
-    nombre: "Temple Run",
-    anio: 2011,
-    desarrolladora: "Imangi Studios",
-    genero: ["Endless Runner","Arcade","Aventura"],
-    plataformas: ["Android","iOS"],
-    descripcion: "Escapa de un templo antiguo con un ídolo robado, salta, desliza y gira para esquivar trampas mientras algo te persigue sin descanso.",
-    valoracion: 4.5,
-    imagen: "img/juegos/temple-run.jpg"
-  },
-  {
-    id: 124,
-    nombre: "BioShock",
-    anio: 2007,
-    desarrolladora: "Irrational Games",
-    genero: ["Disparos","Terror","Ciencia ficción"],
-    plataformas: ["PC","Switch","PlayStation","Xbox"],
-    descripcion: "Explora Rapture, una ciudad submarina en ruinas, sobrevive a sus habitantes usando armas y plásmidos y descubre los secretos de su creador.",
-    valoracion: 4.8,
-    imagen: "img/juegos/bioshock.jpg"
-  },
-  {
-    id: 125,
-    nombre: "BioShock 2",
-    anio: 2010,
-    desarrolladora: "2K Marin",
-    genero: ["Disparos","Terror","Ciencia ficción"],
-    plataformas: ["PC","Switch","PlayStation","Xbox"],
-    descripcion: "Regresa a Rapture años después como un Big Daddy, enfréntate a nuevas amenazas y descubre qué ocurrió con la ciudad submarina.",
-    valoracion: 4.5,
-    imagen: "img/juegos/bioshock-2.jpg"
-  },
-  {
-    id: 126,
-    nombre: "The Forest",
-    anio: 2018,
-    desarrolladora: "Endnight Games",
-    genero: ["Supervivencia","Terror","Aventura"],
-    plataformas: ["PC","PlayStation"],
-    descripcion: "Sobrevive en una isla boscosa tras un accidente aéreo, construye refugios, fabrica herramientas y enfréntate a mutantes caníbales mientras buscas a tu hijo.",
-    valoracion: 4.7,
-    imagen: "img/juegos/the-forest.jpg"
-  },
-  {
-    id: 127,
-    nombre: "Sons of the Forest",
-    anio: 2024,
-    desarrolladora: "Endnight Games",
-    genero: ["Supervivencia","Terror","Aventura","Cooperativo"],
-    plataformas: ["PC"],
-    descripcion: "Viaja a una isla remota en una misión de rescate, sobrevive a sus peligrosos habitantes, construye refugios y explora cuevas, solo o con amigos.",
-    valoracion: 4.7,
-    imagen: "img/juegos/sons-of-the-forest.jpg"
-  },
-  {
-    id: 128,
-    nombre: "World of Warcraft",
-    anio: 2004,
-    desarrolladora: "Blizzard Entertainment",
-    genero: ["MMORPG","Rol","Multijugador"],
-    plataformas: ["PC"],
-    descripcion: "Crea tu héroe en el mundo de Azeroth, completa misiones, explora vastos territorios y une fuerzas con otros jugadores para enfrentar mazmorras y bandas.",
-    valoracion: 4.6,
-    imagen: "img/juegos/world-of-warcraft.jpg"
-  },
-  {
-    id: 129,
+    id: 188,
     nombre: "League of Legends",
     anio: 2009,
     desarrolladora: "Riot Games",
@@ -1419,7 +2068,337 @@ const juegos = [
     imagen: "img/juegos/league-of-legends.jpg"
   },
   {
-    id: 130,
+    id: 189,
+    nombre: "VALORANT",
+    anio: 2020,
+    desarrolladora: "Riot Games",
+    genero: ["Acción","Disparos","Estrategia","Multijugador"],
+    plataformas: ["PC","PlayStation","Xbox"],
+    descripcion: "Participa en enfrentamientos tácticos de cinco contra cinco con agentes que poseen habilidades especiales, combina estrategia y puntería para ganar rondas.",
+    valoracion: 4.7,
+    imagen: "img/juegos/valorant.jpg"
+  },
+  {
+    id: 190,
+    nombre: "Overwatch 2",
+    anio: 2022,
+    desarrolladora: "Blizzard Entertainment",
+    genero: ["Acción","Disparos","Multijugador"],
+    plataformas: ["PC","PlayStation","Xbox","Switch"],
+    descripcion: "Compite en partidas por equipos utilizando héroes con habilidades únicas, coordinando ataques, defensas y objetivos en diferentes mapas.",
+    valoracion: 4.5,
+    imagen: "img/juegos/overwatch-2.jpg"
+  },
+  {
+    id: 191,
+    nombre: "Roblox",
+    anio: 2006,
+    desarrolladora: "Roblox Corporation",
+    genero: ["Sandbox","Multijugador","Creación"],
+    plataformas: ["PC","Android","iOS","Xbox","PlayStation"],
+    descripcion: "Explora miles de experiencias creadas por otros usuarios, juega con amigos y desarrolla tus propios mundos virtuales.",
+    valoracion: 4.6,
+    imagen: "img/juegos/roblox.jpg"
+  },
+  {
+    id: 192,
+    nombre: "FIFA 23",
+    anio: 2022,
+    desarrolladora: "EA Sports",
+    genero: ["Deportes","Fútbol","Simulación"],
+    plataformas: ["PC","PlayStation","Xbox","Switch"],
+    descripcion: "Disfruta de partidos de fútbol con equipos y jugadores de distintas ligas, compite en torneos y construye tu propio equipo.",
+    valoracion: 4.5,
+    imagen: "img/juegos/fifa-23.jpg"
+  },
+  {
+    id: 193,
+    nombre: "EA Sports FC 24",
+    anio: 2023,
+    desarrolladora: "EA Sports",
+    genero: ["Deportes","Fútbol","Simulación"],
+    plataformas: ["PC","PlayStation","Xbox","Switch"],
+    descripcion: "Compite en partidos de fútbol con clubes y selecciones, desarrolla tu equipo en Ultimate Team y disfruta de diferentes modos de juego.",
+    valoracion: 4.6,
+    imagen: "img/juegos/ea-sports-fc-24.jpg"
+  },
+  {
+    id: 194,
+    nombre: "Plants vs. Zombies",
+    anio: 2009,
+    desarrolladora: "PopCap Games",
+    genero: ["Estrategia","Defensa de torres","Zombis"],
+    plataformas: ["PC","Android","iOS","PlayStation","Xbox"],
+    descripcion: "Defiende tu hogar de hordas de zombis colocando diferentes plantas con habilidades especiales en tu jardín.",
+    valoracion: 4.9,
+    imagen: "img/juegos/plants-vs-zombies.jpg"
+  },
+  {
+    id: 195,
+    nombre: "Plants vs. Zombies 2",
+    anio: 2013,
+    desarrolladora: "PopCap Games",
+    genero: ["Estrategia","Defensa de torres","Zombis"],
+    plataformas: ["Android","iOS"],
+    descripcion: "Viaja a través de diferentes épocas históricas y utiliza plantas con habilidades únicas para detener nuevas oleadas de zombis.",
+    valoracion: 4.8,
+    imagen: "img/juegos/plants-vs-zombies-2.jpg"
+  },
+  {
+    id: 196,
+    nombre: "Brawl Stars",
+    anio: 2018,
+    desarrolladora: "Supercell",
+    genero: ["Acción","Multijugador"],
+    plataformas: ["Android","iOS"],
+    descripcion: "Participa en combates multijugador utilizando personajes con habilidades únicas en diferentes modos de juego.",
+    valoracion: 4.6,
+    imagen: "img/juegos/brawl-stars.jpg"
+  },
+  {
+    id: 197,
+    nombre: "Clash Royale",
+    anio: 2016,
+    desarrolladora: "Supercell",
+    genero: ["Estrategia","Cartas"],
+    plataformas: ["Android","iOS"],
+    descripcion: "Enfréntate a otros jugadores en duelos estratégicos utilizando cartas, tropas y hechizos para destruir sus torres.",
+    valoracion: 4.5,
+    imagen: "img/juegos/clash-royale.jpg"
+  },
+  {
+    id: 198,
+    nombre: "Clash of Clans",
+    anio: 2012,
+    desarrolladora: "Supercell",
+    genero: ["Estrategia","Construcción","Multijugador"],
+    plataformas: ["Android","iOS"],
+    descripcion: "Construye y mejora tu aldea, entrena tropas, forma clanes y participa en batallas contra otros jugadores.",
+    valoracion: 4.7,
+    imagen: "img/juegos/clash-of-clans.jpg"
+  },
+  {
+    id: 199,
+    nombre: "Free Fire",
+    anio: 2017,
+    desarrolladora: "Garena",
+    genero: ["Battle Royale","Acción","Supervivencia"],
+    plataformas: ["Android","iOS"],
+    descripcion: "Participa en partidas de supervivencia donde debes conseguir armas y recursos para enfrentarte a otros jugadores.",
+    valoracion: 4.5,
+    imagen: "img/juegos/free-fire.jpg"
+  },
+  {
+    id: 200,
+    nombre: "Stumble Guys",
+    anio: 2021,
+    desarrolladora: "Scopely",
+    genero: ["Plataformas","Multijugador","Party"],
+    plataformas: ["PC","Android","iOS","PlayStation","Xbox"],
+    descripcion: "Compite en circuitos de obstáculos contra otros jugadores e intenta llegar a la meta sin quedar eliminado.",
+    valoracion: 4.3,
+    imagen: "img/juegos/stumble-guys.jpg"
+  },
+  {
+    id: 201,
+    nombre: "Hill Climb Racing",
+    anio: 2012,
+    desarrolladora: "Fingersoft",
+    genero: ["Carreras","Arcade","Simulación"],
+    plataformas: ["Android","iOS","PC"],
+    descripcion: "Conduce vehículos por terrenos irregulares, supera colinas y obstáculos, recoge monedas y mejora tus automóviles.",
+    valoracion: 4.6,
+    imagen: "img/juegos/hill-climb-racing.jpg"
+  },
+  {
+    id: 202,
+    nombre: "GeoGuessr",
+    anio: 2013,
+    desarrolladora: "GeoGuessr AB",
+    genero: ["Geografía","Trivia","Exploración"],
+    plataformas: ["PC","Android","iOS"],
+    descripcion: "Explora ubicaciones aleatorias mediante Google Street View e intenta adivinar en qué lugar del mundo te encuentras utilizando pistas del entorno.",
+    valoracion: 4.6,
+    imagen: "img/juegos/geoguessr.jpg"
+  },
+  {
+    id: 203,
+    nombre: "Gorilla Tag",
+    anio: 2022,
+    desarrolladora: "Another Axiom",
+    genero: ["Multijugador","Acción","Realidad virtual"],
+    plataformas: ["PC","Meta Quest"],
+    descripcion: "Controla un gorila mediante movimientos de manos para correr, trepar y escapar de otros jugadores.",
+    valoracion: 4.4,
+    imagen: "img/juegos/gorilla-tag.jpg"
+  },
+  {
+    id: 204,
+    nombre: "We Were Here Together",
+    anio: 2019,
+    desarrolladora: "Total Mayhem Games",
+    genero: ["Aventura","Puzles","Cooperativo"],
+    plataformas: ["PC","PlayStation","Xbox"],
+    descripcion: "Resuelve acertijos junto a otro jugador utilizando la comunicación por radio para escapar de un misterioso castillo y sus alrededores.",
+    valoracion: 4.7,
+    imagen: "img/juegos/we-were-here-together.jpg"
+  },
+  {
+    id: 205,
+    nombre: "The Past Within",
+    anio: 2022,
+    desarrolladora: "Rusty Lake",
+    genero: ["Aventura","Puzles","Cooperativo"],
+    plataformas: ["PC","Android","iOS"],
+    descripcion: "Resuelve misterios junto a otra persona desde dos perspectivas diferentes, una en el pasado y otra en el futuro.",
+    valoracion: 4.7,
+    imagen: "img/juegos/the-past-within.jpg"
+  },
+  {
+    id: 206,
+    nombre: "Do Not Feed the Monkeys",
+    anio: 2018,
+    desarrolladora: "Fictiorama Studios",
+    genero: ["Simulación","Estrategia","Aventura"],
+    plataformas: ["PC","Switch","PlayStation"],
+    descripcion: "Observa a diferentes personas mediante cámaras de vigilancia, descubre sus secretos y decide si intervenir en sus vidas.",
+    valoracion: 4.5,
+    imagen: "img/juegos/do-not-feed-the-monkeys.jpg"
+  },
+  {
+    id: 207,
+    nombre: "The Forest",
+    anio: 2018,
+    desarrolladora: "Endnight Games",
+    genero: ["Supervivencia","Terror","Aventura"],
+    plataformas: ["PC","PlayStation"],
+    descripcion: "Sobrevive en una isla boscosa tras un accidente aéreo, construye refugios, fabrica herramientas y enfréntate a mutantes caníbales mientras buscas a tu hijo.",
+    valoracion: 4.7,
+    imagen: "img/juegos/the-forest.jpg"
+  },
+  {
+    id: 208,
+    nombre: "Sons of the Forest",
+    anio: 2024,
+    desarrolladora: "Endnight Games",
+    genero: ["Supervivencia","Terror","Aventura","Cooperativo"],
+    plataformas: ["PC"],
+    descripcion: "Viaja a una isla remota en una misión de rescate, sobrevive a sus peligrosos habitantes, construye refugios y explora cuevas, solo o con amigos.",
+    valoracion: 4.7,
+    imagen: "img/juegos/sons-of-the-forest.jpg"
+  },
+  {
+    id: 209,
+    nombre: "Rodeo Stampede",
+    anio: 2016,
+    desarrolladora: "Featherweight",
+    genero: ["Acción","Arcade","Endless Runner"],
+    plataformas: ["Android","iOS"],
+    descripcion: "Monta animales salvajes, esquiva obstáculos y captura nuevas especies para ampliar tu zoológico.",
+    valoracion: 4.5,
+    imagen: "img/juegos/rodeo-stampede.jpg"
+  },
+  {
+    id: 210,
+    nombre: "Subway Surfers",
+    anio: 2012,
+    desarrolladora: "SYBO Games y Kiloo",
+    genero: ["Endless Runner","Arcade","Acción"],
+    plataformas: ["Android","iOS"],
+    descripcion: "Corre por las vías del tren, esquiva obstáculos y trenes en movimiento, recoge monedas y desbloquea nuevos personajes y tablas.",
+    valoracion: 4.6,
+    imagen: "img/juegos/subway-surfers.jpg"
+  },
+  {
+    id: 211,
+    nombre: "Fruit Ninja",
+    anio: 2010,
+    desarrolladora: "Halfbrick Studios",
+    genero: ["Arcade","Casual","Acción"],
+    plataformas: ["Android","iOS"],
+    descripcion: "Desliza el dedo por la pantalla para cortar frutas voladoras, evita las bombas y consigue combos para lograr la mayor puntuación posible.",
+    valoracion: 4.5,
+    imagen: "img/juegos/fruit-ninja.jpg"
+  },
+  {
+    id: 212,
+    nombre: "Pou",
+    anio: 2012,
+    desarrolladora: "Zakeh",
+    genero: ["Simulación","Mascota virtual"],
+    plataformas: ["Android","iOS"],
+    descripcion: "Adopta una mascota virtual, aliméntala, báñala, juega con ella y personaliza su apariencia.",
+    valoracion: 4.4,
+    imagen: "img/juegos/pou.jpg"
+  },
+  {
+    id: 213,
+    nombre: "Temple Run",
+    anio: 2011,
+    desarrolladora: "Imangi Studios",
+    genero: ["Endless Runner","Arcade","Aventura"],
+    plataformas: ["Android","iOS"],
+    descripcion: "Escapa de un templo antiguo con un ídolo robado, salta, desliza y gira para esquivar trampas mientras algo te persigue sin descanso.",
+    valoracion: 4.5,
+    imagen: "img/juegos/temple-run.jpg"
+  },
+  {
+    id: 214,
+    nombre: "Dragon City",
+    anio: 2012,
+    desarrolladora: "Social Point",
+    genero: ["Simulación","Estrategia","Casual"],
+    plataformas: ["Android","iOS"],
+    descripcion: "Cría y alimenta dragones de distintos elementos, construye tu propia ciudad y enfréntate a otros jugadores en combates por turnos.",
+    valoracion: 4.4,
+    imagen: "img/juegos/dragon-city.jpg"
+  },
+  {
+    id: 215,
+    nombre: "BOMBANANA!",
+    anio: 2026,
+    desarrolladora: "Lefto Studio",
+    genero: ["Cooperativo","Puzles","Casual","Multijugador"],
+    plataformas: ["PC","Roblox"],
+    descripcion: "Trabaja en equipo con otros jugadores para desactivar bombas. Cada participante tiene habilidades y limitaciones diferentes, por lo que deberán comunicarse y resolver acertijos antes de que termine el tiempo.",
+    valoracion: 4.8,
+    imagen: "img/juegos/bombanana.jpg"
+  },
+  {
+    id: 216,
+    nombre: "BioShock",
+    anio: 2007,
+    desarrolladora: "Irrational Games",
+    genero: ["Disparos","Terror","Ciencia ficción"],
+    plataformas: ["PC","Switch","PlayStation","Xbox"],
+    descripcion: "Explora Rapture, una ciudad submarina en ruinas, sobrevive a sus habitantes usando armas y plásmidos y descubre los secretos de su creador.",
+    valoracion: 4.8,
+    imagen: "img/juegos/bioshock.jpg"
+  },
+  {
+    id: 217,
+    nombre: "BioShock 2",
+    anio: 2010,
+    desarrolladora: "2K Marin",
+    genero: ["Disparos","Terror","Ciencia ficción"],
+    plataformas: ["PC","Switch","PlayStation","Xbox"],
+    descripcion: "Regresa a Rapture años después como un Big Daddy, enfréntate a nuevas amenazas y descubre qué ocurrió con la ciudad submarina.",
+    valoracion: 4.5,
+    imagen: "img/juegos/bioshock-2.jpg"
+  },
+  {
+    id: 218,
+    nombre: "World of Warcraft",
+    anio: 2004,
+    desarrolladora: "Blizzard Entertainment",
+    genero: ["MMORPG","Rol","Multijugador"],
+    plataformas: ["PC"],
+    descripcion: "Crea tu héroe en el mundo de Azeroth, completa misiones, explora vastos territorios y une fuerzas con otros jugadores para enfrentar mazmorras y bandas.",
+    valoracion: 4.6,
+    imagen: "img/juegos/world-of-warcraft.jpg"
+  },
+  {
+    id: 219,
     nombre: "Albion Online",
     anio: 2017,
     desarrolladora: "Sandbox Interactive",
@@ -1428,5 +2407,16 @@ const juegos = [
     descripcion: "Explora un mundo medieval donde tú decides tu camino: recolecta, fabrica, comercia y combate en un mercado impulsado por los propios jugadores.",
     valoracion: 4.4,
     imagen: "img/juegos/albion-online.jpg"
+  },
+  {
+    id: 220,
+    nombre: "Half-Life 2",
+    anio: 2004,
+    desarrolladora: "Valve",
+    genero: ["Acción","Disparos","Ciencia ficción","Puzles"],
+    plataformas: ["PC","Xbox","PlayStation"],
+    descripcion: "Acompaña al científico Gordon Freeman en su lucha contra el imperio Combine en Ciudad 17, utilizando armas, vehículos y la pistola de gravedad para resolver desafíos y enfrentar enemigos.",
+    valoracion: 4.9,
+    imagen: "img/juegos/half-life-2.jpg"
   }
 ];
