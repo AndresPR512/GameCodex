@@ -12,22 +12,54 @@
     <script src="js/menu.js" defer></script>
     <script src="js/juegos.js" defer></script>
     <script src="js/consolas.js" defer></script>
+    <script src="js/consolas-escena.js" defer></script>
 </head>
 <body data-pagina="consolas">
     <!-- HU-02: aquí se insertará el menú lateral compartido mediante menu.js. -->
     <nav id="menu-lateral" aria-label="Navegación principal"></nav>
 
     <main id="contenido-principal" class="contenido-principal">
-        <!-- HU-14: encabezado de la página -->
-        <header class="hero plataformas-hero">
-            <div class="contenedor">
-                <span class="plataformas-epica">Aprender sobre videojuegos</span>
-                <h1>Consolas y <span class="texto-degradado">plataformas</span></h1>
-                <p>Cada plataforma ofrece una forma distinta de jugar. Conoce sus características, sus ventajas y los juegos que mejor las representan para elegir la que más se parece a ti.</p>
-            </div>
-        </header>
+        <!-- HU-14: introducción con parallax. consolas-escena.js la activa; sin JavaScript
+             (o con movimiento reducido) queda como un banner normal con el título. -->
+        <section class="escena" id="escena" aria-labelledby="titulo-consolas">
+            <div class="escena-fija">
+                <a class="escena-saltar" href="#plataformas">Saltar la introducción</a>
 
-        <section class="seccion" aria-labelledby="titulo-plataformas">
+                <!-- Fondo con capas que se mueven a distinta velocidad (decorativo) -->
+                <div class="escena-fondo" aria-hidden="true">
+                    <span class="escena-brillo"></span>
+                    <span class="escena-estrellas escena-estrellas-lejos"></span>
+                    <span class="escena-estrellas escena-estrellas-cerca"></span>
+                    <span class="escena-rejilla"></span>
+                </div>
+
+                <!-- Objetos 3D: los crea consolas-escena.js -->
+                <div class="escena-camara" aria-hidden="true">
+                    <div class="escena-mundo" id="escena-mundo"></div>
+                </div>
+
+                <div class="escena-vineta" aria-hidden="true"></div>
+
+                <!-- Título -->
+                <header class="escena-titulo contenedor">
+                    <span class="plataformas-epica">Aprender sobre videojuegos</span>
+                    <h1 id="titulo-consolas">Consolas y <span class="texto-degradado">plataformas</span></h1>
+                    <p>Cada plataforma ofrece una forma distinta de jugar. Conoce sus características, sus ventajas y los juegos que mejor las representan para elegir la que más se parece a ti.</p>
+                </header>
+
+                <!-- Nombre y frase de la plataforma que pasa por el centro -->
+                <div class="escena-datos" id="escena-datos" aria-hidden="true">
+                    <h2 class="escena-dato-nombre"></h2>
+                    <p class="escena-dato-frase"></p>
+                </div>
+
+                <div class="escena-puntos" id="escena-puntos" aria-hidden="true"></div>
+
+                <p class="escena-bajar" aria-hidden="true">Desplázate para explorar <span class="escena-flecha">↓</span></p>
+            </div>
+        </section>
+
+        <section class="seccion" id="plataformas" aria-labelledby="titulo-plataformas">
             <div class="contenedor">
                 <div class="encabezado-seccion">
                     <h2 id="titulo-plataformas">Explora por plataforma</h2>
