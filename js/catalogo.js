@@ -1,8 +1,12 @@
-// HU-04 y HU-05 — Adrián: catálogo de videojuegos con buscador por nombre.
+// HU-04, HU-05 y HU-06 — Adrián: catálogo de videojuegos con buscador y filtros.
 // Dibuja una tarjeta por cada elemento del arreglo "juegos" de js/juegos.js.
-// Cada juego nuevo que se agregue a juegos.js aparece solo.
+// Cada juego nuevo que se agregue a juegos.js aparece solo, y sus géneros y
+// plataformas aparecen solos en los filtros.
 // Cada tarjeta enlaza a ficha.html?id=<id> (HU-09).
-// Las tarjetas se crean una sola vez; el buscador solo muestra u oculta las que coinciden.
+// Las tarjetas se crean una sola vez; la búsqueda y los filtros solo muestran u ocultan.
+//
+// Parámetros de URL que entiende (los usan generos.html y consolas.html):
+//   catalogo.html?genero=Terror   catalogo.html?plataforma=PC   catalogo.html?q=zelda
 
 (function () {
   "use strict";
@@ -10,13 +14,24 @@
   const lista = document.getElementById("catalogo-lista");
   const contador = document.getElementById("catalogo-contador");
   const buscador = document.getElementById("catalogo-buscador");
+  const selectGenero = document.getElementById("catalogo-filtro-genero");
+  const selectPlataforma = document.getElementById("catalogo-filtro-plataforma");
+  const botonRestablecer = document.getElementById("catalogo-restablecer");
+  const botonRestablecerVacio = document.getElementById("catalogo-restablecer-vacio");
+  const filtrosActivos = document.getElementById("catalogo-filtros-activos");
   const sinResultados = document.getElementById("catalogo-sin-resultados");
   const sinResultadosTexto = document.getElementById("catalogo-sin-resultados-texto");
-  const botonLimpiar = document.getElementById("catalogo-limpiar");
   if (!lista) return;
 
   // Una entrada por juego: { juego, tarjeta, nombreNormalizado }
   const items = [];
+
+  // Opciones del filtro de plataforma: { clave, etiqueta, valores, total }
+  // "valores" son los nombres de plataforma de juegos.js que cubre cada opción.
+  const opcionesPlataforma = [];
+
+  // consolas.html enlaza con ?plataforma=Móvil: ese grupo reúne estas plataformas de juegos.js
+  const GRUPO_MOVIL = { clave: "Móvil", etiqueta: "Móvil (Android e iOS)", valores: ["Android", "iOS"] };
 
   // ---------- Utilidades ----------
   // Crea un elemento usando textContent (los datos nunca se insertan como HTML).
@@ -91,42 +106,190 @@
     return tarjeta;
   }
 
-  // ---------- Búsqueda (HU-05) ----------
-  // Cuando lleguen los filtros (HU-06 a HU-08), basta con añadir más condiciones aquí.
-  function coincide(item, texto) {
-    return item.nombreNormalizado.includes(texto);
+  // ---------- Opciones de los filtros (HU-06) ----------
+  function agregarOpcion(select, valor, texto) {
+    const opcion = crear("option", "", texto);
+    opcion.value = valor;
+    select.appendChild(opcion);
   }
 
-  function textoContador(visibles, consulta) {
-    if (!consulta) {
+  // Los géneros y plataformas se leen de juegos.js: no hay listas escritas a mano
+  function prepararFiltros() {
+    if (!selectGenero || !selectPlataforma) return;
+
+    const generos = new Map();
+    const plataformas = new Map();
+    juegos.forEach(function (juego) {
+      juego.genero.forEach(function (g) { generos.set(g, (generos.get(g) || 0) + 1); });
+      juego.plataformas.forEach(function (p) { plataformas.set(p, (plataformas.get(p) || 0) + 1); });
+    });
+
+    // Géneros en orden alfabético (son muchos y así es más fácil encontrarlos)
+    Array.from(generos.keys())
+      .sort(function (a, b) { return a.localeCompare(b, "es"); })
+      .forEach(function (genero) {
+        agregarOpcion(selectGenero, genero, genero + " (" + generos.get(genero) + ")");
+      });
+
+    // Plataformas de más a menos juegos
+    plataformas.forEach(function (total, plataforma) {
+      opcionesPlataforma.push({ clave: plataforma, etiqueta: plataforma, valores: [plataforma], total: total });
+    });
+
+    const valoresMovil = GRUPO_MOVIL.valores.filter(function (p) { return plataformas.has(p); });
+    if (valoresMovil.length) {
+      const totalMovil = juegos.filter(function (j) {
+        return j.plataformas.some(function (p) { return valoresMovil.indexOf(p) !== -1; });
+      }).length;
+      opcionesPlataforma.push({ clave: GRUPO_MOVIL.clave, etiqueta: GRUPO_MOVIL.etiqueta, valores: valoresMovil, total: totalMovil });
+    }
+
+    opcionesPlataforma
+      .sort(function (a, b) { return b.total - a.total || a.etiqueta.localeCompare(b.etiqueta, "es"); })
+      .forEach(function (opcion) {
+        agregarOpcion(selectPlataforma, opcion.clave, opcion.etiqueta + " (" + opcion.total + ")");
+      });
+  }
+
+  function opcionDePlataforma(clave) {
+    return opcionesPlataforma.find(function (o) { return o.clave === clave; });
+  }
+
+  // ---------- Búsqueda y filtros (HU-05, HU-06 y HU-08) ----------
+  // Los tres controles se combinan: un juego se muestra si cumple todos los activos.
+  function coincide(item, texto, genero, plataforma) {
+    if (texto && !item.nombreNormalizado.includes(texto)) return false;
+    if (genero && item.juego.genero.indexOf(genero) === -1) return false;
+    if (plataforma) {
+      const alguna = item.juego.plataformas.some(function (p) { return plataforma.valores.indexOf(p) !== -1; });
+      if (!alguna) return false;
+    }
+    return true;
+  }
+
+  function crearChipFiltro(texto, alQuitar) {
+    const chip = crear("button", "chip activo", texto + " ✕");
+    chip.type = "button";
+    chip.setAttribute("aria-label", "Quitar filtro " + texto);
+    chip.addEventListener("click", alQuitar);
+    return chip;
+  }
+
+  // Deja en la URL lo que hay en los controles, para que al volver desde una ficha
+  // (botón "atrás") el catálogo siga como estaba. Si el navegador no lo permite, se ignora.
+  function sincronizarUrl(consulta, genero, plataforma) {
+    try {
+      const url = new URL(window.location.href);
+      [["q", consulta], ["genero", genero], ["plataforma", plataforma]].forEach(function (par) {
+        if (par[1]) url.searchParams.set(par[0], par[1]);
+        else url.searchParams.delete(par[0]);
+      });
+      window.history.replaceState(null, "", url);
+    } catch (error) { /* sin sincronización de URL */ }
+  }
+
+  function textoContador(visibles, hayActivos) {
+    if (!hayActivos) {
       return items.length === 1 ? "1 videojuego" : items.length + " videojuegos";
     }
-    const palabra = visibles === 1 ? "resultado" : "resultados";
-    return visibles + " " + palabra + " para «" + consulta + "»";
+    return visibles + " de " + items.length + " videojuegos";
   }
 
-  // Muestra u oculta las tarjetas según lo escrito en el buscador
+  // Muestra u oculta las tarjetas según el buscador y los filtros
   function actualizar() {
     const consulta = buscador ? buscador.value.trim() : "";
     const texto = normalizar(consulta);
+    const genero = selectGenero ? selectGenero.value : "";
+    const clavePlataforma = selectPlataforma ? selectPlataforma.value : "";
+    const plataforma = clavePlataforma ? opcionDePlataforma(clavePlataforma) || null : null;
+    const hayActivos = Boolean(texto || genero || plataforma);
     let visibles = 0;
 
     items.forEach(function (item) {
-      const mostrar = !texto || coincide(item, texto);
+      const mostrar = coincide(item, texto, genero, plataforma);
       item.tarjeta.classList.toggle("oculto", !mostrar);
       if (mostrar) visibles++;
     });
 
-    if (contador) contador.textContent = textoContador(visibles, consulta);
+    if (contador) contador.textContent = textoContador(visibles, hayActivos);
+    if (botonRestablecer) botonRestablecer.disabled = !hayActivos;
 
-    if (sinResultados) {
-      const vacio = visibles === 0;
-      sinResultados.classList.toggle("oculto", !vacio);
-      if (vacio && sinResultadosTexto) {
-        sinResultadosTexto.textContent =
-          "No encontramos videojuegos que coincidan con «" + consulta + "». Revisa la ortografía o prueba con otro nombre.";
-      }
+    mostrarFiltrosActivos(consulta, genero, plataforma);
+    mostrarSinResultados(visibles === 0, consulta, genero, plataforma);
+    sincronizarUrl(consulta, genero, plataforma ? plataforma.clave : "");
+  }
+
+  // Fila de "filtros activos": deja claro qué está seleccionado y permite quitarlo
+  function mostrarFiltrosActivos(consulta, genero, plataforma) {
+    if (!filtrosActivos) return;
+    const chips = [];
+
+    if (consulta) {
+      chips.push(crearChipFiltro("Búsqueda: «" + consulta + "»", function () {
+        buscador.value = "";
+        actualizar();
+        buscador.focus();
+      }));
     }
+    if (genero) {
+      chips.push(crearChipFiltro("Género: " + genero, function () {
+        selectGenero.value = "";
+        actualizar();
+        selectGenero.focus();
+      }));
+    }
+    if (plataforma) {
+      chips.push(crearChipFiltro("Plataforma: " + plataforma.etiqueta, function () {
+        selectPlataforma.value = "";
+        actualizar();
+        selectPlataforma.focus();
+      }));
+    }
+
+    filtrosActivos.replaceChildren.apply(filtrosActivos, chips);
+    filtrosActivos.classList.toggle("oculto", chips.length === 0);
+  }
+
+  // Mensaje cuando ningún juego cumple la búsqueda y los filtros elegidos
+  function mostrarSinResultados(vacio, consulta, genero, plataforma) {
+    if (!sinResultados) return;
+    sinResultados.classList.toggle("oculto", !vacio);
+    if (!vacio || !sinResultadosTexto) return;
+
+    if (consulta && !genero && !plataforma) {
+      sinResultadosTexto.textContent =
+        "No encontramos videojuegos que coincidan con «" + consulta + "». Revisa la ortografía o prueba con otro nombre.";
+    } else {
+      sinResultadosTexto.textContent =
+        "No hay videojuegos que cumplan los filtros seleccionados. Prueba con otra combinación o restablece los filtros.";
+    }
+  }
+
+  // Vuelve al catálogo completo: borra la búsqueda y deja los filtros en "Todos"
+  function restablecer() {
+    if (buscador) buscador.value = "";
+    if (selectGenero) selectGenero.value = "";
+    if (selectPlataforma) selectPlataforma.value = "";
+    actualizar();
+    if (buscador) buscador.focus();
+  }
+
+  // Lee ?q=, ?genero= y ?plataforma= (generos.html y consolas.html enlazan así).
+  // Si el valor no existe en los datos, se ignora sin romper nada.
+  function aplicarParametrosUrl() {
+    const parametros = new URLSearchParams(window.location.search);
+
+    function elegir(select, valor) {
+      if (!select || !valor) return;
+      const buscado = normalizar(valor);
+      Array.from(select.options).forEach(function (opcion) {
+        if (opcion.value && normalizar(opcion.value) === buscado) select.value = opcion.value;
+      });
+    }
+
+    if (buscador && parametros.get("q")) buscador.value = parametros.get("q");
+    elegir(selectGenero, parametros.get("genero"));
+    elegir(selectPlataforma, parametros.get("plataforma"));
   }
 
   // ---------- Pantalla ----------
@@ -154,6 +317,8 @@
     });
     lista.replaceChildren(fragmento);
 
+    prepararFiltros();
+
     if (buscador) {
       buscador.addEventListener("input", actualizar);
       // Evita que Enter recargue la página si algún día el buscador queda dentro de un formulario
@@ -161,13 +326,12 @@
         if (evento.key === "Enter") evento.preventDefault();
       });
     }
-    if (botonLimpiar && buscador) {
-      botonLimpiar.addEventListener("click", function () {
-        buscador.value = "";
-        actualizar();
-        buscador.focus();
-      });
-    }
+    if (selectGenero) selectGenero.addEventListener("change", actualizar);
+    if (selectPlataforma) selectPlataforma.addEventListener("change", actualizar);
+    if (botonRestablecer) botonRestablecer.addEventListener("click", restablecer);
+    if (botonRestablecerVacio) botonRestablecerVacio.addEventListener("click", restablecer);
+
+    aplicarParametrosUrl();
     actualizar();
   }
 

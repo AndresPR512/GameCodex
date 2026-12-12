@@ -34,8 +34,9 @@
                     <p id="catalogo-contador" aria-live="polite"></p>
                 </div>
 
-                <!-- HU-05: buscador por nombre; catalogo.js filtra las tarjetas mientras se escribe -->
-                <div class="herramientas" role="search">
+                <!-- HU-05 y HU-06: buscador por nombre y filtros por género y plataforma.
+                     catalogo.js combina los tres controles y actualiza las tarjetas sin recargar. -->
+                <div class="herramientas catalogo-herramientas" role="search">
                     <div class="buscador-campo">
                         <label for="catalogo-buscador" class="sr-only">Buscar videojuegos por nombre</label>
                         <svg class="buscador-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -44,15 +45,34 @@
                         </svg>
                         <input id="catalogo-buscador" class="buscador" type="search" placeholder="Buscar videojuegos…" autocomplete="off" spellcheck="false">
                     </div>
+
+                    <div class="filtro-campo">
+                        <label for="catalogo-filtro-genero">Género</label>
+                        <select id="catalogo-filtro-genero">
+                            <option value="">Todos los géneros</option>
+                        </select>
+                    </div>
+
+                    <div class="filtro-campo">
+                        <label for="catalogo-filtro-plataforma">Plataforma</label>
+                        <select id="catalogo-filtro-plataforma">
+                            <option value="">Todas las plataformas</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="catalogo-restablecer" class="btn btn-secundario" disabled>Restablecer filtros</button>
                 </div>
+
+                <!-- HU-06: filtros activos; cada uno se puede quitar con un clic -->
+                <div id="catalogo-filtros-activos" class="chips catalogo-filtros-activos oculto" aria-label="Filtros activos"></div>
 
                 <!-- Tarjetas: catalogo.js dibuja aquí cada videojuego -->
                 <div id="catalogo-lista" class="cuadricula catalogo-lista"></div>
 
-                <!-- HU-05: mensaje cuando la búsqueda no encuentra nada -->
+                <!-- HU-05 y HU-06: mensaje cuando la búsqueda o los filtros no encuentran nada -->
                 <div id="catalogo-sin-resultados" class="catalogo-estado oculto">
                     <p id="catalogo-sin-resultados-texto"></p>
-                    <button type="button" id="catalogo-limpiar" class="btn btn-secundario">Limpiar búsqueda</button>
+                    <button type="button" id="catalogo-restablecer-vacio" class="btn btn-secundario">Restablecer filtros</button>
                 </div>
             </div>
         </section>

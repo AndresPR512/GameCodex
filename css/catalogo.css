@@ -117,3 +117,31 @@
 /* Mensaje sin resultados: botón debajo del texto */
 .catalogo-estado .btn { margin-top: var(--espacio-4); }
 .catalogo-estado p { margin-bottom: 0; }
+/* ---------- 5. Filtros por género y plataforma (HU-06) ---------- */
+/* Los controles se alinean por abajo: el buscador no tiene etiqueta visible */
+.catalogo-herramientas { align-items: flex-end; }
+
+.filtro-campo {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 200px;
+  max-width: 260px;
+}
+.filtro-campo label { margin-bottom: var(--espacio-1); color: var(--color-text-muted); }
+
+/* Opciones legibles en el tema oscuro */
+.filtro-campo select { cursor: pointer; }
+.filtro-campo select:hover { background: var(--color-surface-2); }
+.filtro-campo option { background: var(--color-surface); color: var(--color-text); }
+
+/* Filtros activos (usan .chip.activo de base.css) */
+.catalogo-filtros-activos { margin-bottom: var(--espacio-5); }
+.catalogo-filtros-activos .chip { cursor: pointer; }
+.catalogo-filtros-activos .chip:hover { filter: brightness(1.15); }
+
+/* En móvil cada control ocupa su propia fila (el buscador, el ancho completo) */
+@media (max-width: 600px) {
+  .buscador-campo { flex-basis: 100%; max-width: none; }
+  .filtro-campo { flex: 1 1 140px; max-width: none; }
+  .catalogo-herramientas > .btn { flex-basis: 100%; }
+}
