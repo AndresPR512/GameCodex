@@ -621,7 +621,7 @@ const juegos = [
     anio: 2014,
     desarrolladora: "Nintendo EPD",
     genero: ["Aventura","Puzles","Plataformas"],
-    plataformas: ["Wii U","3DS","Switch"],
+    plataformas: ["Wii U","Nintendo 3DS","Switch"],
     descripcion: "Guía al Capitán Toad a través de pequeños escenarios tridimensionales para conseguir estrellas y tesoros mientras resuelves acertijos.",
     valoracion: 4.7,
     imagen: "img/juegos/captain-toad-treasure-tracker.jpg"
@@ -1600,7 +1600,7 @@ const juegos = [
     anio: 2020,
     desarrolladora: "Sumo Digital",
     genero: ["Plataformas","Aventura","Cooperativo"],
-    plataformas: ["PC","PlayStation 4","PlayStation 5"],
+    plataformas: ["PC","PlayStation"],
     descripcion: "Acompaña a Sackboy en una aventura de plataformas por mundos coloridos, supera obstáculos, resuelve desafíos y juega con amigos en modo cooperativo.",
     valoracion: 4.8,
     imagen: "img/juegos/sackboy-a-big-adventure.jpg"
