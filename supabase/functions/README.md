@@ -11,7 +11,9 @@ Intermediario HTTP del modo competitivo. Valida la petición y llama a las funci
 | `{"accion":"iniciar"}` | `{ok, token, total, pregunta}` |
 | `{"accion":"pregunta","token":"…","numero":2}` | `{ok, pregunta}` |
 | `{"accion":"responder","token":"…","numero":2,"elegida":0}` | `{ok, numero, id, elegida, correcta, acierto, explicacion, respondidas, terminada}` y, al terminar, `aciertos`, `tiempo_ms` |
-| `{"accion":"registrar","token":"…","nombre":"Ana"}` | `{ok, nombre, aciertos, tiempo_ms, posicion}` |
+| `{"accion":"registrar","token":"…","nombre":"Ana"}` | `{ok, nombre, aciertos, tiempo_ms, posicion, resultado, mejor}` |
+
+En `registrar`, `nombre`, `aciertos` y `tiempo_ms` son los de esta partida; `resultado` es `nuevo`, `mejorado` o `mantenido`, y `mejor` (`{nombre, aciertos, tiempo_ms}`) y `posicion` describen el récord del apodo que queda en la clasificación (requiere `05_record_por_apodo.sql`).
 
 `pregunta` es `{numero, categoria, dificultad, pregunta, opciones}`. `elegida` y `correcta` son posiciones 0–3 en el orden mostrado. El token se guarda solo en memoria de la página.
 

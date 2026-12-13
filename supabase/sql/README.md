@@ -13,11 +13,36 @@ Una sola: **20 preguntas** (6 fáciles, 8 medias, 6 difíciles), un único ranki
 | `02_funciones_partida.sql` | `trivia_iniciar`, `trivia_pregunta`, `trivia_responder`, `trivia_registrar` (solo `service_role`). |
 | `03_ranking.sql` | `trivia_ranking(p_busqueda, p_pagina, p_tamano)` (lectura pública). |
 | `04_ajuste_permisos_puntuaciones.sql` | Retira a `service_role` los permisos `UPDATE`, `DELETE` y `TRUNCATE` sobre la tabla pública. Ya aplicado en remoto. |
+| `05_record_por_apodo.sql` | Un récord por apodo: índice único sin distinguir mayúsculas y nueva `trivia_registrar` que inserta, mejora o mantiene. Se detiene si ya hay apodos repetidos. |
+| `05a_limpiar_apodos_repetidos.sql` | **Borra filas.** Deja la mejor puntuación de cada apodo repetido. Solo si `91` devuelve filas y con autorización expresa. |
 | `90_verificar_permisos.sql` | Solo lectura. Debe devolver **cero filas**. |
+| `91_diagnostico_apodos_repetidos.sql` | Solo lectura. Lista los apodos repetidos y qué fila se conservaría. |
 
-Orden de una instalación nueva: `00` → `01` → `02` → `03` → `04` → carga del banco privado → `90`.
+Orden de una instalación nueva: `00` → `01` → `02` → `03` → `04` → `05` → carga del banco privado → `90`. Si se vuelve a ejecutar `02`, hay que volver a ejecutar `05` (ambos definen `trivia_registrar`).
 
-Cada script es una transacción y se puede repetir. Sobre `public.trivia_puntuaciones`, `00` es el único que modifica su estructura (la restricción de `aciertos`) y `04` el único que modifica sus permisos (los de `service_role`). Ninguno modifica ni borra filas existentes.
+Cada script es una transacción y se puede repetir. Sobre `public.trivia_puntuaciones`, `00` (la restricción de `aciertos`) y `05` (el índice único por apodo) son los únicos que modifican su estructura, y `04` el único que modifica sus permisos (los de `service_role`). Ningún script borra filas salvo `05a`. Desde `05`, `trivia_registrar` actualiza la fila de un apodo cuando la partida la mejora.
+
+## Récord por apodo (05)
+
+Cada apodo tiene una sola fila en la clasificación, la de su mejor partida. Los apodos se comparan sin distinguir mayúsculas ni las mayúsculas acentuadas (`Ana` = `ANA`, `Ñandú` = `ÑANDÚ`), con la misma clave que usa el índice: `lower(translate(nombre, 'ÁÉÍÓÚÜÑ', 'áéíóúüñ'))`.
+
+| Situación | Resultado | Ranking |
+| --- | --- | --- |
+| Apodo nuevo | `nuevo` | Se inserta la fila. |
+| Más aciertos, o los mismos en menos tiempo oficial | `mejorado` | Se actualiza la fila (apodo tal como se escribió, aciertos, tiempo y fecha). |
+| Menos aciertos, más tiempo o empate exacto | `mantenido` | No cambia. La partida queda registrada igualmente. |
+
+La comparación usa solo los aciertos y el tiempo oficiales de la sesión. El índice único y el bloqueo de la fila del apodo (`for update`) evitan duplicados y pérdidas con registros simultáneos. Repetir `registrar` con la misma sesión y el mismo apodo devuelve la misma respuesta sin volver a comparar.
+
+### Actualizar un proyecto existente
+
+En el SQL Editor, como `postgres`:
+
+1. `91_diagnostico_apodos_repetidos.sql`. Si devuelve **cero filas**, pasa al paso 3.
+2. Solo con autorización: `05a_limpiar_apodos_repetidos.sql` (conserva la fila `conservar` de cada apodo, borra las `sobrante` y apunta a ella las sesiones). Vuelve a ejecutar `91`: cero filas.
+3. `05_record_por_apodo.sql`.
+4. `90_verificar_permisos.sql`: cero filas.
+5. Volver a desplegar la Edge Function `trivia` (deja pasar `resultado` y `mejor`).
 
 El banco necesita al menos 6 preguntas fáciles, 8 medias y 6 difíciles activas; con menos, `trivia_iniciar` responde `banco_insuficiente`.
 
@@ -26,6 +51,10 @@ Para volver a 0–10 habría que borrar antes las filas con más de 10 aciertos.
 ## Contrato
 
 Las funciones de partida devuelven `{"ok": true, ...}` o `{"ok": false, "error": "codigo"}`:
+
+`trivia_registrar` devuelve `{ok, nombre, aciertos, tiempo_ms, posicion, resultado, mejor}`: `nombre`, `aciertos` y `tiempo_ms` son los de **esta partida**; `resultado` es `nuevo`, `mejorado` o `mantenido`; `mejor` es `{nombre, aciertos, tiempo_ms}`, la fila que queda en la clasificación, y `posicion` su puesto (`null` si se retiró).
+
+Códigos de error:
 
 `demasiadas_solicitudes`, `banco_insuficiente`, `sesion_no_encontrada`, `sesion_expirada`, `numero_invalido`, `fuera_de_orden`, `no_entregada`, `opcion_invalida`, `ya_respondida`, `partida_incompleta`, `nombre_invalido`, `nombre_no_permitido`, `resultado_rechazado`, `ya_registrada`.
 
