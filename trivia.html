@@ -7,20 +7,101 @@
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/menu.css">
-    <!-- Agregar css/trivia.css cuando se desarrolle esta sección. -->
+    <!-- Estilos de la franja de portadas del catálogo (HU-04), reutilizados como fondo. -->
+    <link rel="stylesheet" href="css/catalogo-franja.css">
+    <link rel="stylesheet" href="css/trivia.css">
     <script src="js/menu.js" defer></script>
-    <!-- Agregar los scripts de esta sección durante su desarrollo. -->
+    <!-- Fondo decorativo: necesita js/juegos.js antes de js/trivia-fondo.js. -->
+    <script src="js/juegos.js" defer></script>
+    <script src="js/trivia-fondo.js" defer></script>
+    <!-- El banco de preguntas debe cargarse antes que la lógica. -->
+    <script src="js/trivia-preguntas.js" defer></script>
+    <script src="js/trivia.js" defer></script>
 </head>
 <body data-pagina="trivia">
     <!-- HU-02: aquí se insertará el menú lateral compartido mediante menu.js. -->
     <nav id="menu-lateral" aria-label="Navegación principal"></nav>
 
-    <main id="contenido-principal">
-        <header>
-            <h1>Trivia gamer</h1>
-            <p>Preguntas para poner a prueba tus conocimientos.</p>
+    <main id="contenido-principal" class="contenido-principal">
+        <header class="hero trivia-hero">
+            <div class="contenedor">
+                <p class="trivia-epica">Zona Gamer</p>
+                <h1>Trivia <span class="texto-degradado">Gamer</span></h1>
+                <p>Pon a prueba lo que sabes de videojuegos, consolas y personajes. Responde, aprende algo nuevo y mira cuántas aciertas.</p>
+            </div>
         </header>
-        <!-- TODO (HU-19): desarrollar el contenido de esta página. -->
+
+        <section class="seccion trivia-seccion" aria-label="Juego de trivia">
+            <div class="contenedor">
+                <div id="trivia-app" class="tarjeta tarjeta-fija trivia-tarjeta" data-estado="inicio">
+
+                    <!-- Pantalla inicial -->
+                    <div id="trivia-inicio" class="trivia-pantalla">
+                        <h2 class="trivia-titulo">¿Cuánto sabes de videojuegos?</h2>
+                        <p class="trivia-texto">
+                            Cada partida tiene <strong><span data-trivia-total>10</span> preguntas</strong> al azar,
+                            con 4 opciones y una sola respuesta correcta. Después de contestar verás si acertaste
+                            y, cuando haya, una explicación breve.
+                        </p>
+                        <div id="trivia-aviso" class="trivia-aviso" role="status" hidden></div>
+                        <button id="trivia-comenzar" class="btn btn-primario trivia-boton" type="button">Comenzar trivia</button>
+                        <noscript><p class="trivia-texto">La trivia necesita JavaScript activado para funcionar.</p></noscript>
+                    </div>
+
+                    <!-- Pantalla de partida -->
+                    <div id="trivia-partida" class="trivia-pantalla" hidden>
+                        <div class="trivia-progreso">
+                            <div class="trivia-progreso-cabecera">
+                                <p id="trivia-progreso-texto" class="trivia-progreso-texto">Pregunta 1 de 10</p>
+                                <!-- Música de fondo: aria-pressed="true" significa que está activada. -->
+                                <button id="trivia-musica" class="trivia-musica" type="button" aria-pressed="true" aria-label="Música">
+                                    <svg class="trivia-musica-icono trivia-musica-icono--on" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                        <path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/>
+                                        <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <svg class="trivia-musica-icono trivia-musica-icono--off" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                        <path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/>
+                                        <path d="m16 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span class="trivia-musica-texto" aria-hidden="true">Música · <span id="trivia-musica-estado">Activada</span></span>
+                                </button>
+                            </div>
+                            <div id="trivia-barra" class="trivia-barra" role="progressbar" aria-label="Progreso de la trivia" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1"></div>
+                        </div>
+
+                        <div class="trivia-datos">
+                            <span id="trivia-categoria" class="trivia-dato trivia-dato-categoria"></span>
+                            <span id="trivia-dificultad" class="trivia-dato trivia-dato-dificultad"></span>
+                        </div>
+
+                        <h2 id="trivia-pregunta" class="trivia-pregunta" tabindex="-1"></h2>
+
+                        <div id="trivia-opciones" class="trivia-opciones" role="group" aria-labelledby="trivia-pregunta"></div>
+
+                        <!-- Siempre presente (aunque esté vacía) para que el lector de pantalla anuncie el resultado. -->
+                        <div id="trivia-retro" class="trivia-retro" role="status" aria-live="polite" aria-atomic="true"></div>
+
+                        <div class="trivia-acciones">
+                            <button id="trivia-siguiente" class="btn btn-primario trivia-boton" type="button" disabled>Siguiente pregunta</button>
+                        </div>
+                    </div>
+
+                    <!-- Pantalla final -->
+                    <div id="trivia-final" class="trivia-pantalla" hidden>
+                        <p class="trivia-epica trivia-epica-final">Partida terminada</p>
+                        <h2 id="trivia-final-titulo" class="trivia-titulo" tabindex="-1">Trivia completada</h2>
+                        <p id="trivia-final-resumen" class="trivia-resumen"></p>
+                        <button id="trivia-reiniciar" class="btn btn-primario trivia-boton" type="button">Jugar otra vez</button>
+                    </div>
+
+                </div>
+
+                <!-- Control del fondo animado; js/trivia-fondo.js lo muestra si el fondo se crea. -->
+                <div class="trivia-fondo-control">
+                    <button id="trivia-fondo-boton" class="trivia-fondo-boton" type="button" hidden>Pausar animación de fondo</button>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Pie de página compartido; se completará junto con HU-02. -->
