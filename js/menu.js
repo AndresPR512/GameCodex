@@ -26,7 +26,7 @@
       titulo: "Consultar videojuegos",
       enlaces: [
         { texto: "Fichas de videojuegos", pagina: "ficha", fase: "mvp", nota: "Elige un juego en el catálogo" },
-        { texto: "Favoritos", archivo: "favoritos.html", pagina: "favoritos", fase: "v2" },
+        { texto: "Favoritos", archivo: "favoritos.html", pagina: "favoritos", fase: "mvp" },
         { texto: "Galería", archivo: "galeria.html", pagina: "galeria", fase: "backlog" }
       ]
     },
