@@ -1,0 +1,9 @@
+{
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.16",
+    "supabase": "^3.6.0"
+  },
+  "scripts": {
+    "test:sql": "node --test supabase/pruebas/leaderboard.test.mjs"
+  }
+}
