@@ -20,8 +20,8 @@
      - URL del proyecto: https://<referencia>.supabase.co (sin barra final).
      - Clave PUBLICABLE: empieza por "sb_publishable_".
      Mientras sigan los marcadores, el modo competitivo queda deshabilitado. */
-  const SUPABASE_URL = "PENDIENTE_SUPABASE_URL";
-  const SUPABASE_CLAVE_PUBLICABLE = "PENDIENTE_SUPABASE_CLAVE_PUBLICABLE";
+  const SUPABASE_URL = "https://ntdbgbxrofkahxajndry.supabase.co";
+  const SUPABASE_CLAVE_PUBLICABLE = "sb_publishable__EGyrzw4-_IG08F5ZzAWhg_QiKGDPzL";
   /* --------------------------------------------------------------------- */
 
   const MARCADOR = /^PENDIENTE_/;
