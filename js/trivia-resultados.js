@@ -72,10 +72,14 @@
 
   // Cuenta a partir de las respuestas registradas (lo que el jugador hizo de
   // verdad), no de un contador aparte. "total" es el número de preguntas.
-  function calcularResumen(respuestas, total) {
+  // "oficiales": aciertos calculados por el servidor (modo competitivo); si
+  // llegan, mandan sobre el recuento local.
+  function calcularResumen(respuestas, total, oficiales) {
     const lista = Array.isArray(respuestas) ? respuestas : [];
     const cantidad = Number.isInteger(total) && total > 0 ? total : lista.length;
-    const aciertos = lista.filter(function (r) { return r && r.acierto === true; }).length;
+    const aciertos = Number.isInteger(oficiales) && oficiales >= 0 && oficiales <= cantidad
+      ? oficiales
+      : lista.filter(function (r) { return r && r.acierto === true; }).length;
     return {
       aciertos: aciertos,
       incorrectas: cantidad - aciertos,
@@ -183,18 +187,20 @@
   }
 
   // Tarjeta del tiempo de respuesta. null si no hay tiempo o falta el cronómetro.
-  function crearEstadisticaTiempo(tiempoMs) {
+  // El oficial (servidor) se muestra con décimas, como en la clasificación.
+  function crearEstadisticaTiempo(tiempoMs, oficial) {
     const cronometro = window.GameCodexTriviaCronometro;
     if (!Number.isFinite(tiempoMs) || tiempoMs < 0 || !cronometro) return null;
     const item = crear("li", "trivia-estadistica trivia-estadistica--tiempo");
-    const valor = crear("time", "trivia-estadistica-valor", cronometro.formatear(tiempoMs));
+    const texto = oficial && cronometro.formatearDecimas ? cronometro.formatearDecimas(tiempoMs) : cronometro.formatear(tiempoMs);
+    const valor = crear("time", "trivia-estadistica-valor", texto);
     valor.setAttribute("datetime", "PT" + (Math.round(tiempoMs) / 1000) + "S");
     item.appendChild(valor);
-    item.appendChild(crear("span", "trivia-estadistica-etiqueta", "Tiempo"));
+    item.appendChild(crear("span", "trivia-estadistica-etiqueta", oficial ? "Tiempo oficial" : "Tiempo"));
     return item;
   }
 
-  function crearMarcador(resumen, tiempoMs) {
+  function crearMarcador(resumen, tiempoMs, oficial) {
     const marcador = crear("div", "trivia-marcador");
     marcador.appendChild(crearAnillo(resumen));
 
@@ -213,7 +219,7 @@
     lista.appendChild(crearEstadistica("trivia-estadistica--incorrectas", String(resumen.incorrectas),
       resumen.incorrectas === 1 ? "Incorrecta" : "Incorrectas"));
     lista.appendChild(crearEstadistica("trivia-estadistica--porcentaje", resumen.porcentaje + "%", "De aciertos"));
-    const tiempo = crearEstadisticaTiempo(tiempoMs);
+    const tiempo = crearEstadisticaTiempo(tiempoMs, oficial);
     if (tiempo) {
       lista.appendChild(tiempo);
       lista.classList.add("trivia-estadisticas--con-tiempo"); // 2 × 2 en lugar de 3 columnas.
@@ -348,13 +354,16 @@
       throw new Error("Faltan los contenedores de resultados.");
     }
     const respuestas = datos && Array.isArray(datos.respuestas) ? datos.respuestas : [];
-    const resumen = calcularResumen(respuestas, datos && datos.total);
-    if (datos && Number.isInteger(datos.aciertos) && datos.aciertos !== resumen.aciertos) {
+    // Competitivo (oficial): aciertos y tiempo del servidor. Práctica: se
+    // cuentan las respuestas registradas, como siempre.
+    const oficial = Boolean(datos && datos.oficial === true);
+    const resumen = calcularResumen(respuestas, datos && datos.total, oficial ? datos.aciertos : undefined);
+    if (!oficial && datos && Number.isInteger(datos.aciertos) && datos.aciertos !== resumen.aciertos) {
       console.warn("[Trivia] El contador de aciertos no coincide con las respuestas registradas; se usan las respuestas.");
     }
 
     destinos.resumen.dataset.nivel = resumen.nivel.id;
-    destinos.resumen.replaceChildren(crearMarcador(resumen, datos && datos.tiempoMs), crearValoracion(resumen.nivel));
+    destinos.resumen.replaceChildren(crearMarcador(resumen, datos && datos.tiempoMs, oficial), crearValoracion(resumen.nivel));
     destinos.revision.replaceChildren(crearRevision(respuestas, resumen));
     destinos.revision.hidden = respuestas.length === 0;
     return resumen;

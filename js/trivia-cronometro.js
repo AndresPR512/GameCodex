@@ -6,10 +6,11 @@
    así no se desvía aunque el navegador frene los intervalos (pestaña oculta).
 
    Orden de carga: antes que js/trivia-resultados.js y js/trivia.js (defer).
-   API: window.GameCodexTriviaCronometro = { crear, formatear }
+   API: window.GameCodexTriviaCronometro = { crear, formatear, formatearDecimas }
    - crear([reloj]) → { reanudar, pausar, reiniciar, activo, tiempo }
      "reloj" es opcional (función que devuelve ms); sirve para las pruebas.
    - formatear(ms) → "MM:SS" o "H:MM:SS" desde una hora.
+   - formatearDecimas(ms) → "MM:SS.d" (tiempo oficial y clasificación).
 
    Nota: es un valor calculado en el navegador; para un ranking competitivo
    debe validarse en el servidor.
@@ -58,5 +59,11 @@
     return (horas ? horas + ":" : "") + dosCifras(minutos) + ":" + dosCifras(segundos);
   }
 
-  global.GameCodexTriviaCronometro = { crear: crear, formatear: formatear };
-})(window);
+  // Con décimas (tiempo oficial y ranking). Trunca: 1999 ms → "00:01.9".
+  function formatearDecimas(ms) {
+    const decimas = Number.isFinite(ms) && ms > 0 ? Math.floor(ms / 100) : 0;
+    return formatear(Math.floor(decimas / 10) * 1000) + "." + (decimas % 10);
+  }
+
+  global.GameCodexTriviaCronometro = { crear: crear, formatear: formatear, formatearDecimas: formatearDecimas };
+})(typeof window !== "undefined" ? window : globalThis);

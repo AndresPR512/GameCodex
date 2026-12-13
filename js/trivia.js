@@ -2,19 +2,21 @@
    GameCodex | trivia.js (HU-19)
    Interfaz de la trivia gamer. Los datos viven en js/trivia-preguntas.js.
    Orden de carga (defer): trivia-config.js, trivia-preguntas.js,
-   trivia-practica.js, trivia-cronometro.js y trivia-resultados.js; trivia.js al final.
+   trivia-practica.js, trivia-api.js, trivia-competitivo.js,
+   trivia-cronometro.js, trivia-resultados.js y trivia-ranking.js; trivia.js al final.
 
    Bloques: 1 configuración, 2 utilidades, 4 partida (estado de la interfaz),
-            5 interfaz, 5b música, 5c efectos,
-            5d cronómetro (cálculo en js/trivia-cronometro.js), 6 arranque.
+            5 interfaz, 5a modo y cantidad, 5b música, 5c efectos,
+            5d cronómetro (cálculo en js/trivia-cronometro.js),
+            5e incidencias, 5f partida, 5g registro y clasificación, 6 arranque.
    La partida la dirige un "proveedor" con promesas (iniciar, pregunta,
-   responder). El de práctica (local, sin red) está en js/trivia-practica.js,
-   junto con la validación del banco y la selección de preguntas (los
-   antiguos bloques 3 y 4 sin DOM).
+   responder). Práctica (local, sin red): js/trivia-practica.js.
+   Competitivo (servidor): js/trivia-competitivo.js sobre js/trivia-api.js;
+   sin Supabase configurado queda deshabilitado y la página no usa la red.
    El fondo animado de la sección está aparte, en js/trivia-fondo.js.
-   La pantalla de resultados (HU-20) se dibuja en js/trivia-resultados.js.
-   Para ampliar (estadísticas, ranking) la partida avisa al terminar con el
-   evento "gamecodex:trivia-finalizada" y no guarda nada.
+   La pantalla de resultados (HU-20) se dibuja en js/trivia-resultados.js y
+   la clasificación global en js/trivia-ranking.js (solo se carga al abrirla).
+   Al terminar, la partida avisa con el evento "gamecodex:trivia-finalizada".
    ========================================================================== */
 (function () {
   "use strict";
@@ -32,7 +34,18 @@
       resultado: { ruta: "audio/gong.wav", volumen: 0.45 } // Pantalla final.
     },
     // Único mensaje que ve el jugador si el banco falla; el detalle va a la consola.
-    mensajeNoDisponible: "La trivia no está disponible en este momento. Inténtalo de nuevo más tarde."
+    mensajeNoDisponible: "La trivia no está disponible en este momento. Inténtalo de nuevo más tarde.",
+    // Mensajes del modo competitivo por tipo de fallo (js/trivia-competitivo.js → clasificar).
+    // Nunca se muestran códigos ni detalles técnicos.
+    mensajes: {
+      reintentar: "No pudimos comunicarnos con el servidor. Revisa tu conexión y pulsa «Reintentar».",
+      reintentarRespuesta: "No pudimos confirmar tu respuesta. Tu elección se mantiene: pulsa «Reintentar» para enviarla de nuevo.",
+      caducada: "Esta partida competitiva caducó o ya no está disponible. Empieza una nueva cuando quieras.",
+      limite: "Has empezado muchas partidas seguidas. Espera unos {minutos} minutos o juega en modo práctica mientras tanto.",
+      no_disponible: "El modo competitivo no está disponible ahora. Puedes jugar en modo práctica mientras tanto.",
+      irrecuperable: "Algo salió mal con esta partida competitiva. Empieza una nueva cuando quieras.",
+      inicio: "No pudimos empezar la partida competitiva. Revisa tu conexión e inténtalo de nuevo."
+    }
   };
 
   /* ---------- 2. Utilidades ---------- */
@@ -49,17 +62,24 @@
 
   // Validación del banco, selección y corrección locales: js/trivia-practica.js.
   const Practica = window.GameCodexTriviaPractica;
+  const Competitivo = window.GameCodexTriviaCompetitivo;
+  const Api = window.GameCodexTriviaApi;
+  // Cliente del servidor (crearlo no usa la red). null si falta algún módulo;
+  // api.disponible es false si Supabase no está configurado.
+  let api = null;
 
   // Partida en curso (null antes de la primera). Se sustituye entera al
   // empezar otra; lo que responda el proveedor de una partida anterior se
   // descarta comparando con "partida".
-  // { proveedor, total, actual (pregunta mostrada), respondida, ocupado,
-  //   terminada, aciertos (los del proveedor al terminar), respuestas }
+  // { proveedor, modo, total, actual (pregunta mostrada), respondida, ocupado,
+  //   iniciando, terminada, aciertos y tiempoOficial (del proveedor al terminar),
+  //   pendiente (elección enviada sin confirmar), respuestas,
+  //   registro (confirmado), registrando, salidaAvisada }
   let partida = null;
 
-  // Cantidad de preguntas de la práctica. El selector (etapa siguiente)
-  // escribirá data-cantidad en #trivia-app; sin él, o con un valor no
-  // admitido, se usa la predeterminada (10).
+  // Cantidad de preguntas de la práctica. El selector escribe data-cantidad
+  // en #trivia-app; sin él, o con un valor no admitido, se usa la
+  // predeterminada (10).
   function cantidadElegida() {
     if (!Practica) return 10;
     const valor = Number(ui.app.dataset.cantidad);
@@ -115,6 +135,33 @@
     ui.relojTiempo = id("trivia-reloj-tiempo");
     ui.musica = id("trivia-musica");
     ui.musicaEstado = id("trivia-musica-estado");
+    // Modo, cantidad y mensajes del inicio.
+    ui.modoCompetitivo = id("trivia-modo-competitivo");
+    ui.competitivoEstado = id("trivia-competitivo-estado");
+    ui.cantidades = id("trivia-cantidades");
+    ui.descripcion = id("trivia-descripcion");
+    ui.descripcionCompetitiva = id("trivia-descripcion-competitiva");
+    ui.inicioMensaje = id("trivia-inicio-mensaje");
+    ui.verRanking = id("trivia-ver-ranking");
+    // Partida competitiva.
+    ui.modoChip = id("trivia-modo-chip");
+    ui.incidencia = id("trivia-incidencia");
+    ui.incidenciaTexto = id("trivia-incidencia-texto");
+    ui.reintentar = id("trivia-reintentar");
+    ui.abandonar = id("trivia-abandonar");
+    // Final, registro y clasificación.
+    ui.notaOficial = id("trivia-nota-oficial");
+    ui.registro = id("trivia-registro");
+    ui.registroForm = id("trivia-registro-form");
+    ui.apodo = id("trivia-apodo");
+    ui.registrar = id("trivia-registrar");
+    ui.registroMensaje = id("trivia-registro-mensaje");
+    ui.registroExito = id("trivia-registro-exito");
+    ui.registroPosicion = id("trivia-registro-posicion");
+    ui.registroDetalle = id("trivia-registro-detalle");
+    ui.cambiarModo = id("trivia-cambiar-modo");
+    ui.finalRanking = id("trivia-final-ranking");
+    ui.ranking = id("trivia-ranking");
     return Object.keys(ui).every(function (clave) { return ui[clave]; });
   }
 
@@ -133,7 +180,8 @@
     ui.app.dataset.estado = nombre;
   }
 
-  // Escribe el número de preguntas por partida donde corresponda.
+  // Escribe el número de preguntas de la práctica donde corresponda (el
+  // competitivo tiene su propia descripción, siempre de 20).
   function mostrarTotalConfigurado() {
     const cantidad = String(cantidadElegida());
     document.querySelectorAll("[data-trivia-total]").forEach(function (el) {
@@ -164,6 +212,64 @@
     mostrarAviso(insuficiente);
     ui.comenzar.disabled = insuficiente;
     return banco;
+  }
+
+  /* ---------- 5a. Modo y cantidad ---------- */
+
+  function competitivoDisponible() {
+    return Boolean(api && api.disponible && Competitivo);
+  }
+
+  // "competitivo" solo si está elegido y disponible; si no, "practica".
+  function modoElegido() {
+    return ui.app.dataset.modo === "competitivo" && competitivoDisponible() ? "competitivo" : "practica";
+  }
+
+  function mensajeInicio(texto) {
+    ui.inicioMensaje.textContent = texto || "";
+    ui.inicioMensaje.hidden = !texto;
+  }
+
+  // Ajusta la pantalla inicial al modo elegido.
+  function actualizarModo() {
+    const competitivo = modoElegido() === "competitivo";
+    ui.app.dataset.modo = competitivo ? "competitivo" : "practica";
+    ui.cantidades.hidden = competitivo;
+    ui.descripcion.hidden = competitivo;
+    ui.descripcionCompetitiva.hidden = !competitivo;
+    mensajeInicio("");
+    if (competitivo) {
+      // El banco local no interviene: lo elige el servidor.
+      mostrarAviso(false);
+      ui.comenzar.disabled = false;
+    } else {
+      prepararBanco(cantidadElegida());
+    }
+  }
+
+  // Lee los selectores de modo y cantidad (delegación en #trivia-inicio).
+  function cambiarSeleccion(evento) {
+    const campo = evento.target;
+    if (campo.name === "trivia-modo") {
+      ui.app.dataset.modo = campo.value;
+      actualizarModo();
+    } else if (campo.name === "trivia-cantidad") {
+      ui.app.dataset.cantidad = campo.value;
+      mostrarTotalConfigurado();
+      actualizarModo();
+    }
+  }
+
+  // Deja el selector competitivo deshabilitado, con su explicación, si no hay servidor.
+  function prepararModos() {
+    const disponible = competitivoDisponible();
+    ui.modoCompetitivo.disabled = !disponible;
+    ui.competitivoEstado.hidden = disponible;
+    ui.verRanking.hidden = !disponible;
+    if (!disponible && api && api.motivo) console.info("[Trivia] Modo competitivo deshabilitado: " + api.motivo);
+    const marcado = ui.inicio.querySelector('input[name="trivia-modo"][value="' + modoElegido() + '"]');
+    if (marcado) marcado.checked = true;
+    actualizarModo();
   }
 
   /* ---------- 5b. Música de fondo ---------- */
@@ -421,25 +527,123 @@
     reanudarReloj();
   }
 
+  /* ---------- 5e. Incidencias (fallos del servidor durante la partida) ---------- */
+
+  // Texto amigable para un fallo ya clasificado ("tipo" de js/trivia-competitivo.js).
+  function textoFallo(r, alResponder) {
+    const tipo = r.tipo || "irrecuperable";
+    if (tipo === "reintentar" || tipo === "bloqueada") {
+      return alResponder ? CONFIG.mensajes.reintentarRespuesta : CONFIG.mensajes.reintentar;
+    }
+    if (tipo === "limite") {
+      const minutos = Math.max(1, Math.ceil((Number(r.reintentarEn) || 600) / 60));
+      return CONFIG.mensajes.limite.replace("{minutos}", String(minutos));
+    }
+    return CONFIG.mensajes[tipo] || CONFIG.mensajes.irrecuperable;
+  }
+
+  function puedeReintentar(r) {
+    return r.tipo === "reintentar" || r.tipo === "bloqueada";
+  }
+
+  // Muestra el panel con el mensaje. "reintento": qué hacer al pulsar
+  // «Reintentar» (null si la partida no se puede continuar).
+  function mostrarIncidencia(p, texto, reintento) {
+    p.reintento = reintento;
+    ui.incidenciaTexto.textContent = texto;
+    ui.reintentar.hidden = !reintento;
+    ui.abandonar.textContent = reintento ? "Abandonar partida" : "Volver al inicio";
+    ui.incidencia.hidden = false;
+    (reintento ? ui.reintentar : ui.abandonar).focus();
+  }
+
+  function ocultarIncidencia() {
+    ui.incidencia.hidden = true;
+    ui.incidenciaTexto.textContent = "";
+  }
+
+  function reintentar() {
+    const p = partida;
+    if (!p || p.ocupado || !p.reintento) return;
+    const reintento = p.reintento;
+    p.reintento = null;
+    reintento();
+  }
+
+  // Deja la partida (fallo irrecuperable o decisión del jugador) y vuelve al inicio.
+  function abandonar() {
+    const p = partida;
+    if (p) {
+      p.abandonada = true;
+      if (p.proveedor.abandonar) p.proveedor.abandonar(); // Las respuestas tardías se ignoran.
+    }
+    ocultarIncidencia();
+    pausarReloj();
+    pausarMusica(true);
+    detenerEfecto();
+    mostrarPantalla("inicio");
+    ui.comenzar.focus();
+  }
+
+  // Fallo del proveedor durante la partida. Práctica: no debería ocurrir (es
+  // local); se informa igual para no dejar la partida colgada.
+  function falloEnPartida(p, r, alResponder, reintento) {
+    if (r.tipo === "cancelada") return;
+    console.warn("[Trivia] " + (alResponder ? "No se pudo registrar la respuesta" : "No se pudo cargar la pregunta") +
+      " (" + r.error + ").");
+    mostrarIncidencia(p, textoFallo(r, alResponder), puedeReintentar(r) ? reintento : null);
+  }
+
+  /* ---------- 5f. Partida ---------- */
+
+  // Bloquea las opciones mientras se espera la corrección: la elegida queda
+  // marcada («Comprobando…») y conserva el foco; las demás se deshabilitan.
+  function marcarEnviando(posicion) {
+    ui.opciones.querySelectorAll(".trivia-opcion").forEach(function (boton, i) {
+      boton.setAttribute("aria-disabled", "true");
+      if (i === posicion) {
+        boton.classList.add("trivia-opcion--enviando");
+        boton.dataset.elegida = "true";
+        boton.querySelector(".trivia-opcion-estado").textContent = "Comprobando…";
+      } else {
+        boton.disabled = true;
+      }
+    });
+  }
+
   // Envía la elección al proveedor. Una sola respuesta por pregunta: mientras
-  // espera ("ocupado") o ya respondida, los demás clics no hacen nada.
+  // espera ("ocupado") o ya respondida, los demás clics no hacen nada. Si la
+  // respuesta quedó sin confirmar ("pendiente"), solo se puede reenviar la
+  // misma elección (el servidor pudo haberla registrado).
   function responder(posicion) {
     const p = partida;
     if (!p || !p.actual || p.respondida || p.ocupado) return;
+    if (p.pendiente !== null && p.pendiente !== posicion) return;
+    enviarRespuesta(p, posicion);
+  }
+
+  function enviarRespuesta(p, posicion) {
     const pregunta = p.actual;
     p.ocupado = true;
-    pausarReloj(); // Lo primero: los efectos y la retroalimentación no cuentan.
+    p.pendiente = posicion;
+    pausarReloj(); // Lo primero: la espera, los efectos y la retroalimentación no cuentan.
+    ocultarIncidencia();
+    marcarEnviando(posicion);
     p.proveedor.responder(pregunta.numero, posicion).then(function (r) {
-      if (partida !== p) return; // Partida reiniciada: la respuesta ya no cuenta.
+      if (partida !== p || p.abandonada) return; // Partida reiniciada o abandonada: ya no cuenta.
       p.ocupado = false;
       if (!r.ok) {
-        console.warn("[Trivia] No se pudo registrar la respuesta (" + r.error + ").");
-        reanudarReloj();
+        const elegida = r.tipo === "bloqueada" && Number.isInteger(r.elegida) ? r.elegida : posicion;
+        falloEnPartida(p, r, true, function () { enviarRespuesta(p, elegida); });
         return;
       }
+      p.pendiente = null;
       p.respondida = true;
       p.terminada = r.terminada;
-      if (r.terminada) p.aciertos = r.aciertos;
+      if (r.terminada) {
+        p.aciertos = r.aciertos;
+        p.tiempoOficial = Number.isFinite(r.tiempoMs) ? r.tiempoMs : null;
+      }
       p.respuestas.push(fichaRespuesta(pregunta, r));
       mostrarCorreccion(pregunta, r);
     });
@@ -454,6 +658,8 @@
 
     ui.opciones.querySelectorAll(".trivia-opcion").forEach(function (boton, i) {
       const estado = boton.querySelector(".trivia-opcion-estado");
+      boton.classList.remove("trivia-opcion--enviando");
+      estado.textContent = "";
       boton.setAttribute("aria-disabled", "true");
       // La elegida conserva el foco; las demás salen del orden de tabulación,
       // así con un solo Tab se llega a «Siguiente pregunta».
@@ -481,10 +687,13 @@
 
     // El foco no se mueve aquí: un cambio de foco puede tapar el anuncio de
     // la región aria-live (#trivia-retro) en los lectores de pantalla.
+    // El servidor puede dar la partida por terminada (es su estado actual).
+    if (correccion.terminada) ui.siguiente.textContent = "Ver resultado";
     ui.siguiente.disabled = false;
   }
 
   // Pasa a la siguiente pregunta o, si la partida terminó, al resultado.
+  // La pregunta se pide al pulsar (sin precarga).
   function siguiente() {
     const p = partida;
     if (!p || !p.respondida || p.ocupado) return;
@@ -493,13 +702,23 @@
       terminar();
       return;
     }
+    pedirSiguiente(p);
+  }
+
+  function pedirSiguiente(p) {
+    const textoBoton = ui.siguiente.textContent;
+    p.ocupado = true;
+    ocultarIncidencia();
     ui.siguiente.disabled = true;
+    ui.siguiente.setAttribute("aria-busy", "true");
+    if (p.modo === "competitivo") ui.siguiente.textContent = "Cargando…";
     p.proveedor.pregunta(p.actual.numero + 1).then(function (r) {
-      if (partida !== p) return;
+      if (partida !== p || p.abandonada) return;
       p.ocupado = false;
+      ui.siguiente.removeAttribute("aria-busy");
+      ui.siguiente.textContent = textoBoton;
       if (!r.ok) {
-        console.warn("[Trivia] No se pudo cargar la siguiente pregunta (" + r.error + ").");
-        ui.siguiente.disabled = false;
+        falloEnPartida(p, r, false, function () { pedirSiguiente(p); });
         return;
       }
       mostrarPregunta(r.pregunta);
@@ -511,17 +730,19 @@
   function resultadoPartida() {
     const total = partida.total;
     const contados = partida.respuestas.filter(function (r) { return r.acierto; }).length;
-    // Los aciertos los da el proveedor al terminar; en práctica coinciden con
-    // las respuestas registradas.
+    // Los aciertos los da el proveedor al terminar (en competitivo, los
+    // oficiales del servidor); en práctica coinciden con las respuestas.
     const aciertos = Number.isInteger(partida.aciertos) ? partida.aciertos : contados;
+    const oficial = partida.proveedor.oficial === true;
     return {
       version: 4,                                   // v1: aciertos, total, respuestas. v2: HU-20. v3: tiempoMs. v4: modo, oficial.
       aciertos: aciertos,
       incorrectas: total - aciertos,
       total: total,
       porcentaje: total ? Math.round((aciertos / total) * 100) : 0,
-      // Tiempo de respuesta en ms enteros (cronómetro local); null sin cronómetro.
-      tiempoMs: tiempoPartidaMs(),
+      // Tiempo en ms enteros: el oficial del servidor en competitivo; en
+      // práctica, el del cronómetro local (null sin cronómetro).
+      tiempoMs: oficial ? partida.tiempoOficial : tiempoPartidaMs(),
       fecha: new Date().toISOString(),
       respuestas: partida.respuestas.map(function (r) { return Object.assign({}, r); }),
       modo: partida.proveedor.modo,                 // "practica" (o "competitivo").
@@ -531,7 +752,8 @@
 
   // Resumen mínimo por si js/trivia-resultados.js no se cargó.
   function resumenBasico(datos) {
-    const tiempo = datos.tiempoMs !== null && Cronometro ? " en " + Cronometro.formatear(datos.tiempoMs) : "";
+    const tiempo = datos.tiempoMs !== null && Cronometro
+      ? " en " + (datos.oficial ? Cronometro.formatearDecimas : Cronometro.formatear)(datos.tiempoMs) : "";
     ui.resultados.replaceChildren(crear("p", "trivia-resumen",
       "Acertaste " + datos.aciertos + " de " + datos.total + " preguntas (" + datos.porcentaje + " %)" + tiempo + "."));
     ui.revision.replaceChildren();
@@ -550,6 +772,7 @@
       console.warn("[Trivia] Se muestra el resultado básico. " + (error && error.message));
       resumenBasico(datos);
     }
+    prepararFinal(partida);
     mostrarPantalla("final");
     sonarEfecto("resultado");
     reanimar(ui.final, "trivia-final-entrada");
@@ -562,40 +785,255 @@
     }));
   }
 
-  // Valida el banco y empieza una partida nueva con otra selección.
-  function iniciar() {
+  // Crea el proveedor del modo elegido (null si la práctica no tiene banco suficiente).
+  function crearProveedor(modo) {
+    if (modo === "competitivo") return Competitivo.crearProveedor(api);
     const cantidad = cantidadElegida();
     mostrarTotalConfigurado();
     const banco = prepararBanco(cantidad);
-    if (banco.validas.length < cantidad) {
+    if (banco.validas.length < cantidad) return null;
+    return Practica.crearProveedor(banco.validas, { cantidad: cantidad });
+  }
+
+  // «Comenzar» y «Jugar otra vez» muestran que se está preparando la partida
+  // (en competitivo hay que esperar al servidor).
+  function marcarPreparando(activo) {
+    [ui.comenzar, ui.reiniciar].forEach(function (boton) {
+      if (activo) {
+        boton.dataset.texto = boton.textContent;
+        boton.textContent = "Preparando partida…";
+        boton.setAttribute("aria-busy", "true");
+      } else if (boton.dataset.texto) {
+        boton.textContent = boton.dataset.texto;
+        delete boton.dataset.texto;
+        boton.removeAttribute("aria-busy");
+      }
+    });
+  }
+
+  // Empieza una partida nueva del modo elegido. Mientras otra se está
+  // preparando, los clics no hacen nada (evita sesiones duplicadas).
+  function iniciar() {
+    if (partida && partida.iniciando) return;
+    const modo = modoElegido();
+    mensajeInicio("");
+    const proveedor = crearProveedor(modo);
+    if (!proveedor) {
       mostrarPantalla("inicio");
       return;
     }
-    const proveedor = Practica.crearProveedor(banco.validas, { cantidad: cantidad });
+    // La partida anterior se abandona: sus respuestas tardías se descartan.
+    if (partida && partida.proveedor.abandonar) partida.proveedor.abandonar();
     const nueva = {
-      proveedor: proveedor, total: cantidad, actual: null, respondida: false,
-      ocupado: true, terminada: false, aciertos: null, respuestas: []
+      proveedor: proveedor, modo: proveedor.modo, total: proveedor.total, actual: null, respondida: false,
+      ocupado: true, iniciando: true, terminada: false, aciertos: null, tiempoOficial: null,
+      pendiente: null, respuestas: [], registro: null, registrando: false, salidaAvisada: false
     };
     partida = nueva; // Desde aquí, lo pendiente de la partida anterior se ignora.
+    ocultarIncidencia();
     reiniciarReloj(); // 00:00; mostrarPregunta() lo pone en marcha.
     // Dentro del clic de «Comenzar» o «Jugar otra vez»: empieza desde el inicio.
     detenerEfecto();
     pausarMusica(true);
     sonarMusica();
+    if (modo === "competitivo") marcarPreparando(true);
     proveedor.iniciar().then(function (r) {
       if (partida !== nueva) return;
       nueva.ocupado = false;
+      nueva.iniciando = false;
+      marcarPreparando(false);
       if (!r.ok) {
         console.warn("[Trivia] No se pudo iniciar la partida (" + r.error + ").");
+        nueva.abandonada = true;
         pausarMusica(true);
-        mostrarAviso(true);
+        if (modo === "competitivo") {
+          mensajeInicio(r.tipo === "reintentar" ? CONFIG.mensajes.inicio : textoFallo(r, false));
+        } else {
+          mostrarAviso(true);
+        }
         mostrarPantalla("inicio");
+        ui.comenzar.focus();
         return;
       }
       nueva.total = r.total;
+      ui.modoChip.hidden = nueva.modo !== "competitivo";
       mostrarPantalla("partida");
       mostrarPregunta(r.pregunta);
     });
+  }
+
+  // «Jugar otra vez» y «Cambiar modo» con un resultado competitivo sin
+  // registrar: el primer clic avisa de que se perderá; el segundo continúa.
+  function confirmarSalidaDelFinal() {
+    const p = partida;
+    if (!p || p.modo !== "competitivo" || p.registro || p.salidaAvisada || !Competitivo) return true;
+    p.salidaAvisada = true;
+    mensajeRegistro("aviso", "Aún no registraste este resultado y se perderá. Pulsa de nuevo para continuar sin registrarlo.");
+    return false;
+  }
+
+  function jugarOtraVez() {
+    if (confirmarSalidaDelFinal()) iniciar();
+  }
+
+  function cambiarModo() {
+    if (partida && partida.iniciando) return;
+    if (!confirmarSalidaDelFinal()) return;
+    if (partida && partida.modo === "competitivo") partida.abandonada = true;
+    mostrarPantalla("inicio");
+    actualizarModo();
+    const marcado = ui.inicio.querySelector('input[name="trivia-modo"]:checked');
+    (marcado || ui.comenzar).focus();
+  }
+
+  // Aviso del navegador al salir de la página con una partida competitiva en
+  // curso o con un resultado competitivo sin registrar.
+  function hayAlgoQuePerder() {
+    const p = partida;
+    if (!p || p.modo !== "competitivo" || p.abandonada) return false;
+    const estado = ui.app.dataset.estado;
+    return estado === "partida" || (estado === "final" && !p.registro);
+  }
+
+  function avisarAlSalir(evento) {
+    if (!hayAlgoQuePerder()) return;
+    evento.preventDefault();
+    evento.returnValue = ""; // Navegadores antiguos.
+  }
+
+  /* ---------- 5g. Registro y clasificación (solo competitivo) ---------- */
+
+  const Ranking = window.GameCodexTriviaRanking;
+  let ranking = null; // Se crea al abrir la clasificación por primera vez.
+
+  function abrirRanking(opciones) {
+    if (!competitivoDisponible() || !Ranking) return;
+    if (!ranking) ranking = Ranking.crear(ui.ranking, api);
+    if (!ranking) return;
+    ranking.abrir(opciones || {});
+  }
+
+  // tipo: "" (informativo), "error" o "aviso".
+  function mensajeRegistro(tipo, texto) {
+    ui.registroMensaje.textContent = texto || "";
+    if (tipo) ui.registroMensaje.dataset.tipo = tipo;
+    else ui.registroMensaje.removeAttribute("data-tipo");
+  }
+
+  // Ajusta la pantalla final al modo: nota oficial, registro y clasificación.
+  function prepararFinal(p) {
+    const competitivo = p.modo === "competitivo";
+    ui.notaOficial.hidden = !competitivo;
+    ui.registro.hidden = !competitivo;
+    ui.finalRanking.hidden = !competitivo || !Ranking;
+    if (!competitivo) return;
+    ui.registroForm.hidden = false;
+    ui.registroExito.hidden = true;
+    ui.apodo.value = "";
+    ui.apodo.readOnly = false;
+    ui.apodo.removeAttribute("aria-invalid");
+    ui.registrar.disabled = false;
+    ui.registrar.textContent = "Registrar";
+    mensajeRegistro("", "");
+  }
+
+  // Envía el apodo. Con un registro anterior sin confirmar, solo se puede
+  // reintentar con el MISMO apodo (el servidor pudo haberlo guardado).
+  function registrar(evento) {
+    evento.preventDefault();
+    const p = partida;
+    if (!p || p.modo !== "competitivo" || !p.terminada || p.registrando || p.registro) return;
+    const bloqueado = p.proveedor.apodoPendiente();
+    const apodo = bloqueado || Api.normalizarApodo(ui.apodo.value);
+    if (!bloqueado && Api.validarApodo(apodo)) {
+      ui.apodo.setAttribute("aria-invalid", "true");
+      mensajeRegistro("error", apodo.length < 3
+        ? "Escribe un apodo de al menos 3 caracteres."
+        : "Usa de 3 a 12 caracteres: letras, números, espacios, guion o guion bajo.");
+      ui.apodo.focus();
+      return;
+    }
+    ui.apodo.removeAttribute("aria-invalid");
+    ui.apodo.value = apodo;
+    ui.apodo.readOnly = true;
+    ui.registrar.disabled = true;
+    ui.registrar.textContent = "Registrando…";
+    mensajeRegistro("", "Registrando tu resultado…");
+    p.registrando = true;
+    p.proveedor.registrar(apodo).then(function (r) {
+      if (partida !== p) return;
+      p.registrando = false;
+      if (r.ok) {
+        mostrarRegistro(p, r);
+        return;
+      }
+      if (r.tipo !== "cancelada") console.warn("[Trivia] No se pudo registrar el resultado (" + r.error + ").");
+      falloRegistro(p, r);
+    });
+  }
+
+  function falloRegistro(p, r) {
+    const tipo = r.tipo;
+    // Registro imposible: ya no hay nada que perder al salir.
+    const cerrar = function (texto) {
+      p.abandonada = true;
+      p.salidaAvisada = true;
+      ui.registrar.disabled = true;
+      ui.registrar.textContent = "Registrar";
+      mensajeRegistro("error", texto);
+    };
+    const bloqueado = Boolean(p.proveedor.apodoPendiente());
+    if (tipo === "reintentar" || tipo === "bloqueada" || (tipo === "apodo" && bloqueado)) {
+      // Apodo bloqueado: el registro pudo haberse guardado con él.
+      ui.registrar.disabled = false;
+      ui.registrar.textContent = "Reintentar registro";
+      mensajeRegistro("error", "No pudimos confirmar el registro. Pulsa «Reintentar registro»: se enviará el mismo apodo.");
+      ui.registrar.focus();
+    } else if (tipo === "apodo" && r.error !== "resultado_rechazado") {
+      ui.apodo.readOnly = false;
+      ui.apodo.setAttribute("aria-invalid", "true");
+      ui.registrar.disabled = false;
+      ui.registrar.textContent = "Registrar";
+      mensajeRegistro("error", r.error === "nombre_no_permitido"
+        ? "Ese apodo no está permitido. Prueba con otro."
+        : "Usa de 3 a 12 caracteres: letras, números, espacios, guion o guion bajo.");
+      ui.apodo.focus();
+    } else if (tipo === "ya_registrada") {
+      cerrar("Este resultado ya se registró en la clasificación.");
+    } else if (tipo === "caducada") {
+      cerrar("La partida caducó antes de registrarla. Juega otra para entrar en la clasificación.");
+    } else if (tipo === "apodo") {
+      cerrar("El servidor no aceptó este resultado, así que no se pudo registrar.");
+    } else if (tipo === "cancelada") {
+      return;
+    } else {
+      // Fallo definitivo de este intento: se puede volver a intentar.
+      ui.apodo.readOnly = Boolean(p.proveedor.apodoPendiente());
+      ui.registrar.disabled = false;
+      ui.registrar.textContent = "Registrar";
+      mensajeRegistro("error", tipo === "limite" ? textoFallo(r, false)
+        : "No se pudo registrar ahora. Inténtalo de nuevo en un momento.");
+    }
+  }
+
+  // Registro confirmado: puesto (si el servidor lo dio), aciertos y tiempo oficiales.
+  function mostrarRegistro(p, r) {
+    p.registro = r;
+    ui.registroForm.hidden = true;
+    mensajeRegistro("", "");
+    ui.registroPosicion.textContent = Number.isInteger(r.posicion)
+      ? "¡Estás en el puesto " + r.posicion + " de la clasificación global!"
+      : "¡Tu resultado quedó registrado!";
+    const tiempo = Cronometro ? Cronometro.formatearDecimas(r.tiempoMs) : (r.tiempoMs / 1000).toFixed(1) + " s";
+    ui.registroDetalle.textContent = r.nombre + " · " + r.aciertos + " de " + p.total + " aciertos · " + tiempo;
+    ui.registroExito.hidden = false;
+    ui.registroExito.focus();
+    if (ranking) ranking.marcarPropio({ nombre: r.nombre, posicion: r.posicion });
+  }
+
+  function verRankingDesdeFinal() {
+    const r = partida && partida.registro;
+    abrirRanking(r ? { propio: { nombre: r.nombre, posicion: r.posicion } } : {});
   }
 
   /* ---------- 6. Arranque ---------- */
@@ -606,16 +1044,26 @@
       console.warn("[Trivia] Falta algún elemento en trivia.html. Revisa los ids que usa js/trivia.js.");
       return;
     }
+    // Crear el cliente no hace peticiones; sin configuración queda no disponible.
+    api = Api && Competitivo ? Api.crear() : null;
     mostrarTotalConfigurado();
     prepararCronometro();
     ui.comenzar.addEventListener("click", iniciar);
     ui.siguiente.addEventListener("click", siguiente);
-    ui.reiniciar.addEventListener("click", iniciar);
+    ui.reiniciar.addEventListener("click", jugarOtraVez);
+    ui.cambiarModo.addEventListener("click", cambiarModo);
     ui.musica.addEventListener("click", alternarMusica);
+    ui.inicio.addEventListener("change", cambiarSeleccion);
+    ui.reintentar.addEventListener("click", reintentar);
+    ui.abandonar.addEventListener("click", abandonar);
+    ui.registroForm.addEventListener("submit", registrar);
+    ui.verRanking.addEventListener("click", function () { abrirRanking({}); });
+    ui.finalRanking.addEventListener("click", verRankingDesdeFinal);
     document.addEventListener("visibilitychange", cambiarVisibilidad);
+    window.addEventListener("beforeunload", avisarAlSalir);
     actualizarBotonMusica();
     mostrarPantalla("inicio");
-    prepararBanco(cantidadElegida());
+    prepararModos(); // También valida el banco de la práctica.
   }
 
   if (document.readyState === "loading") {

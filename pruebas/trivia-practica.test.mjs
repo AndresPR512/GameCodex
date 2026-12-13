@@ -323,9 +323,18 @@ describe("Práctica: bancos insuficientes o incorrectos", () => {
 
 describe("Práctica: sin red", () => {
   test("los scripts del modo práctica no contienen llamadas de red", () => {
-    for (const ruta of ["js/trivia-practica.js", "js/trivia.js", "js/trivia-resultados.js", "js/trivia-cronometro.js"]) {
+    for (const ruta of ["js/trivia-practica.js", "js/trivia-resultados.js", "js/trivia-cronometro.js"]) {
       const codigo = leerScript(ruta);
       assert.doesNotMatch(codigo, /\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|EventSource|GameCodexTriviaApi/, ruta);
+    }
+  });
+
+  test("la red solo se usa a través de js/trivia-api.js (la interfaz y los proveedores no la llaman)", () => {
+    // trivia.js usa el cliente para el modo competitivo, pero nunca hace
+    // peticiones por su cuenta; que la práctica no use la red lo comprueba
+    // trivia-navegador.test.mjs con la página real.
+    for (const ruta of ["js/trivia.js", "js/trivia-competitivo.js", "js/trivia-ranking.js"]) {
+      assert.doesNotMatch(leerScript(ruta), /\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|EventSource/, ruta);
     }
   });
 });

@@ -901,3 +901,322 @@
   .trivia-fondo .pp-brillo { display: none; }
   .trivia-fondo .pp-inclinado { opacity: 0.6; }
 }
+
+/* ---------- 12. Modo competitivo, registro y clasificación (HU-20 ampliada) ---------- */
+
+/* 12a. Selectores del inicio: modo (tarjetas) y número de preguntas (píldoras) */
+.trivia-selector {
+  margin: 0 0 var(--espacio-5);
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.trivia-selector[hidden] { display: none; }
+.trivia-selector-titulo {
+  margin-bottom: var(--espacio-3);
+  padding: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--peso-semibold);
+  color: var(--color-text);
+}
+
+.trivia-modos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espacio-3);
+}
+.trivia-modo { position: relative; display: block; margin: 0; cursor: pointer; }
+.trivia-modo-radio,
+.trivia-cantidad input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.trivia-modo-tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  height: 100%;
+  padding: var(--espacio-4);
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.trivia-modo:hover .trivia-modo-radio:not(:disabled) + .trivia-modo-tarjeta {
+  border-color: var(--epic-6);
+  transform: translateY(-2px);
+}
+.trivia-modo-radio:checked + .trivia-modo-tarjeta {
+  background: var(--color-surface-2);
+  border-color: var(--epic-6);
+  box-shadow: 0 0 0 1px var(--epic-6), 0 0 24px rgba(236, 72, 153, 0.25);
+}
+.trivia-modo-radio:focus-visible + .trivia-modo-tarjeta,
+.trivia-cantidad input:focus-visible + span { outline: 2px solid var(--color-secondary); outline-offset: 3px; }
+.trivia-modo-radio:disabled + .trivia-modo-tarjeta { opacity: 0.55; cursor: not-allowed; }
+.trivia-modo:has(.trivia-modo-radio:disabled) { cursor: not-allowed; }
+.trivia-modo-icono { width: 1.6rem; height: 1.6rem; color: var(--color-secondary); }
+.trivia-modo-radio:checked + .trivia-modo-tarjeta .trivia-modo-icono { color: var(--epic-6); }
+.trivia-modo-nombre {
+  font-family: var(--font-title);
+  font-size: var(--text-base);
+  font-weight: var(--peso-bold);
+  color: var(--color-text);
+}
+.trivia-modo-detalle { font-size: var(--text-sm); color: var(--color-text-muted); }
+.trivia-modo-estado {
+  align-self: flex-start;
+  margin-top: var(--espacio-1);
+  padding: 0 var(--espacio-2);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  color: var(--color-accent);
+  font-size: var(--text-xs);
+  font-weight: var(--peso-semibold);
+}
+.trivia-modo-estado[hidden] { display: none; }
+
+.trivia-cantidades { display: flex; flex-wrap: wrap; gap: var(--espacio-2); }
+.trivia-cantidad { position: relative; margin: 0; cursor: pointer; }
+.trivia-cantidad span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 4rem;
+  min-height: 2.75rem;
+  padding: var(--espacio-2) var(--espacio-4);
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-title);
+  font-weight: var(--peso-bold);
+  color: var(--color-text-muted);
+  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+.trivia-cantidad:hover span { border-color: var(--epic-6); color: var(--color-text); }
+.trivia-cantidad input:checked + span { background: var(--epic-6); border-color: var(--epic-6); color: #fff; }
+
+.trivia-texto[hidden] { display: none; }
+.trivia-aviso--error { border-color: var(--color-danger); }
+.trivia-inicio-acciones { display: flex; flex-wrap: wrap; gap: var(--espacio-3); }
+.trivia-inicio-acciones .btn[hidden],
+.trivia-final-acciones .btn[hidden] { display: none; }
+.trivia-boton[aria-busy="true"] { cursor: progress; }
+
+/* 12b. Partida competitiva: distintivo, opción en espera e incidencias */
+.trivia-modo-chip {
+  padding: var(--espacio-1) var(--espacio-3);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  color: var(--color-accent);
+  font-size: var(--text-xs);
+  font-weight: var(--peso-semibold);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.trivia-modo-chip[hidden] { display: none; }
+
+.trivia-opcion--enviando {
+  border-color: var(--color-secondary);
+  background: var(--color-surface-2);
+}
+.trivia-opcion--enviando .trivia-opcion-estado { color: var(--color-secondary); animation: trivia-pulso-texto 1s ease-in-out infinite; }
+@keyframes trivia-pulso-texto { 50% { opacity: 0.45; } }
+
+.trivia-incidencia {
+  margin-bottom: var(--espacio-4);
+  padding: var(--espacio-4);
+  background: var(--color-bg);
+  border: 1px solid var(--color-danger);
+  border-left-width: 4px;
+  border-radius: var(--radius-sm);
+}
+.trivia-incidencia[hidden] { display: none; }
+.trivia-incidencia-texto { margin: 0 0 var(--espacio-3); font-size: var(--text-sm); color: var(--color-text); }
+.trivia-incidencia-acciones { display: flex; flex-wrap: wrap; gap: var(--espacio-2); }
+.trivia-incidencia-acciones .btn[hidden] { display: none; }
+
+/* 12c. Final competitivo: nota oficial y registro del apodo */
+.trivia-final-acciones { flex-wrap: wrap; gap: var(--espacio-3); }
+.trivia-nota {
+  max-width: 34rem;
+  margin: 0 auto var(--espacio-5);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+.trivia-nota[hidden] { display: none; }
+
+.trivia-registro {
+  margin: 0 0 var(--espacio-5);
+  padding: var(--espacio-5);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  text-align: left;
+}
+.trivia-registro[hidden],
+.trivia-registro-form[hidden],
+.trivia-registro-exito[hidden] { display: none; }
+.trivia-registro-titulo { margin: 0 0 var(--espacio-3); font-size: var(--text-h3); }
+.trivia-registro-fila { display: flex; gap: var(--espacio-2); }
+.trivia-registro-fila .trivia-registro-campo { flex: 1 1 auto; min-width: 0; }
+.trivia-registro-fila .btn { flex: none; }
+.trivia-registro-campo[aria-invalid="true"] { border-color: var(--color-danger); }
+.trivia-registro-campo:read-only { opacity: 0.75; }
+.trivia-registro-ayuda { margin: var(--espacio-2) 0 0; font-size: var(--text-xs); color: var(--color-text-muted); }
+.trivia-registro-mensaje { margin: var(--espacio-2) 0 0; font-size: var(--text-sm); color: var(--color-text-muted); }
+.trivia-registro-mensaje:empty { display: none; }
+.trivia-registro-mensaje[data-tipo="error"] { color: var(--color-danger); }
+.trivia-registro-mensaje[data-tipo="aviso"] { color: var(--color-accent); }
+.trivia-registro-exito { outline: none; text-align: center; animation: trivia-retro-entrada 0.35s ease both; }
+.trivia-registro-posicion {
+  margin: 0 0 var(--espacio-1);
+  font-family: var(--font-title);
+  font-size: var(--text-h3);
+  font-weight: var(--peso-bold);
+  color: var(--color-accent);
+}
+.trivia-registro-detalle { margin: 0; color: var(--color-text-muted); overflow-wrap: anywhere; }
+
+/* 12d. Clasificación global */
+.trivia-ranking { margin-top: var(--espacio-6); outline: none; }
+.trivia-ranking[hidden] { display: none; }
+.trivia-ranking-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  margin-bottom: var(--espacio-4);
+}
+.trivia-ranking-cabecera .trivia-epica { margin-bottom: var(--espacio-2); }
+.trivia-ranking-titulo { margin: 0; }
+.trivia-ranking-vistas {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}
+.trivia-ranking-vista {
+  min-height: 2.5rem;
+  padding: var(--espacio-2) var(--espacio-4);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-family: var(--font-title);
+  font-size: var(--text-sm);
+  font-weight: var(--peso-bold);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.trivia-ranking-vista:hover { color: var(--color-text); }
+.trivia-ranking-vista[aria-pressed="true"] { background: var(--epic-6); color: #fff; }
+.trivia-ranking-vista:focus-visible { outline: 2px solid var(--color-secondary); outline-offset: 2px; }
+
+.trivia-ranking-propio {
+  margin: 0 0 var(--espacio-4);
+  padding: var(--espacio-2) var(--espacio-3);
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-bg);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+.trivia-ranking-propio[hidden],
+.trivia-ranking-buscador[hidden],
+.trivia-ranking-paginas[hidden],
+.trivia-ranking-reintentar[hidden] { display: none; }
+.trivia-ranking-buscador { margin-bottom: var(--espacio-4); }
+.trivia-ranking-estado { margin: 0 0 var(--espacio-3); font-size: var(--text-sm); color: var(--color-text-muted); }
+.trivia-ranking-reintentar { margin-bottom: var(--espacio-4); }
+
+.trivia-ranking-envoltura { overflow-x: auto; transition: opacity 0.2s ease; }
+.trivia-ranking--cargando .trivia-ranking-envoltura { opacity: 0.45; }
+.trivia-ranking-tabla { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.trivia-ranking-tabla th {
+  padding: var(--espacio-2) var(--espacio-3);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--peso-semibold);
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.trivia-ranking-tabla td {
+  padding: var(--espacio-3);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+.trivia-ranking-tabla .trivia-ranking-col-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.trivia-ranking-col-pos { width: 4.5rem; }
+.trivia-ranking-nombre { overflow-wrap: anywhere; font-weight: var(--peso-medio); }
+.trivia-ranking-puesto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 var(--espacio-1);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-title);
+  font-size: var(--text-xs);
+  font-weight: var(--peso-bold);
+  color: var(--color-secondary);
+}
+.trivia-ranking-fila[data-medalla="1"] .trivia-ranking-puesto { border-color: var(--color-accent); color: var(--color-accent); box-shadow: 0 0 14px rgba(250, 204, 21, 0.35); }
+.trivia-ranking-fila[data-medalla="2"] .trivia-ranking-puesto { border-color: #CBD5E1; color: #CBD5E1; }
+.trivia-ranking-fila[data-medalla="3"] .trivia-ranking-puesto { border-color: #F59E0B; color: #F59E0B; }
+.trivia-ranking-fila--propia td { background: rgba(236, 72, 153, 0.12); }
+.trivia-ranking-fila--propia td:first-child { box-shadow: inset 3px 0 0 var(--epic-6); }
+.trivia-ranking-tu {
+  margin-left: var(--espacio-2);
+  padding: 0 var(--espacio-2);
+  border-radius: var(--radius-pill);
+  background: var(--epic-6);
+  color: #fff;
+  font-size: var(--text-xs);
+  font-weight: var(--peso-bold);
+}
+
+.trivia-ranking-paginas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  margin-top: var(--espacio-4);
+}
+.trivia-ranking-pagina { font-size: var(--text-sm); color: var(--color-text-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .trivia-modo-tarjeta,
+  .trivia-cantidad span,
+  .trivia-ranking-envoltura { transition: none; }
+  .trivia-modo:hover .trivia-modo-radio:not(:disabled) + .trivia-modo-tarjeta { transform: none; }
+  .trivia-opcion--enviando .trivia-opcion-estado,
+  .trivia-registro-exito { animation: none; }
+}
+
+@media (max-width: 600px) {
+  .trivia-modos { grid-template-columns: 1fr; }
+  .trivia-registro { padding: var(--espacio-4); }
+  .trivia-ranking-cabecera { align-items: flex-start; }
+}
+
+@media (max-width: 480px) {
+  .trivia-inicio-acciones .btn,
+  .trivia-final-acciones .btn { width: 100%; }
+  .trivia-registro-fila { flex-direction: column; }
+  .trivia-ranking-vistas { width: 100%; }
+  .trivia-ranking-vista { flex: 1 1 0; }
+  .trivia-ranking-tabla th,
+  .trivia-ranking-tabla td { padding: var(--espacio-2); }
+  .trivia-ranking-col-pos { width: 3rem; }
+  .trivia-ranking-paginas .btn { padding: var(--espacio-2) var(--espacio-3); }
+}

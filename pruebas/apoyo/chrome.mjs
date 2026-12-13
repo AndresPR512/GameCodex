@@ -73,7 +73,9 @@ export async function abrirChrome(ejecutable) {
   });
 
   return {
-    async nuevaPagina({ ancho = 1280, alto = 900 } = {}) {
+    // permitir: un origen local (http://127.0.0.1:puerto) al que SÍ se deja
+    // llegar; el resto de http(s) se sigue bloqueando (Fetch.requestPaused).
+    async nuevaPagina({ ancho = 1280, alto = 900, permitir = null } = {}) {
       const { targetId } = await enviar("Target.createTarget", { url: "about:blank" });
       const { sessionId } = await enviar("Target.attachToTarget", { targetId, flatten: true });
       const s = (method, params) => enviar(method, params, sessionId);
@@ -89,6 +91,11 @@ export async function abrirChrome(ejecutable) {
         if (m.method === "Runtime.consoleAPICalled") {
           pagina.consola.push({ tipo: p.type, texto: p.args.map((a) => a.value ?? a.description ?? "").join(" ") });
         }
+        if (m.method === "Fetch.requestPaused") {
+          const permitida = permitir && new URL(p.request.url).origin === permitir;
+          s(permitida ? "Fetch.continueRequest" : "Fetch.failRequest",
+            permitida ? { requestId: p.requestId } : { requestId: p.requestId, errorReason: "BlockedByClient" }).catch(() => {});
+        }
         for (const espera of esperas.splice(0)) {
           if (espera.metodo === m.method) espera.resolver(); else esperas.push(espera);
         }
@@ -98,7 +105,12 @@ export async function abrirChrome(ejecutable) {
       await s("Page.enable");
       await s("Runtime.enable");
       await s("Network.enable");
-      await s("Network.setBlockedURLs", { urls: ["http://*", "https://*", "ws://*", "wss://*"] });
+      if (permitir) {
+        await s("Network.setBlockedURLs", { urls: ["ws://*", "wss://*"] });
+        await s("Fetch.enable", { patterns: [{ urlPattern: "http*" }] });
+      } else {
+        await s("Network.setBlockedURLs", { urls: ["http://*", "https://*", "ws://*", "wss://*"] });
+      }
       await s("Emulation.setFocusEmulationEnabled", { enabled: true });
       await s("Emulation.setDeviceMetricsOverride", { width: ancho, height: alto, deviceScaleFactor: 1, mobile: false });
 
@@ -124,6 +136,9 @@ export async function abrirChrome(ejecutable) {
         await s("Input.dispatchKeyEvent", { type: "keyUp", key: t.key, code: t.code, windowsVirtualKeyCode: t.windowsVirtualKeyCode });
       };
       pagina.tamano = (w, h) => s("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: w < 600 });
+      // Captura PNG de la página entera (para revisar el diseño a mano).
+      pagina.captura = async () =>
+        Buffer.from((await s("Page.captureScreenshot", { format: "png", captureBeyondViewport: true })).data, "base64");
       pagina.cerrar = () => enviar("Target.closeTarget", { targetId });
       return pagina;
     },

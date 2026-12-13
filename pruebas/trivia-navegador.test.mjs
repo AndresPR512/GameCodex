@@ -183,9 +183,43 @@ describe("trivia.html en Chrome (file://, sin red)", { skip: CHROME ? false : "n
       comenzar: !document.getElementById("trivia-comenzar").disabled,
       aviso: document.getElementById("trivia-aviso").hidden,
       proveedor: typeof window.GameCodexTriviaPractica,
-      api: typeof window.GameCodexTriviaApi
+      api: typeof window.GameCodexTriviaApi,
+      modo: document.querySelector('input[name="trivia-modo"]:checked').value,
+      cantidad: document.querySelector('input[name="trivia-cantidad"]:checked').value
     })`);
-    assert.deepEqual(estado, { estado: "inicio", total: "10", comenzar: true, aviso: true, proveedor: "object", api: "undefined" });
+    assert.deepEqual(estado, {
+      estado: "inicio", total: "10", comenzar: true, aviso: true, proveedor: "object", api: "object",
+      modo: "practica", cantidad: "10"
+    });
+  });
+
+  // Sin URL ni clave publicable (marcadores del repositorio) el competitivo
+  // queda deshabilitado y no se ofrece la clasificación. Con TRIVIA_WEB puede
+  // ser una copia anterior sin selector: se omite.
+  test("sin Supabase configurado: competitivo deshabilitado con explicación y sin clasificación", async () => {
+    const r = await pagina.evaluar(`(() => {
+      const radio = document.getElementById("trivia-modo-competitivo");
+      if (!radio) return null;
+      return {
+        deshabilitado: radio.disabled,
+        explicacion: document.getElementById("trivia-competitivo-estado").hidden ? "" : document.getElementById("trivia-competitivo-estado").textContent,
+        verRanking: document.getElementById("trivia-ver-ranking").hidden,
+        ranking: document.getElementById("trivia-ranking").hidden
+      };
+    })()`);
+    if (r === null) return;
+    assert.deepEqual(r, { deshabilitado: true, explicacion: "No disponible por ahora", verRanking: true, ranking: true });
+  });
+
+  test("selector de cantidad: 20 y 30 cambian el total anunciado; 10 lo restablece", async () => {
+    const r = await pagina.evaluar(`(() => {
+      const elegir = (v) => { const i = document.querySelector('input[name="trivia-cantidad"][value="' + v + '"]');
+        i.click(); return document.querySelector("[data-trivia-total]").textContent + "/" + document.getElementById("trivia-app").dataset.cantidad; };
+      if (!document.getElementById("trivia-cantidades")) return null;
+      return [elegir(20), elegir(30), elegir(10)];
+    })()`);
+    if (r === null) return;
+    assert.deepEqual(r, ["20/20", "30/30", "10/10"]);
   });
 
   test("partida predeterminada de 10 preguntas", async () => {
