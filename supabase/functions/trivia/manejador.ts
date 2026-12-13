@@ -54,12 +54,14 @@ export const ESTADOS: Record<string, number> = {
 
 // Solo estos campos salen hacia el navegador, aunque el SQL devolviera más.
 const CAMPOS_PREGUNTA = ["numero", "categoria", "dificultad", "pregunta", "opciones"];
+const CAMPOS_MEJOR = ["nombre", "aciertos", "tiempo_ms"]; // Récord del apodo (05).
 const CAMPOS_RESPUESTA: Record<string, string[]> = {
   iniciar: ["ok", "token", "total", "pregunta"],
   pregunta: ["ok", "pregunta"],
   responder: ["ok", "numero", "id", "elegida", "correcta", "acierto", "explicacion",
     "respondidas", "terminada", "aciertos", "tiempo_ms"],
-  registrar: ["ok", "nombre", "aciertos", "tiempo_ms", "posicion"],
+  // aciertos y tiempo_ms: de la partida; resultado y mejor: el récord del apodo.
+  registrar: ["ok", "nombre", "aciertos", "tiempo_ms", "posicion", "resultado", "mejor"],
 };
 
 function json(estado: number, cuerpo: unknown, cabeceras: Record<string, string> = {}): Response {
@@ -213,6 +215,7 @@ export async function manejar(req: Request, deps: Dependencias): Promise<Respons
 
     const salida = tomar(data, CAMPOS_RESPUESTA[accion]);
     if (esObjeto(salida.pregunta)) salida.pregunta = tomar(salida.pregunta, CAMPOS_PREGUNTA);
+    if (esObjeto(salida.mejor)) salida.mejor = tomar(salida.mejor, CAMPOS_MEJOR);
     return json(200, salida);
   } catch (error) {
     anotar(accion, `excepcion ${error instanceof Error ? error.name : "desconocida"}`);
