@@ -1,4 +1,4 @@
-// HU-04 a HU-07 — Adrián: catálogo de videojuegos con buscador, filtros y orden.
+// HU-04 a HU-08 — Adrián: catálogo de videojuegos con buscador, filtros combinables y orden.
 // Dibuja una tarjeta por cada elemento del arreglo "juegos" de js/juegos.js.
 // Cada juego nuevo que se agregue a juegos.js aparece solo, y sus géneros y
 // plataformas aparecen solos en los filtros.
@@ -30,7 +30,10 @@
   // "indice" es la posición original en juegos.js (orden "Predeterminado").
   const items = [];
 
-  // Opciones del filtro de plataforma: { clave, etiqueta, valores, total }
+  // Opciones del filtro de género: { valor, elemento }
+  const opcionesGenero = [];
+
+  // Opciones del filtro de plataforma: { clave, etiqueta, valores, total, elemento }
   // "valores" son los nombres de plataforma de juegos.js que cubre cada opción.
   const opcionesPlataforma = [];
 
@@ -119,6 +122,7 @@
     const opcion = crear("option", "", texto);
     opcion.value = valor;
     select.appendChild(opcion);
+    return opcion;
   }
 
   // Los géneros y plataformas se leen de juegos.js: no hay listas escritas a mano
@@ -136,7 +140,8 @@
     Array.from(generos.keys())
       .sort(function (a, b) { return a.localeCompare(b, "es"); })
       .forEach(function (genero) {
-        agregarOpcion(selectGenero, genero, genero + " (" + generos.get(genero) + ")");
+        const elemento = agregarOpcion(selectGenero, genero, genero + " (" + generos.get(genero) + ")");
+        opcionesGenero.push({ valor: genero, elemento: elemento });
       });
 
     // Plataformas de más a menos juegos
@@ -155,7 +160,7 @@
     opcionesPlataforma
       .sort(function (a, b) { return b.total - a.total || a.etiqueta.localeCompare(b.etiqueta, "es"); })
       .forEach(function (opcion) {
-        agregarOpcion(selectPlataforma, opcion.clave, opcion.etiqueta + " (" + opcion.total + ")");
+        opcion.elemento = agregarOpcion(selectPlataforma, opcion.clave, opcion.etiqueta + " (" + opcion.total + ")");
       });
   }
 
@@ -223,6 +228,33 @@
     return true;
   }
 
+  // HU-08: al combinar controles, cada opción muestra cuántos juegos quedarían si se eligiera,
+  // teniendo en cuenta la búsqueda y el otro filtro. Las opciones sin juegos se desactivan
+  // para no llegar a una lista vacía. La opción ya elegida nunca se desactiva.
+  function contar(texto, genero, plataforma) {
+    let total = 0;
+    items.forEach(function (item) {
+      if (coincide(item, texto, genero, plataforma)) total++;
+    });
+    return total;
+  }
+
+  function actualizarConteos(texto, genero, plataforma) {
+    const clavePlataforma = plataforma ? plataforma.clave : "";
+
+    opcionesGenero.forEach(function (opcion) {
+      const total = contar(texto, opcion.valor, plataforma);
+      opcion.elemento.textContent = opcion.valor + " (" + total + ")";
+      opcion.elemento.disabled = total === 0 && opcion.valor !== genero;
+    });
+
+    opcionesPlataforma.forEach(function (opcion) {
+      const total = contar(texto, genero, opcion);
+      opcion.elemento.textContent = opcion.etiqueta + " (" + total + ")";
+      opcion.elemento.disabled = total === 0 && opcion.clave !== clavePlataforma;
+    });
+  }
+
   function crearChipFiltro(texto, alQuitar) {
     const chip = crear("button", "chip activo", texto + " ✕");
     chip.type = "button";
@@ -269,6 +301,8 @@
 
     if (contador) contador.textContent = textoContador(visibles, hayActivos);
     if (botonRestablecer) botonRestablecer.disabled = !hayActivos;
+
+    actualizarConteos(texto, genero, plataforma);
 
     mostrarFiltrosActivos(consulta, genero, plataforma);
     mostrarSinResultados(visibles === 0, consulta, genero, plataforma);

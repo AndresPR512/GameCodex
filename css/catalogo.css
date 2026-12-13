@@ -144,6 +144,8 @@
 .filtro-campo select { cursor: pointer; }
 .filtro-campo select:hover { background: var(--color-surface-2); }
 .filtro-campo option { background: var(--color-surface); color: var(--color-text); }
+/* HU-08: opciones que dejarían la lista vacía con los filtros actuales */
+.filtro-campo option:disabled { color: var(--color-text-muted); }
 
 /* Filtros activos (usan .chip.activo de base.css) */
 .catalogo-filtros-activos { margin-bottom: var(--espacio-5); }
