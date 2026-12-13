@@ -1,0 +1,15 @@
+{
+  "type": "module",
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.16",
+    "@supabase/server": "^1.10.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "supabase": "^3.6.0"
+  },
+  "scripts": {
+    "test": "node --test supabase/pruebas/*.test.mjs pruebas/*.test.mjs",
+    "test:sql": "node --test supabase/pruebas/leaderboard.test.mjs",
+    "test:edge": "node --test supabase/pruebas/edge.test.mjs",
+    "test:front": "node --test pruebas/*.test.mjs"
+  }
+}
