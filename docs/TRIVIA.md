@@ -9,9 +9,10 @@ Las preguntas se editan solo en `js/trivia-preguntas.js`. No hace falta tocar `j
 | `trivia.html` | Estructura de la página (inicio, partida y final). |
 | `css/trivia.css` | Estilos de la trivia (clases con prefijo `trivia-`). |
 | `js/trivia-preguntas.js` | Banco de preguntas. Solo datos. |
+| `js/trivia-resultados.js` | Pantalla de resultados (HU-20): puntuación, porcentaje, valoración y «Revisar respuestas». Solo presentación. |
 | `js/trivia.js` | Validación del banco y lógica de la partida. |
 
-`trivia-preguntas.js` debe cargarse antes que `trivia.js` (ya está así en `trivia.html`). El banco es un archivo JS y no un JSON con `fetch()`, para que la página funcione abriéndola directamente con `file://`.
+`trivia-preguntas.js` y `trivia-resultados.js` deben cargarse antes que `trivia.js` (ya está así en `trivia.html`). El banco es un archivo JS y no un JSON con `fetch()`, para que la página funcione abriéndola directamente con `file://`.
 
 ## Formato de una pregunta
 
@@ -65,19 +66,38 @@ Si quedan menos de 10 preguntas válidas, el botón «Comenzar trivia» se desha
 
 Está en `CONFIG.preguntasPorPartida`, al inicio de `js/trivia.js`. El texto «10 preguntas» de la pantalla inicial se actualiza solo. La HU-19 pide 10, así que no lo cambies sin acordarlo.
 
-## Preparado para ampliar (otra HU)
+## Pantalla de resultados (HU-20)
 
-Al terminar una partida, `trivia.js` lanza el evento `gamecodex:trivia-finalizada` en `document`. Una futura pantalla de resultados, estadísticas o historial puede escucharlo sin modificar la lógica de la partida:
+Al terminar, `trivia.js` arma los datos de la partida y se los pasa a `GameCodexTriviaResultados.mostrar()` (`js/trivia-resultados.js`), que dibuja:
+
+- La puntuación (`8 / 10 respuestas correctas`), las incorrectas y el porcentaje, con un indicador circular animado.
+- Un mensaje de valoración con medalla. La escala es por porcentaje: 100 % (10), ≥ 90 % (9), ≥ 70 % (7-8), ≥ 40 % (4-6) y el resto (0-3). Los textos están en `NIVELES`, al inicio del módulo.
+- «Revisar respuestas»: una tarjeta desplegable (`<details>`) por pregunta, con la respuesta elegida, la correcta si se falló y la explicación.
+
+Todo se calcula con las respuestas registradas durante la partida; no hay números fijos. Cada respuesta guarda los textos **tal como se mostraron** (opciones ya mezcladas), por eso la revisión no vuelve a consultar el banco ni usa las posiciones originales.
+
+Si `trivia-resultados.js` no carga, la trivia muestra un resumen básico en texto y sigue funcionando.
+
+## Evento al terminar (para ampliar en otra HU)
+
+Al terminar una partida, `trivia.js` lanza el evento `gamecodex:trivia-finalizada` en `document`. Estadísticas o el futuro ranking pueden escucharlo sin modificar la lógica de la partida:
 
 ```javascript
 document.addEventListener("gamecodex:trivia-finalizada", function (e) {
-  // e.detail = { aciertos, total, respuestas: [{ id, categoria, dificultad, elegida, correcta,
-  //              textoElegida, textoCorrecta, acierto }] }
+  // e.detail = {
+  //   version: 2,
+  //   aciertos, incorrectas, total, porcentaje,   // porcentaje entero de 0 a 100
+  //   fecha,                                        // ISO 8601 de cuando terminó la partida
+  //   respuestas: [{ numero, id, categoria, dificultad, pregunta, explicacion,
+  //                  elegida, correcta, textoElegida, textoCorrecta, acierto }]
+  // }
   // elegida y correcta son posiciones en el orden mostrado (ya mezclado).
 });
 ```
 
-La trivia no guarda nada por sí sola.
+Los campos `aciertos`, `total` y `respuestas` (con sus datos originales) se mantienen igual que en la versión 1; el resto se añadió en HU-20 y es compatible. El nombre del jugador y el tiempo se agregarán cuando se implemente el ranking.
+
+La trivia no guarda nada por sí sola (ni en el navegador ni en red).
 
 ## Probar los cambios
 

@@ -6,8 +6,9 @@
    Bloques: 1 configuración, 2 utilidades, 3 validación del banco,
             4 partida (sin DOM), 5 interfaz, 5b música, 5c efectos, 6 arranque.
    El fondo animado de la sección está aparte, en js/trivia-fondo.js.
-   Para ampliar (resultados, estadísticas, historial) la partida avisa al
-   terminar con el evento "gamecodex:trivia-finalizada" y no guarda nada.
+   La pantalla de resultados (HU-20) se dibuja en js/trivia-resultados.js.
+   Para ampliar (estadísticas, ranking) la partida avisa al terminar con el
+   evento "gamecodex:trivia-finalizada" y no guarda nada.
    ========================================================================== */
 (function () {
   "use strict";
@@ -228,9 +229,12 @@
     partida.respondida = true;
     if (acierto) partida.aciertos++;
     partida.respuestas.push({
+      numero: partida.indice + 1,            // Orden en que se mostró (HU-20).
       id: pregunta.id,
       categoria: pregunta.categoria,
       dificultad: pregunta.dificultad,
+      pregunta: pregunta.pregunta,           // Texto tal como se vio (HU-20).
+      explicacion: pregunta.explicacion,     // "" si la pregunta no tiene (HU-20).
       // Posiciones según el orden mostrado (las opciones se mezclan).
       elegida: elegida,
       correcta: pregunta.correcta,
@@ -273,7 +277,8 @@
     ui.retro = id("trivia-retro");
     ui.siguiente = id("trivia-siguiente");
     ui.finalTitulo = id("trivia-final-titulo");
-    ui.finalResumen = id("trivia-final-resumen");
+    ui.resultados = id("trivia-resultados");
+    ui.revision = id("trivia-revision");
     ui.reiniciar = id("trivia-reiniciar");
     ui.musica = id("trivia-musica");
     ui.musicaEstado = id("trivia-musica-estado");
@@ -556,25 +561,49 @@
     }
   }
 
-  // Muestra el estado de trivia completada y avisa con un evento.
-  function terminar() {
+  // Datos finales de la partida. Es lo que recibe la pantalla de resultados
+  // (HU-20) y el detalle del evento final; el futuro leaderboard partirá de aquí.
+  function resultadoPartida() {
     const total = partida.preguntas.length;
+    return {
+      version: 2,                                   // v1 solo tenía aciertos, total y respuestas.
+      aciertos: partida.aciertos,
+      incorrectas: total - partida.aciertos,
+      total: total,
+      porcentaje: total ? Math.round((partida.aciertos / total) * 100) : 0,
+      fecha: new Date().toISOString(),
+      respuestas: partida.respuestas.map(function (r) { return Object.assign({}, r); })
+    };
+  }
+
+  // Resumen mínimo por si js/trivia-resultados.js no se cargó.
+  function resumenBasico(datos) {
+    ui.resultados.replaceChildren(crear("p", "trivia-resumen",
+      "Acertaste " + datos.aciertos + " de " + datos.total + " preguntas (" + datos.porcentaje + " %)."));
+    ui.revision.replaceChildren();
+  }
+
+  // Muestra la pantalla de resultados (HU-20) y avisa con un evento.
+  function terminar() {
+    const datos = resultadoPartida();
     pausarMusica(true);
-    ui.finalResumen.replaceChildren(
-      document.createTextNode("Acertaste "),
-      crear("span", "trivia-puntaje", String(partida.aciertos)),
-      document.createTextNode(" de " + total + " preguntas.")
-    );
+    const resultados = window.GameCodexTriviaResultados;
+    try {
+      if (!resultados) throw new Error("No se cargó js/trivia-resultados.js.");
+      resultados.mostrar({ resumen: ui.resultados, revision: ui.revision }, datos);
+    } catch (error) {
+      console.warn("[Trivia] Se muestra el resultado básico. " + (error && error.message));
+      resumenBasico(datos);
+    }
     mostrarPantalla("final");
     sonarEfecto("resultado");
     reanimar(ui.final, "trivia-final-entrada");
     ui.finalTitulo.focus();
+    // Copia propia para que quien escuche no pueda alterar lo mostrado.
     document.dispatchEvent(new CustomEvent(CONFIG.eventoFinal, {
-      detail: {
-        aciertos: partida.aciertos,
-        total: total,
-        respuestas: partida.respuestas.map(function (r) { return Object.assign({}, r); })
-      }
+      detail: Object.assign({}, datos, {
+        respuestas: datos.respuestas.map(function (r) { return Object.assign({}, r); })
+      })
     }));
   }
 

@@ -16,6 +16,8 @@
     <script src="js/trivia-fondo.js" defer></script>
     <!-- El banco de preguntas debe cargarse antes que la lógica. -->
     <script src="js/trivia-preguntas.js" defer></script>
+    <!-- Pantalla de resultados (HU-20); antes que la lógica. -->
+    <script src="js/trivia-resultados.js" defer></script>
     <script src="js/trivia.js" defer></script>
 </head>
 <body data-pagina="trivia">
@@ -86,12 +88,17 @@
                         </div>
                     </div>
 
-                    <!-- Pantalla final -->
+                    <!-- Pantalla final (HU-20): la rellena js/trivia-resultados.js -->
                     <div id="trivia-final" class="trivia-pantalla" hidden>
                         <p class="trivia-epica trivia-epica-final">Partida terminada</p>
                         <h2 id="trivia-final-titulo" class="trivia-titulo" tabindex="-1">Trivia completada</h2>
-                        <p id="trivia-final-resumen" class="trivia-resumen"></p>
-                        <button id="trivia-reiniciar" class="btn btn-primario trivia-boton" type="button">Jugar otra vez</button>
+                        <!-- Puntuación, porcentaje y valoración -->
+                        <div id="trivia-resultados" class="trivia-resultados"></div>
+                        <div class="trivia-final-acciones">
+                            <button id="trivia-reiniciar" class="btn btn-primario trivia-boton" type="button">Jugar otra vez</button>
+                        </div>
+                        <!-- Revisar respuestas: una tarjeta desplegable por pregunta -->
+                        <section id="trivia-revision" class="trivia-revision" aria-labelledby="trivia-revision-titulo"></section>
                     </div>
 
                 </div>
