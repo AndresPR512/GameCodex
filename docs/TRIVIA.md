@@ -42,11 +42,12 @@ Las preguntas se editan solo en `js/trivia-preguntas.js`. No hace falta tocar `j
 - **Agregar:** copia una pregunta al final de la lista, usa el siguiente ID libre (el mayor usado más uno) y recuerda la coma entre registros.
 - **Modificar:** edita el texto, las opciones o la explicación. Si cambias el orden de las opciones, actualiza `correcta`. Deja el `id` igual.
 - **Eliminar:** borra el registro completo. No reutilices su ID.
-- Cada partida toma 10 preguntas al azar, así que conviene tener bastantes más de 10 para que varíen.
+- Cada partida toma 10 preguntas al azar: 3 fáciles, 4 medias y 3 difíciles (`CONFIG.distribucion` en `js/trivia.js`). Si de alguna dificultad no hay suficientes, se completa con preguntas de las otras. Conviene tener bastantes más de las necesarias para que varíen.
+- Las 4 opciones se muestran en orden aleatorio en cada partida. En el banco, `correcta` siempre indica la posición **tal como está escrita** en `opciones`; la trivia la recalcula sola al mezclar.
 
 ## Qué valida la trivia
 
-Antes de cada partida `trivia.js` revisa todo el banco. Si un registro falla, se omite, se escribe un aviso en la consola del navegador (F12) y se muestra un aviso técnico en la pantalla inicial. El resto de la página sigue funcionando.
+Antes de cada partida `trivia.js` revisa todo el banco. Si un registro falla, se omite y se escribe un aviso en la consola del navegador (F12). El jugador no ve detalles técnicos. El resto de la página sigue funcionando.
 
 Se detectan estos problemas:
 
@@ -58,7 +59,7 @@ Se detectan estos problemas:
 - `explicacion` que no es texto.
 - Registros que no son objetos.
 
-Si quedan menos de 10 preguntas válidas, el botón «Comenzar trivia» se deshabilita y se explica el motivo. Si el banco no carga o no es una lista, pasa lo mismo.
+Si quedan menos de 10 preguntas válidas, el botón «Comenzar trivia» se deshabilita y el jugador solo ve un mensaje amigable; el motivo aparece en la consola. Si el banco no carga o no es una lista, pasa lo mismo.
 
 ## Cambiar el número de preguntas por partida
 
@@ -70,7 +71,9 @@ Al terminar una partida, `trivia.js` lanza el evento `gamecodex:trivia-finalizad
 
 ```javascript
 document.addEventListener("gamecodex:trivia-finalizada", function (e) {
-  // e.detail = { aciertos, total, respuestas: [{ id, categoria, dificultad, elegida, correcta, acierto }] }
+  // e.detail = { aciertos, total, respuestas: [{ id, categoria, dificultad, elegida, correcta,
+  //              textoElegida, textoCorrecta, acierto }] }
+  // elegida y correcta son posiciones en el orden mostrado (ya mezclado).
 });
 ```
 
@@ -79,5 +82,4 @@ La trivia no guarda nada por sí sola.
 ## Probar los cambios
 
 1. Abre `trivia.html` (doble clic o con un servidor local).
-2. Si algo está mal en el banco, aparece el aviso técnico en la pantalla inicial.
-3. Revisa la consola del navegador: cada registro omitido explica el motivo.
+2. Revisa la consola del navegador: cada registro omitido explica el motivo.
