@@ -13,6 +13,7 @@ const BASE = leer("./base-simulada.sql");
 const leerSql = (n) => leer(`../sql/${n}.sql`);
 const MIGRACION = leerSql("00_migracion_aciertos_20");
 const SQL = ["01_esquema", "02_funciones_partida", "03_ranking"].map(leerSql);
+const RECORD = leerSql("05_record_por_apodo"); // Un récord por apodo (incremental).
 // Tabla tal como está hoy en el proyecto, antes de la migración.
 assert.equal(BASE.split("between 0 and 20").length, 2);
 const BASE_ACTUAL = BASE.replace("between 0 and 20", "between 0 and 10");
@@ -45,7 +46,7 @@ async function crearBase({ sql = true, preguntas = true, base = BASE } = {}) {
 
 async function aplicar(db) {
   await db.exec("set role supa_postgres");
-  for (const archivo of [MIGRACION, ...SQL]) await db.exec(archivo);
+  for (const archivo of [MIGRACION, ...SQL, RECORD]) await db.exec(archivo);
   await db.exec("reset role");
 }
 
@@ -122,16 +123,24 @@ describe("Instalación y permisos", () => {
     assert.equal((await vacia.query("select count(*)::int c from pg_namespace where nspname = 'trivia_privado'")).rows[0].c, 0);
   });
 
-  test("los scripts se pueden repetir y no alteran la tabla pública", async () => {
+  test("los scripts se pueden repetir y no alteran la tabla pública (05 solo añade su índice)", async () => {
     const nueva = await crearBase({ sql: false });
     await admin(nueva, "insert into public.trivia_puntuaciones (nombre, aciertos, tiempo_ms) values ('Previo', 5, 1234)");
     const antes = await instantanea(nueva);
     assert.equal(antes.datos.length, 1);
     await nueva.exec("reset role");
     await aplicar(nueva);
+    await nueva.exec("set role service_role");
+    const despues = await instantanea(nueva);
+    await nueva.exec("reset role");
     await aplicar(nueva);
     await nueva.exec("set role service_role");
-    assert.deepEqual(await instantanea(nueva), antes);
+    assert.deepEqual(await instantanea(nueva), despues, "repetible");
+    const { indices, ...resto } = despues;
+    const { indices: indicesAntes, ...restoAntes } = antes;
+    assert.deepEqual(resto, restoAntes);
+    assert.deepEqual(indices.filter((i) => !indicesAntes.includes(i)).map((i) => i.replace(/\s+/g, " ")),
+      ["CREATE UNIQUE INDEX trivia_puntuaciones_apodo_unico ON public.trivia_puntuaciones USING btree (lower(translate((nombre)::text, 'ÁÉÍÓÚÜÑ'::text, 'áéíóúüñ'::text)))"]);
   });
 
   test("04 retira UPDATE, DELETE y TRUNCATE a service_role y se puede repetir", async () => {
@@ -371,7 +380,8 @@ describe("Registro", () => {
     test("registra una sola vez con los datos del servidor", async () => {
       const { token, final } = await jugar(db, { aciertos: 17, segundos: 1 });
       const r = await llamar(db, "trivia_registrar", token, "  Señor   Ñu ");
-      assert.deepEqual(r, { ok: true, nombre: "Señor Ñu", aciertos: 17, tiempo_ms: final.tiempo_ms, posicion: 1 });
+      assert.deepEqual(r, { ok: true, nombre: "Señor Ñu", aciertos: 17, tiempo_ms: final.tiempo_ms, posicion: 1,
+        resultado: "nuevo", mejor: { nombre: "Señor Ñu", aciertos: 17, tiempo_ms: final.tiempo_ms } });
       assert.deepEqual(await llamar(db, "trivia_registrar", token, "Señor Ñu"), r, "reintento idéntico");
       assert.equal((await llamar(db, "trivia_registrar", token, "Otro")).error, "ya_registrada");
       await admin(db, "update trivia_privado.sesiones set expira_en = clock_timestamp() - interval '1 second'");
@@ -447,6 +457,143 @@ describe("Estructura real de la tabla", () => {
     assert.deepEqual([...new Set(usos)].sort(), ["from", "into"]);
     assert.doesNotMatch(codigo, /\b(drop|truncate)\b/i);
     assert.doesNotMatch(codigo, /(alter|create)\s+(table|policy|trigger|index)[^;]*trivia_puntuaciones/i);
+  });
+
+  test("05 no borra filas: solo añade el índice único y actualiza el récord desde trivia_registrar", () => {
+    const codigo = RECORD.replace(/--.*$/gm, "").replace(/raise exception[^;]*;/g, "").replace(/v_fila\s+public\.trivia_puntuaciones;/g, "");
+    const usos = [...codigo.matchAll(/(\S+)\s+public\.trivia_puntuaciones/g)].map((m) => m[1].toLowerCase());
+    assert.deepEqual([...new Set(usos)].sort(), ["from", "into", "on", "update"]);
+    assert.doesNotMatch(codigo, /\b(delete|drop|truncate)\b/i);
+    assert.doesNotMatch(codigo, /(alter|create)\s+(table|policy|trigger)[^;]*trivia_puntuaciones/i);
+  });
+});
+
+describe("Récord por apodo (05)", () => {
+  let db;
+  before(async () => { db = await crearBase(); });
+  beforeEach(async () => {
+    await admin(db, "delete from trivia_privado.sesion_preguntas");
+    await admin(db, "delete from trivia_privado.sesiones");
+    await admin(db, "delete from trivia_privado.limites");
+    await admin(db, "delete from public.trivia_puntuaciones");
+  });
+
+  // Partida completa con aciertos y tiempo oficiales fijados (deterministas).
+  async function partida(aciertos, tiempo) {
+    const { token } = await jugar(db);
+    await admin(db, "update trivia_privado.sesiones set aciertos = $1, tiempo_ms = $2 where token_hash = $3",
+      [aciertos, tiempo, huella(token)]);
+    return token;
+  }
+  const registrar = (token, nombre) => llamar(db, "trivia_registrar", token, nombre);
+  const tabla = async () => (await admin(db, "select nombre, aciertos, tiempo_ms::int as t from public.trivia_puntuaciones order by nombre"));
+  const sinPosicion = ({ posicion, ...r }) => r;
+
+  test("primer registro: se inserta y devuelve la partida, el récord y el puesto", async () => {
+    await registrar(await partida(15, 50000), "Otro");
+    const r = await registrar(await partida(12, 40000), "Ana");
+    assert.deepEqual(r, { ok: true, nombre: "Ana", aciertos: 12, tiempo_ms: 40000, resultado: "nuevo", posicion: 2,
+      mejor: { nombre: "Ana", aciertos: 12, tiempo_ms: 40000 } });
+  });
+
+  test("mejora por aciertos y por tiempo: se actualiza la misma fila", async () => {
+    await registrar(await partida(12, 40000), "Ana");
+    const masAciertos = await registrar(await partida(14, 60000), "Ana");
+    assert.deepEqual(sinPosicion(masAciertos), { ok: true, nombre: "Ana", aciertos: 14, tiempo_ms: 60000, resultado: "mejorado",
+      mejor: { nombre: "Ana", aciertos: 14, tiempo_ms: 60000 } });
+    const menosTiempo = await registrar(await partida(14, 55000), "Ana");
+    assert.equal(menosTiempo.resultado, "mejorado");
+    assert.deepEqual(menosTiempo.mejor, { nombre: "Ana", aciertos: 14, tiempo_ms: 55000 });
+    assert.deepEqual(await tabla(), [{ nombre: "Ana", aciertos: 14, t: 55000 }]);
+  });
+
+  test("peor o empate exacto: se conserva el récord y la partida queda registrada", async () => {
+    await registrar(await partida(14, 55000), "Ana");
+    for (const [aciertos, tiempo] of [[13, 30000], [14, 56000], [14, 55000]]) {
+      const token = await partida(aciertos, tiempo);
+      const r = await registrar(token, "Ana");
+      assert.deepEqual(sinPosicion(r), { ok: true, nombre: "Ana", aciertos, tiempo_ms: tiempo, resultado: "mantenido",
+        mejor: { nombre: "Ana", aciertos: 14, tiempo_ms: 55000 } }, `${aciertos}/${tiempo}`);
+      const [sesion] = await admin(db, "select estado, resultado from trivia_privado.sesiones where token_hash = $1", [huella(token)]);
+      assert.deepEqual(sesion, { estado: "registrada", resultado: "mantenido" });
+      assert.equal((await registrar(token, "Otra")).error, "ya_registrada");
+    }
+    assert.deepEqual(await tabla(), [{ nombre: "Ana", aciertos: 14, t: 55000 }]);
+  });
+
+  test("mayúsculas y tildes: el mismo apodo; el récord toma la grafía de la partida que lo mejora", async () => {
+    await registrar(await partida(10, 50000), "Ñandú Rojo");
+    assert.equal((await registrar(await partida(9, 40000), "ñANDÚ rojo")).resultado, "mantenido");
+    const mejora = await registrar(await partida(11, 40000), "ÑANDÚ ROJO");
+    assert.deepEqual([mejora.resultado, mejora.nombre, mejora.mejor.nombre], ["mejorado", "ÑANDÚ ROJO", "ÑANDÚ ROJO"]);
+    const peor = await registrar(await partida(1, 40000), "ñandú rojo");
+    assert.deepEqual([peor.resultado, peor.nombre, peor.mejor.nombre], ["mantenido", "ñandú rojo", "ÑANDÚ ROJO"]);
+    assert.deepEqual(await tabla(), [{ nombre: "ÑANDÚ ROJO", aciertos: 11, t: 40000 }]);
+    // Apodos distintos siguen siendo distintos.
+    assert.equal((await registrar(await partida(1, 40000), "Nandu Rojo")).resultado, "nuevo");
+  });
+
+  test("reintento idempotente: misma respuesta y ningún cambio", async () => {
+    const primera = await partida(12, 40000);
+    const r1 = await registrar(primera, "Ana");
+    const segunda = await partida(10, 30000);
+    const r2 = await registrar(segunda, "Ana");
+    const antes = await tabla();
+    assert.deepEqual(await registrar(primera, "Ana"), r1);
+    assert.deepEqual(await registrar(segunda, "Ana"), r2);
+    assert.deepEqual(await tabla(), antes);
+  });
+
+  test("registros simultáneos del mismo apodo: una fila y gana el mejor", async () => {
+    const tokens = [await partida(10, 50000), await partida(16, 70000), await partida(16, 60000), await partida(3, 10000)];
+    const rs = await Promise.all(tokens.map((t) => registrar(t, "Rapido")));
+    assert.ok(rs.every((r) => r.ok));
+    assert.equal(rs.filter((r) => r.resultado === "nuevo").length, 1);
+    assert.deepEqual(await tabla(), [{ nombre: "Rapido", aciertos: 16, t: 60000 }]);
+  });
+
+  test("una sola entrada visible por apodo y puesto coherente con el ranking", async () => {
+    for (const [nombre, aciertos, tiempo] of [["Ana", 10, 50000], ["Beto", 12, 50000], ["ana", 15, 50000],
+      ["Caro", 14, 50000], ["ANA", 2, 10000], ["beto", 11, 1000]]) {
+      const r = await registrar(await partida(aciertos, tiempo), nombre);
+      const { filas } = await llamar(db, "trivia_ranking", null, 1, 50);
+      const fila = filas.find((f) => f.nombre === r.mejor.nombre);
+      assert.equal(r.posicion, fila.posicion, `${nombre}: puesto devuelto = puesto en el ranking`);
+    }
+    const { total, filas } = await llamar(db, "trivia_ranking", null, 1, 50);
+    assert.deepEqual([total, filas.map((f) => [f.posicion, f.nombre, f.aciertos])],
+      [3, [[1, "ana", 15], [2, "Caro", 14], [3, "Beto", 12]]]);
+    const busqueda = await como(db, "anon", () => llamar(db, "trivia_ranking", "AN", 1, 10));
+    assert.deepEqual(busqueda.filas.map((f) => [f.posicion, f.nombre]), [[1, "ana"]]);
+  });
+
+  test("con apodos repetidos 05 se detiene; 91 los muestra y 05a conserva el mejor", async () => {
+    const vieja = await crearBase({ sql: false });
+    await vieja.exec("reset role; set role supa_postgres");
+    for (const archivo of [MIGRACION, ...SQL]) await vieja.exec(archivo);
+    await vieja.exec("set role service_role");
+    await admin(vieja, `insert into public.trivia_puntuaciones (nombre, aciertos, tiempo_ms, creado_en) values
+      ('Ana', 10, 5000, '2026-01-01'), ('ANA', 12, 9000, '2026-01-02'), ('ana', 12, 9000, '2026-01-03'),
+      ('Beto', 5, 1000, '2026-01-01')`);
+    const [mejor] = await admin(vieja, "select id::text from public.trivia_puntuaciones where nombre = 'ANA'");
+    const [sobrante] = await admin(vieja, "select id::text from public.trivia_puntuaciones where nombre = 'Ana'");
+    await admin(vieja, `insert into trivia_privado.sesiones (token_hash, ip_hash, estado, expira_en, aciertos, tiempo_ms, nombre, puntuacion_id)
+      values ('\\x01', 'ip', 'registrada', now() + interval '1 hour', 10, 5000, 'Ana', $1)`, [sobrante.id]);
+
+    await vieja.exec("reset role; set role supa_postgres");
+    await assert.rejects(vieja.exec(RECORD), /Hay 1 apodos repetidos/);
+    await vieja.exec("rollback; reset role");
+    const diagnostico = await admin(vieja, leerSql("91_diagnostico_apodos_repetidos"));
+    assert.deepEqual(diagnostico.map((f) => [f.nombre, f.accion]), [["ANA", "conservar"], ["ana", "sobrante"], ["Ana", "sobrante"]]);
+
+    await vieja.exec("reset role; set role supa_postgres");
+    await vieja.exec(leerSql("05a_limpiar_apodos_repetidos"));
+    await vieja.exec(RECORD);
+    await vieja.exec("reset role");
+    assert.deepEqual(await admin(vieja, "select nombre from public.trivia_puntuaciones order by nombre"), [{ nombre: "ANA" }, { nombre: "Beto" }]);
+    assert.deepEqual(await admin(vieja, "select puntuacion_id from trivia_privado.sesiones"), [{ puntuacion_id: mejor.id }]);
+    assert.deepEqual(await admin(vieja, leerSql("91_diagnostico_apodos_repetidos")), []);
+    assert.deepEqual(await admin(vieja, VERIFICAR), []);
   });
 });
 

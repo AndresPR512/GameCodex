@@ -39,7 +39,7 @@ export async function crearSupabaseLocal({ preguntas = true } = {}) {
   await db.exec(leer("../../supabase/pruebas/base-simulada.sql"));
   await db.exec("set role supa_postgres");
   for (const n of ["00_migracion_aciertos_20", "01_esquema", "02_funciones_partida", "03_ranking",
-    "04_ajuste_permisos_puntuaciones"]) await db.exec(leer(`../../supabase/sql/${n}.sql`));
+    "04_ajuste_permisos_puntuaciones", "05_record_por_apodo"]) await db.exec(leer(`../../supabase/sql/${n}.sql`));
   await db.exec("reset role");
   if (preguntas) await db.exec(preguntasFicticias());
 

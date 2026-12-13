@@ -213,7 +213,7 @@ describe("Aplicación completa (withSupabase + SQL en PGlite)", () => {
     await base.exec(leer("./base-simulada.sql"));
     await base.exec("set role supa_postgres");
     for (const n of ["00_migracion_aciertos_20", "01_esquema", "02_funciones_partida", "03_ranking",
-      "04_ajuste_permisos_puntuaciones"]) await base.exec(leer(`../sql/${n}.sql`));
+      "04_ajuste_permisos_puntuaciones", "05_record_por_apodo"]) await base.exec(leer(`../sql/${n}.sql`));
     await base.exec("reset role");
     if (preguntas) {
       const filas = [["facil", "F", 9], ["media", "M", 12], ["dificil", "D", 9]].flatMap(([dif, letra, n]) =>

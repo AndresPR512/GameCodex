@@ -239,6 +239,11 @@ describe("API: respuestas y errores", () => {
       ["registrar", [TOKEN, "Ana"], registro({ tiempo_ms: -5 })],
       ["registrar", [TOKEN, "Ana"], registro({ posicion: 0 })],
       ["registrar", [TOKEN, "Ana"], registro({ posicion: "3" })],
+      // Récord por apodo: resultado conocido y mejor con aciertos 0–20 y tiempo válido.
+      ["registrar", [TOKEN, "Ana"], registro({ resultado: "otro" })],
+      ["registrar", [TOKEN, "Ana"], registro({ resultado: "mantenido", mejor: "Ana" })],
+      ["registrar", [TOKEN, "Ana"], registro({ resultado: "mantenido", mejor: { nombre: "Ana", aciertos: 21, tiempo_ms: 1 } })],
+      ["registrar", [TOKEN, "Ana"], registro({ resultado: "mantenido", mejor: { nombre: "Ana", aciertos: 5, tiempo_ms: 0 } })],
       // Ranking: página y tamaño pedidos, filas que cuadran con total, orden de posiciones.
       ["ranking", [], ranking([fila({ nombre: null })])],
       ["ranking", [], ranking([fila()], { pagina: 2 })],
@@ -275,6 +280,9 @@ describe("API: respuestas y errores", () => {
       ["responder", [TOKEN, 20, 0], respuestaValida({ numero: 20, elegida: 0, correcta: 0, acierto: true, explicacion: "", id: "ABCD-12345", respondidas: 20, terminada: true, aciertos: 20, tiempo_ms: 7200000 })],
       // Reintento de registrar tras moderar la fila pública: posicion null.
       ["registrar", [TOKEN, " Ana "], { ok: true, nombre: "Ana", aciertos: 0, tiempo_ms: 1, posicion: null }],
+      // Récord mantenido: mejor es la fila del apodo (puede tener otras mayúsculas).
+      ["registrar", [TOKEN, "ana"], { ok: true, nombre: "ana", aciertos: 3, tiempo_ms: 9, posicion: 2, resultado: "mantenido",
+        mejor: { nombre: "Ana", aciertos: 8, tiempo_ms: 5 } }],
       // Opciones vacías y textos con espacios internos son válidos en el esquema.
       ["pregunta", [TOKEN, 20], { ok: true, pregunta: { ...preguntaValida(20), opciones: ["", "b", "c", "d"], categoria: " Cine " } }],
       // Con búsqueda, las posiciones son globales (no consecutivas).
@@ -520,7 +528,8 @@ describe("API contra la Edge Function y el SQL reales (local)", () => {
       [true, 5, 20, true, 20]);
 
     const registro = plano(await cliente.registrar(inicio.token, "  Ñandú   Ágil "));
-    assert.deepEqual(registro, { ok: true, nombre: "Ñandú Ágil", aciertos: 20, tiempo_ms: r.tiempo_ms, posicion: 1 });
+    assert.deepEqual(registro, { ok: true, nombre: "Ñandú Ágil", aciertos: 20, tiempo_ms: r.tiempo_ms, posicion: 1,
+      resultado: "nuevo", mejor: { nombre: "Ñandú Ágil", aciertos: 20, tiempo_ms: r.tiempo_ms } });
 
     const ranking = plano(await cliente.ranking({ busqueda: "dú Á" }));
     assert.equal(ranking.total, 1);

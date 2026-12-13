@@ -127,7 +127,8 @@ describe("Competitivo: proveedor contra el backend local", () => {
     assert.deepEqual(red, ["iniciar", ...Array.from({ length: 19 }, () => ["responder", "pregunta"]).flat(), "responder"]);
 
     const registro = await proveedor.registrar("  Andrés   Gamer ");
-    assert.deepEqual(plano(registro), { ok: true, nombre: "Andrés Gamer", aciertos: 10, tiempoMs: ultima.tiempoMs, posicion: 1 });
+    assert.deepEqual(plano(registro), { ok: true, nombre: "Andrés Gamer", aciertos: 10, tiempoMs: ultima.tiempoMs, posicion: 1,
+      resultado: "nuevo", mejor: { nombre: "Andrés Gamer", aciertos: 10, tiempoMs: ultima.tiempoMs } });
     // Repetir con el mismo apodo no vuelve a llamar; con otro, ya está registrada.
     const peticiones = red.length;
     assert.deepEqual(plano(await proveedor.registrar("Andrés Gamer")), plano(registro));

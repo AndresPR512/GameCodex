@@ -253,9 +253,10 @@ describe("trivia.html: modo competitivo con el backend local", { skip: CHROME ? 
 
     await enviar("  Andrés   Uno ");
     await hasta(pagina, `!document.getElementById("trivia-registro-exito").hidden`);
-    assert.equal(await $texto("trivia-registro-posicion"), "¡Estás en el puesto 1 de la clasificación global!");
+    assert.equal(await $texto("trivia-registro-posicion"), "¡Puntuación registrada!");
     const detalle = await $texto("trivia-registro-detalle");
     assert.ok(detalle.startsWith("Andrés Uno · 10 de 20 aciertos · "), detalle);
+    assert.ok(detalle.endsWith(" · Puesto 1 de la clasificación global"), detalle);
     assert.equal(await $oculto("trivia-registro-form"), true);
     assert.equal(await pagina.evaluar(AVISO_SALIDA), false, "registrado: sin aviso al salir");
     const filas = await entorno.admin("select nombre, aciertos, tiempo_ms::int as t from public.trivia_puntuaciones");
@@ -440,6 +441,48 @@ describe("trivia.html: modo competitivo con el backend local", { skip: CHROME ? 
     assert.ok(rankings() <= enCurso + 1, "sin reintentos tras ocultarla");
     assert.doesNotMatch(await $texto("trivia-ranking-estado"), /No pudimos cargar/, "la respuesta cancelada se ignora");
     assert.equal(await $oculto("trivia-ranking"), true);
+  });
+
+  test("récord por apodo: el resultado es el de la partida y el registro dice si el récord se mantiene o se supera", async () => {
+    const registrar = async (apodo) => {
+      await pagina.evaluar(`(() => { document.getElementById("trivia-apodo").value = ${JSON.stringify(apodo)};
+        document.getElementById("trivia-registrar").click(); })()`);
+      await hasta(pagina, `!document.getElementById("trivia-registro-exito").hidden`);
+    };
+    const puntuaciones = () => entorno.admin("select nombre, aciertos from public.trivia_puntuaciones");
+    const anillo = `document.querySelector(".trivia-anillo").getAttribute("aria-label")`;
+
+    // «Solo Uno» tiene 12 aciertos en 61 234 ms; esta partida, 10: se mantiene.
+    await pagina.evaluar(`document.querySelector('input[name="trivia-modo"][value="competitivo"]').click()`);
+    await pagina.ejecutar(jugarCompetitivoEnPagina);
+    await registrar("solo UNO");
+    assert.equal(await $texto("trivia-registro-posicion"), "Tu récord anterior se mantiene");
+    assert.equal(await $texto("trivia-registro-detalle"),
+      "Tu mejor puntuación con «Solo Uno»: 12 de 20 aciertos en 01:01.2 · Puesto 1 de la clasificación global");
+    assert.equal(await pagina.evaluar(anillo), "50 % de aciertos", "los resultados siguen siendo los de esta partida");
+    assert.equal(await pagina.evaluar(AVISO_SALIDA), false, "la partida quedó registrada");
+    assert.deepEqual(await puntuaciones(), [{ nombre: "Solo Uno", aciertos: 12 }]);
+
+    // Una sola fila del apodo, marcada como propia.
+    await clic("trivia-final-ranking");
+    await pagina.evaluar(`document.querySelector('[data-vista="top"]').click()`);
+    await hasta(pagina, `!document.getElementById("trivia-ranking").hasAttribute("aria-busy") &&
+      document.querySelectorAll("#trivia-ranking-cuerpo tr").length === 1`);
+    assert.deepEqual(await pagina.evaluar(`Array.from(document.querySelectorAll("#trivia-ranking-cuerpo tr td:nth-child(2)")).map((c) => c.textContent)`),
+      ["Solo UnoTú"]);
+    assert.equal(await pagina.evaluar(`document.querySelectorAll(".trivia-ranking-fila--propia").length`), 1);
+
+    // Con 10 aciertos ahora sí se supera: la fila se actualiza con el nuevo apodo escrito.
+    await entorno.admin("update public.trivia_puntuaciones set aciertos = 5");
+    await clic("trivia-cambiar-modo");
+    await pagina.ejecutar(jugarCompetitivoEnPagina);
+    await registrar("SOLO uno");
+    assert.equal(await $texto("trivia-registro-posicion"), "¡Nuevo récord personal!");
+    const detalle = await $texto("trivia-registro-detalle");
+    assert.ok(detalle.startsWith("SOLO uno · 10 de 20 aciertos · ") && detalle.endsWith(" · Puesto 1 de la clasificación global"), detalle);
+    assert.equal(await pagina.evaluar(anillo), "50 % de aciertos");
+    assert.deepEqual(await puntuaciones(), [{ nombre: "SOLO uno", aciertos: 10 }]);
+    await clic("trivia-cambiar-modo");
   });
 
   test("responsive: inicio y clasificación sin desbordar a 360 px", async () => {
