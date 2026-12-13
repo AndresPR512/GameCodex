@@ -496,11 +496,12 @@
     }
   },
   "functions": {
-    "trivia-iniciar": {
+    "trivia": {
       "enabled": true,
+      // Las claves publicables no son JWT: la autorización la hace withSupabase.
       "verify_jwt": false,
-      "import_map": "./functions/trivia-iniciar/deno.json",
-      "entrypoint": "./functions/trivia-iniciar/index.ts"
+      "import_map": "./functions/trivia/deno.json",
+      "entrypoint": "./functions/trivia/index.ts"
     }
   }
 }

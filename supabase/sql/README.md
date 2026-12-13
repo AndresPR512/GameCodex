@@ -12,9 +12,12 @@ Una sola: **20 preguntas** (6 fáciles, 8 medias, 6 difíciles), un único ranki
 | `01_esquema.sql` | Comprueba la tabla pública (exige haber ejecutado 00) y crea el esquema `trivia_privado`. |
 | `02_funciones_partida.sql` | `trivia_iniciar`, `trivia_pregunta`, `trivia_responder`, `trivia_registrar` (solo `service_role`). |
 | `03_ranking.sql` | `trivia_ranking(p_busqueda, p_pagina, p_tamano)` (lectura pública). |
+| `04_ajuste_permisos_puntuaciones.sql` | Retira a `service_role` los permisos `UPDATE`, `DELETE` y `TRUNCATE` sobre la tabla pública. Ya aplicado en remoto. |
 | `90_verificar_permisos.sql` | Solo lectura. Debe devolver **cero filas**. |
 
-Cada script es una transacción y se puede repetir. Solo `00` cambia la definición de `public.trivia_puntuaciones` (esa restricción); ninguno modifica ni borra filas existentes.
+Orden de una instalación nueva: `00` → `01` → `02` → `03` → `04` → carga del banco privado → `90`.
+
+Cada script es una transacción y se puede repetir. Sobre `public.trivia_puntuaciones`, `00` es el único que modifica su estructura (la restricción de `aciertos`) y `04` el único que modifica sus permisos (los de `service_role`). Ninguno modifica ni borra filas existentes.
 
 El banco necesita al menos 6 preguntas fáciles, 8 medias y 6 difíciles activas; con menos, `trivia_iniciar` responde `banco_insuficiente`.
 
@@ -29,6 +32,8 @@ Las funciones de partida devuelven `{"ok": true, ...}` o `{"ok": false, "error":
 Las posiciones de las opciones van de 0 a 3, en el orden que se mostró al jugador.
 
 ## Cómo llama la Edge Function
+
+Contrato HTTP, configuración y despliegue: [supabase/functions/README.md](../functions/README.md).
 
 Con `ctx.supabaseAdmin.rpc("trivia_iniciar", { p_ip_hash })` (rol `service_role`), a través de la API REST:
 
@@ -52,7 +57,9 @@ El banco real **no se guarda en Git**. Vive en `supabase/privado/` (ignorada) co
 ## Pruebas locales
 
 ```
-npm run test:sql
+npm run test        # todo
+npm run test:sql    # solo SQL
+npm run test:edge   # solo la Edge Function
 ```
 
 Usan PGlite (PostgreSQL 17) con preguntas ficticias y una réplica de la estructura y los permisos confirmados de la tabla pública (`supabase/pruebas/base-simulada.sql`). No prueban la concurrencia entre conexiones, la API REST ni los permisos reales del proyecto: eso se verifica en Supabase.

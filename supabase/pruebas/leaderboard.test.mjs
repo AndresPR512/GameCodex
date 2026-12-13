@@ -134,6 +134,27 @@ describe("Instalación y permisos", () => {
     assert.deepEqual(await instantanea(nueva), antes);
   });
 
+  test("04 retira UPDATE, DELETE y TRUNCATE a service_role y se puede repetir", async () => {
+    const otra = await crearBase({ preguntas: false });
+    const AJUSTE = leerSql("04_ajuste_permisos_puntuaciones");
+    const privilegios = async () => (await admin(otra, `select
+      has_table_privilege('service_role','public.trivia_puntuaciones','UPDATE') as u,
+      has_table_privilege('service_role','public.trivia_puntuaciones','DELETE') as d,
+      has_table_privilege('service_role','public.trivia_puntuaciones','TRUNCATE') as t,
+      has_table_privilege('service_role','public.trivia_puntuaciones','SELECT') as s,
+      has_table_privilege('service_role','public.trivia_puntuaciones','INSERT') as i`))[0];
+    // Como en el proyecto real antes del ajuste.
+    await admin(otra, "grant update, delete, truncate on public.trivia_puntuaciones to service_role");
+    assert.deepEqual((await admin(otra, VERIFICAR)).map((f) => f.problema), ["puede modificar o borrar"]);
+    for (let i = 0; i < 2; i++) {
+      await otra.exec("set role supa_postgres");
+      await otra.exec(AJUSTE);
+      await otra.exec("set role service_role");
+      assert.deepEqual(await privilegios(), { u: false, d: false, t: false, s: true, i: true });
+      assert.deepEqual(await admin(otra, VERIFICAR), []);
+    }
+  });
+
   test("el script de verificación no encuentra problemas", async () => {
     assert.deepEqual(await admin(db, VERIFICAR), []);
   });
