@@ -1,5 +1,5 @@
 -- GameCodex | Leaderboard | 90: verificación de permisos (SOLO LECTURA).
--- Ejecutar después de aplicar 01, 02 y 03. Resultado correcto: CERO filas.
+-- Ejecutar después de aplicar 00, 01, 02 y 03. Resultado correcto: CERO filas.
 with roles(rol) as (values ('anon'), ('authenticated'), ('service_role')),
 privadas as (
   select c.oid, c.relname, c.relrowsecurity from pg_catalog.pg_class c
@@ -50,6 +50,11 @@ select 'public.trivia_puntuaciones', 'service_role', 'puede modificar o borrar'
 union all
 select 'public.trivia_puntuaciones', '-', 'sin RLS' from pg_catalog.pg_class
   where oid = 'public.trivia_puntuaciones'::regclass and not relrowsecurity
+union all
+select 'public.trivia_puntuaciones', '-', 'aciertos no permite hasta 20 (falta 00)'
+  where not exists (select 1 from pg_catalog.pg_constraint
+    where conrelid = 'public.trivia_puntuaciones'::regclass and contype = 'c'
+      and regexp_replace(pg_get_constraintdef(oid), '[()\s]', '', 'g') = 'CHECKaciertos>=0ANDaciertos<=20')
 union all
 select f.firma, '-', 'el propietario no es el de la tabla pública'
   from funciones f

@@ -1,6 +1,6 @@
 -- GameCodex | Leaderboard | 01: esquema privado y tablas.
--- Se ejecuta en el SQL Editor con el rol postgres. No toca los datos ni la
--- definición de public.trivia_puntuaciones. Se puede ejecutar más de una vez.
+-- Ejecutar después de 00, en el SQL Editor con el rol postgres. No toca los
+-- datos ni la definición de public.trivia_puntuaciones. Se puede ejecutar más de una vez.
 begin;
 
 -- Precondiciones: si algo no coincide, no se crea nada.
@@ -29,6 +29,16 @@ begin
       and (e.col not in ('id', 'creado_en') or a.atthasdef));
   if faltan is not null then
     raise exception 'Columnas ausentes o distintas en trivia_puntuaciones: %', faltan;
+  end if;
+
+  -- Las partidas tienen 20 preguntas: la tabla debe permitir de 0 a 20 aciertos.
+  if (select array_agg(regexp_replace(pg_catalog.pg_get_constraintdef(c.oid), '[()\s]', '', 'g'))
+      from pg_catalog.pg_constraint c
+      join pg_catalog.pg_attribute a
+        on a.attrelid = c.conrelid and a.attname = 'aciertos' and a.attnum = any (c.conkey)
+      where c.conrelid = 'public.trivia_puntuaciones'::regclass and c.contype = 'c')
+     is distinct from array['CHECKaciertos>=0ANDaciertos<=20'] then
+    raise exception 'Ejecuta antes 00_migracion_aciertos_20.sql: aciertos debe permitir de 0 a 20';
   end if;
 
   -- Las funciones insertan como propietario; así no hace falta otra política RLS.
@@ -60,7 +70,7 @@ create table if not exists trivia_privado.sesiones (
   estado        text not null default 'en_curso' check (estado in ('en_curso', 'terminada', 'registrada')),
   creada_en     timestamptz not null default clock_timestamp(),
   expira_en     timestamptz not null,
-  aciertos      smallint check (aciertos between 0 and 10),
+  aciertos      smallint check (aciertos between 0 and 20),
   tiempo_ms     bigint check (tiempo_ms > 0),
   nombre        text,
   puntuacion_id text  -- id de la fila pública, sin FK: se puede moderar esa tabla
@@ -69,7 +79,7 @@ create index if not exists sesiones_expira_en on trivia_privado.sesiones (expira
 
 create table if not exists trivia_privado.sesion_preguntas (
   sesion_id     uuid not null references trivia_privado.sesiones (id) on delete cascade,
-  numero        smallint not null check (numero between 1 and 10),
+  numero        smallint not null check (numero between 1 and 20),
   pregunta_id   text not null references trivia_privado.preguntas (id),
   orden         smallint[] not null,  -- permutación de {0,1,2,3} que ve el jugador
   entregada_en  timestamptz,

@@ -10,14 +10,20 @@ import { PGlite } from "@electric-sql/pglite";
 
 const leer = (ruta) => readFileSync(new URL(ruta, import.meta.url), "utf8");
 const BASE = leer("./base-simulada.sql");
-const SQL = ["01_esquema", "02_funciones_partida", "03_ranking"].map((n) => leer(`../sql/${n}.sql`));
+const leerSql = (n) => leer(`../sql/${n}.sql`);
+const MIGRACION = leerSql("00_migracion_aciertos_20");
+const SQL = ["01_esquema", "02_funciones_partida", "03_ranking"].map(leerSql);
+// Tabla tal como está hoy en el proyecto, antes de la migración.
+assert.equal(BASE.split("between 0 and 20").length, 2);
+const BASE_ACTUAL = BASE.replace("between 0 and 20", "between 0 and 10");
+const TOTAL = 20;
 const VERIFICAR = leer("../sql/90_verificar_permisos.sql");
 const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Preguntas FICTICIAS: la opción correcta siempre empieza por "Correcta".
 function preguntasFicticias() {
   const filas = [];
-  for (const [prefijo, dificultad, cuantas] of [["FAC", "facil", 6], ["MED", "media", 8], ["DIF", "dificil", 6]]) {
+  for (const [prefijo, dificultad, cuantas] of [["FAC", "facil", 9], ["MED", "media", 12], ["DIF", "dificil", 9]]) {
     for (let i = 1; i <= cuantas; i++) {
       const id = `${prefijo}-${String(i).padStart(3, "0")}`;
       const opciones = [`Falsa A ${id}`, `Falsa B ${id}`, `Falsa C ${id}`];
@@ -28,9 +34,9 @@ function preguntasFicticias() {
   return `insert into trivia_privado.preguntas (id, categoria, dificultad, pregunta, opciones, correcta, explicacion) values ${filas.join(",")};`;
 }
 
-async function crearBase({ sql = true, preguntas = true } = {}) {
+async function crearBase({ sql = true, preguntas = true, base = BASE } = {}) {
   const db = await PGlite.create();
-  await db.exec(BASE);
+  await db.exec(base);
   if (sql) await aplicar(db);
   if (sql && preguntas) await db.exec(preguntasFicticias());
   await db.exec("set role service_role"); // Rol con el que llama la Edge Function.
@@ -39,7 +45,7 @@ async function crearBase({ sql = true, preguntas = true } = {}) {
 
 async function aplicar(db) {
   await db.exec("set role supa_postgres");
-  for (const archivo of SQL) await db.exec(archivo);
+  for (const archivo of [MIGRACION, ...SQL]) await db.exec(archivo);
   await db.exec("reset role");
 }
 
@@ -72,7 +78,7 @@ const posicionFalsa = (pregunta) => (posicionCorrecta(pregunta) + 1) % 4;
 
 // Juega una partida completa. "segundos" adelanta la hora de entrega para que
 // el tiempo sea determinista sin esperar.
-async function jugar(db, { aciertos = 10, segundos = 0, ip = "ip-prueba", hasta = 10 } = {}) {
+async function jugar(db, { aciertos = TOTAL, segundos = 0, ip = "ip-prueba", hasta = TOTAL } = {}) {
   const inicio = await llamar(db, "trivia_iniciar", ip);
   assert.equal(inicio.ok, true, inicio.error);
   const preguntas = [], correcciones = [];
@@ -178,7 +184,7 @@ describe("Partida", () => {
   before(async () => { db = await crearBase(); });
   beforeEach(async () => { await admin(db, "delete from trivia_privado.limites"); });
 
-  test("iniciar: 3/4/3, sin repetidas, sin respuestas y con el token solo como hash", async () => {
+  test("iniciar: 20 preguntas 6/8/6, sin repetidas, sin respuestas y con el token solo como hash", async () => {
     const r = await llamar(db, "trivia_iniciar", "ip-a");
     assert.match(r.token, /^[0-9a-f]{64}$/);
     assert.deepEqual(Object.keys(r).sort(), ["ok", "pregunta", "token", "total"]);
@@ -187,10 +193,11 @@ describe("Partida", () => {
     const filas = await admin(db, `select p.dificultad, p.id, sp.orden, sp.entregada_en, s.token_hash
       from trivia_privado.sesion_preguntas sp join trivia_privado.preguntas p on p.id = sp.pregunta_id
       join trivia_privado.sesiones s on s.id = sp.sesion_id where s.token_hash = $1 order by sp.numero`, [huella(r.token)]);
-    assert.equal(filas.length, 10);
-    assert.equal(new Set(filas.map((f) => f.id)).size, 10);
+    assert.equal(r.total, TOTAL);
+    assert.equal(filas.length, TOTAL);
+    assert.equal(new Set(filas.map((f) => f.id)).size, TOTAL);
     const reparto = (d) => filas.filter((f) => f.dificultad === d).length;
-    assert.deepEqual([reparto("facil"), reparto("media"), reparto("dificil")], [3, 4, 3]);
+    assert.deepEqual([reparto("facil"), reparto("media"), reparto("dificil")], [6, 8, 6]);
     for (const f of filas) assert.deepEqual([...f.orden].sort(), [0, 1, 2, 3]);
     assert.ok(new Set(filas.map((f) => f.orden.join())).size > 1, "cada pregunta mezcla por separado");
     assert.equal(filas.filter((f) => f.entregada_en).length, 1, "solo corre el reloj de la primera");
@@ -205,7 +212,8 @@ describe("Partida", () => {
   test("pregunta: exige orden y reintentar no reinicia el reloj", async () => {
     const { token, pregunta } = await llamar(db, "trivia_iniciar", "ip-b");
     assert.equal((await llamar(db, "trivia_pregunta", token, 2)).error, "fuera_de_orden");
-    assert.equal((await llamar(db, "trivia_pregunta", token, 11)).error, "numero_invalido");
+    assert.equal((await llamar(db, "trivia_pregunta", token, 21)).error, "numero_invalido");
+    assert.equal((await llamar(db, "trivia_pregunta", token, 0)).error, "numero_invalido");
     assert.equal((await llamar(db, "trivia_pregunta", "0".repeat(64), 1)).error, "sesion_no_encontrada");
     assert.equal((await llamar(db, "trivia_pregunta", "' or 1=1 --", 1)).error, "sesion_no_encontrada");
     const hora = () => admin(db, `select entregada_en::text h from trivia_privado.sesion_preguntas sp
@@ -243,31 +251,53 @@ describe("Partida", () => {
     assert.equal(c.error, "ya_respondida");
   });
 
-  for (const aciertos of [0, 5, 10]) {
-    test(`partida de ${aciertos}/10 con tiempo determinista`, async () => {
-      const { final, correcciones } = await jugar(db, { aciertos, segundos: 2, ip: `ip-${aciertos}` });
+  test("todas las puntuaciones de 0/20 a 20/20, con tiempo determinista", async () => {
+    for (let aciertos = 0; aciertos <= TOTAL; aciertos++) {
+      const { final, correcciones } = await jugar(db, { aciertos, segundos: 2 });
       assert.equal(correcciones.filter((c) => c.acierto).length, aciertos);
-      assert.equal(final.terminada, true);
+      assert.deepEqual(correcciones.map((c) => c.terminada), [...Array(TOTAL - 1).fill(false), true]);
       assert.equal(final.aciertos, aciertos);
-      assert.ok(final.tiempo_ms >= 20000 && final.tiempo_ms < 21000, `tiempo ${final.tiempo_ms}`);
-    });
-  }
+      assert.ok(final.tiempo_ms >= 40000 && final.tiempo_ms < 42000, `tiempo ${final.tiempo_ms}`);
+    }
+  });
+
+  test("con menos de 20 respuestas la partida no finaliza", async () => {
+    for (const hasta of [10, 19]) {
+      const { token, final } = await jugar(db, { hasta });
+      assert.equal(final.terminada, false);
+      assert.equal(final.tiempo_ms, undefined);
+      assert.equal((await llamar(db, "trivia_registrar", token, "Ana")).error, "partida_incompleta");
+      const [s] = await admin(db, "select estado, aciertos, tiempo_ms from trivia_privado.sesiones where token_hash = $1", [huella(token)]);
+      assert.deepEqual(s, { estado: "en_curso", aciertos: null, tiempo_ms: null });
+    }
+  });
+
+  test("la última respuesta enviada varias veces finaliza una sola vez", async () => {
+    const { token } = await jugar(db, { hasta: 19 });
+    const { pregunta } = await llamar(db, "trivia_pregunta", token, 20);
+    const buena = posicionCorrecta(pregunta);
+    const [a, b, c] = await Promise.all([buena, buena, posicionFalsa(pregunta)]
+      .map((e) => llamar(db, "trivia_responder", token, 20, e)));
+    assert.deepEqual(a, b);
+    assert.equal(c.error, "ya_respondida");
+    assert.deepEqual([a.terminada, a.aciertos, a.respondidas], [true, 20, 20]);
+  });
 
   test("las pausas entre preguntas no cuentan", async () => {
     const inicio = await llamar(db, "trivia_iniciar", "ip-pausas");
     let pregunta = inicio.pregunta, ultima;
     const empezo = performance.now();
-    for (let n = 1; n <= 10; n++) {
+    for (let n = 1; n <= TOTAL; n++) {
       if (n > 1) {
-        await dormir(120); // retroalimentación y transición
+        await dormir(60); // retroalimentación y transición
         pregunta = (await llamar(db, "trivia_pregunta", inicio.token, n)).pregunta;
       }
-      await dormir(30); // el jugador piensa
+      await dormir(15); // el jugador piensa
       ultima = await llamar(db, "trivia_responder", inicio.token, n, 0);
     }
     const total = performance.now() - empezo;
     assert.ok(ultima.tiempo_ms >= 280, `tiempo ${ultima.tiempo_ms}`);
-    assert.ok(ultima.tiempo_ms <= total - 9 * 120 + 50, `tiempo ${ultima.tiempo_ms} de ${total}`);
+    assert.ok(ultima.tiempo_ms <= total - 19 * 60 + 50, `tiempo ${ultima.tiempo_ms} de ${total}`);
   });
 
   test("sesión expirada", async () => {
@@ -305,7 +335,7 @@ describe("Registro", () => {
     const filas = async () => (await db.query("select nombre, aciertos, tiempo_ms from public.trivia_puntuaciones")).rows;
 
     test("exige la partida completa y un apodo válido", async () => {
-      const a = await jugar(db, { hasta: 9 });
+      const a = await jugar(db, { hasta: 19 });
       assert.equal((await llamar(db, "trivia_registrar", a.token, "Ana")).error, "partida_incompleta");
       const b = await jugar(db);
       for (const malo of ["", "  ", "ab", "a".repeat(13), "<script>", "Ana!", null]) {
@@ -318,14 +348,14 @@ describe("Registro", () => {
     });
 
     test("registra una sola vez con los datos del servidor", async () => {
-      const { token, final } = await jugar(db, { aciertos: 7, segundos: 1 });
+      const { token, final } = await jugar(db, { aciertos: 17, segundos: 1 });
       const r = await llamar(db, "trivia_registrar", token, "  Señor   Ñu ");
-      assert.deepEqual(r, { ok: true, nombre: "Señor Ñu", aciertos: 7, tiempo_ms: final.tiempo_ms, posicion: 1 });
+      assert.deepEqual(r, { ok: true, nombre: "Señor Ñu", aciertos: 17, tiempo_ms: final.tiempo_ms, posicion: 1 });
       assert.deepEqual(await llamar(db, "trivia_registrar", token, "Señor Ñu"), r, "reintento idéntico");
       assert.equal((await llamar(db, "trivia_registrar", token, "Otro")).error, "ya_registrada");
       await admin(db, "update trivia_privado.sesiones set expira_en = clock_timestamp() - interval '1 second'");
       assert.deepEqual(await llamar(db, "trivia_registrar", token, "Señor Ñu"), r, "reintento tras expirar");
-      assert.deepEqual(await filas(), [{ nombre: "Señor Ñu", aciertos: 7, tiempo_ms: final.tiempo_ms }]);
+      assert.deepEqual(await filas(), [{ nombre: "Señor Ñu", aciertos: 17, tiempo_ms: final.tiempo_ms }]);
     });
 
     test("registros simultáneos: una sola fila", async () => {
@@ -345,6 +375,17 @@ describe("Registro", () => {
       assert.equal((await llamar(db, "trivia_registrar", token, "Alguien")).ok, true);
     });
 
+    test("partidas registradas se ordenan por aciertos y luego por tiempo", async () => {
+      const limpia = await crearBase();
+      for (const [nombre, aciertos, segundos] of [["Lenta", 18, 3], ["Rapida", 18, 1], ["Perfecta", 20, 5]]) {
+        const { token } = await jugar(limpia, { aciertos, segundos });
+        assert.equal((await llamar(limpia, "trivia_registrar", token, nombre)).ok, true);
+      }
+      const { filas: ranking } = await llamar(limpia, "trivia_ranking");
+      assert.deepEqual(ranking.map((f) => [f.posicion, f.nombre, f.aciertos]),
+        [[1, "Perfecta", 20], [2, "Rapida", 18], [3, "Lenta", 18]]);
+    });
+
     test("los apodos en los límites (3 y 12) caben en la tabla", async () => {
       for (const nombre of ["Ana", "Ññññññññññññ"]) {
         const { token } = await jugar(db);
@@ -358,10 +399,10 @@ describe("Estructura real de la tabla", () => {
     const db = await crearBase({ sql: false });
     const insertar = (n, a, t) => admin(db, "insert into public.trivia_puntuaciones (nombre, aciertos, tiempo_ms) values ($1, $2, $3)", [n, a, t]);
     await insertar("Ab", 0, 1);
-    await insertar("x".repeat(16), 10, 9999999999);
+    await insertar("x".repeat(16), 20, 9999999999);
     await assert.rejects(insertar(" a ", 5, 1), /check constraint/);
     await assert.rejects(insertar("x".repeat(17), 5, 1), /too long/);
-    await assert.rejects(insertar("Ana", 11, 1), /check constraint/);
+    await assert.rejects(insertar("Ana", 21, 1), /check constraint/);
     await assert.rejects(insertar("Ana", -1, 1), /check constraint/);
     await assert.rejects(insertar("Ana", 5, 0), /check constraint/);
     await assert.rejects(insertar(null, 5, 1), /not-null/);
@@ -379,12 +420,82 @@ describe("Estructura real de la tabla", () => {
     assert.equal((await db.query("select count(*)::int c from pg_namespace where nspname = 'trivia_privado'")).rows[0].c, 0);
   });
 
-  test("los scripts solo leen e insertan en la tabla pública", () => {
+  test("01, 02 y 03 solo leen e insertan en la tabla pública", () => {
     const codigo = SQL.join("\n").replace(/--.*$/gm, "").replace(/raise exception[^;]*;/g, "");
     const usos = [...codigo.matchAll(/(\S+)\s+public\.trivia_puntuaciones/g)].map((m) => m[1].toLowerCase());
     assert.deepEqual([...new Set(usos)].sort(), ["from", "into"]);
     assert.doesNotMatch(codigo, /\b(drop|truncate)\b/i);
     assert.doesNotMatch(codigo, /(alter|create)\s+(table|policy|trigger|index)[^;]*trivia_puntuaciones/i);
+  });
+});
+
+describe("Migración 00: de 0–10 a 0–20 aciertos", () => {
+  const insertar = (db, nombre, aciertos) =>
+    admin(db, "insert into public.trivia_puntuaciones (nombre, aciertos, tiempo_ms) values ($1, $2, 1000)", [nombre, aciertos]);
+  const actual = () => crearBase({ sql: false, base: BASE_ACTUAL });
+  async function ejecutar(db, sql) {
+    await db.exec("reset role; set role supa_postgres");
+    try {
+      await db.exec(sql);
+    } catch (error) {
+      await db.exec("rollback");
+      throw error;
+    } finally {
+      await db.exec("set role service_role");
+    }
+  }
+  const sinRestricciones = ({ restricciones, ...resto }) => resto;
+
+  test("conserva filas, permisos, políticas e índices; solo cambia el máximo", async () => {
+    const db = await actual();
+    for (const [nombre, aciertos] of [["Cero", 0], ["Cinco", 5], ["Diez", 10]]) await insertar(db, nombre, aciertos);
+    await assert.rejects(insertar(db, "Once", 11), /check constraint/);
+    const antes = await instantanea(db);
+    await ejecutar(db, MIGRACION);
+    await ejecutar(db, MIGRACION); // repetible
+    const despues = await instantanea(db);
+    assert.equal(despues.datos.length, 3);
+    assert.deepEqual(sinRestricciones(despues), sinRestricciones(antes));
+    assert.deepEqual(despues.restricciones,
+      antes.restricciones.map((r) => r.replace("aciertos <= 10", "aciertos <= 20")));
+    await insertar(db, "Veinte", 20);
+    await assert.rejects(insertar(db, "Exceso", 21), /check constraint/);
+    await assert.rejects(insertar(db, "Menos", -1), /check constraint/);
+  });
+
+  test("sin migrar, 01 se detiene y no crea nada", async () => {
+    const db = await actual();
+    await assert.rejects(ejecutar(db, SQL[0]), /Ejecuta antes 00_migracion_aciertos_20/);
+    assert.equal((await admin(db, "select 1 from pg_namespace where nspname = 'trivia_privado'")).length, 0);
+  });
+
+  test("respeta el nombre que tenga la restricción", async () => {
+    const db = await actual();
+    await admin(db, "alter table public.trivia_puntuaciones rename constraint trivia_puntuaciones_aciertos_check to mi_limite");
+    await ejecutar(db, MIGRACION);
+    const [r] = await admin(db, "select pg_get_constraintdef(oid) d from pg_constraint where conname = 'mi_limite'");
+    assert.match(r.d, /aciertos <= 20/);
+  });
+
+  for (const [caso, cambio, mensaje] of [
+    ["otro rango", "drop constraint trivia_puntuaciones_aciertos_check, add check (aciertos between 0 and 15)", /Restricción inesperada/],
+    ["dos restricciones", "add constraint extra check (aciertos <> 7)", /hay 2/],
+    ["ninguna restricción", "drop constraint trivia_puntuaciones_aciertos_check", /hay 0/],
+  ]) {
+    test(`ante ${caso} se detiene sin cambiar nada`, async () => {
+      const db = await actual();
+      await admin(db, `alter table public.trivia_puntuaciones ${cambio}`);
+      const antes = await instantanea(db);
+      await assert.rejects(ejecutar(db, MIGRACION), mensaje);
+      assert.deepEqual(await instantanea(db), antes);
+    });
+  }
+
+  test("no borra ni reescribe filas, y solo altera la restricción", () => {
+    const codigo = MIGRACION.replace(/--.*$/gm, "");
+    assert.doesNotMatch(codigo, /\b(delete|truncate|update|insert|drop\s+(table|column|policy)|create\s+table)\b/i);
+    assert.deepEqual(codigo.match(/alter table[^']*/gi),
+      ["alter table public.trivia_puntuaciones drop constraint %I, add constraint %I check (aciertos between 0 and 20)"]);
   });
 });
 
@@ -422,7 +533,7 @@ describe("Comunicación Edge Function → SQL (rpc)", () => {
       return (await db.query(`select public.${funcion}(${lista}) as r`, Object.values(args))).rows[0].r;
     };
     const inicio = await rpc("trivia_iniciar", { p_ip_hash: "ip-rpc" });
-    for (let n = 1; n <= 10; n++) {
+    for (let n = 1; n <= TOTAL; n++) {
       if (n > 1) assert.equal((await rpc("trivia_pregunta", { p_token: inicio.token, p_numero: n })).ok, true);
       assert.equal((await rpc("trivia_responder", { p_token: inicio.token, p_numero: n, p_elegida: 0 })).ok, true);
     }
@@ -447,13 +558,13 @@ describe("Ranking", () => {
     db = await crearBase();
     // Empates en aciertos (gana menor tiempo) y en ambos (gana el más antiguo, luego el id).
     await admin(db, `insert into public.trivia_puntuaciones (nombre, aciertos, tiempo_ms, creado_en) values
-      ('Lento', 10, 9000, '2026-01-01'), ('Rapido', 10, 5000, '2026-01-03'),
-      ('Primero', 9, 4000, '2026-01-01'),
+      ('Lento', 20, 9000, '2026-01-01'), ('Rapido', 20, 5000, '2026-01-03'),
+      ('Primero', 19, 4000, '2026-01-01'),
       ('Veloz_1', 3, 100, '2026-01-01'), ('A%B', 2, 100, '2026-01-01')`);
     // Mismos aciertos, tiempo y fecha: decide el id (aquí fijado; en producción es un UUID aleatorio).
     await admin(db, `insert into public.trivia_puntuaciones (id, nombre, aciertos, tiempo_ms, creado_en) values
-      ('00000000-0000-0000-0000-000000000002', 'Tercero', 9, 4000, '2026-01-02'),
-      ('00000000-0000-0000-0000-000000000001', 'Segundo', 9, 4000, '2026-01-02')`);
+      ('00000000-0000-0000-0000-000000000002', 'Tercero', 19, 4000, '2026-01-02'),
+      ('00000000-0000-0000-0000-000000000001', 'Segundo', 19, 4000, '2026-01-02')`);
     await admin(db, `insert into public.trivia_puntuaciones (nombre, aciertos, tiempo_ms, creado_en)
       select 'Relleno ' || i, 1, 1000 + i, '2026-02-01' from generate_series(1, 60) i`);
   });

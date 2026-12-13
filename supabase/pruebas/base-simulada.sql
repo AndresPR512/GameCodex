@@ -1,6 +1,7 @@
 -- SOLO PARA PRUEBAS LOCALES (PGlite). Nunca ejecutar en Supabase.
 -- Imita lo que Supabase ya trae: roles, privilegios por defecto y la tabla
--- pública, con la estructura y los permisos confirmados en el proyecto real.
+-- pública: estructura y permisos confirmados en el proyecto real, DESPUÉS de
+-- aplicar 00 (aciertos de 0 a 20). Las pruebas de la migración parten de 0 a 10.
 -- (Los nombres de las restricciones y de la política son los de aquí.)
 
 create role anon nologin noinherit;
@@ -28,7 +29,7 @@ set role supa_postgres;
 create table public.trivia_puntuaciones (
   id        uuid primary key default gen_random_uuid(),
   nombre    varchar(16) not null check (length(btrim(nombre)) between 2 and 16),
-  aciertos  smallint not null check (aciertos between 0 and 10),
+  aciertos  smallint not null check (aciertos between 0 and 20),
   tiempo_ms bigint not null check (tiempo_ms > 0),
   creado_en timestamptz not null default now()
 );

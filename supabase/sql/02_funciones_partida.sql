@@ -1,4 +1,5 @@
 -- GameCodex | Leaderboard | 02: funciones de la partida competitiva.
+-- Modalidad única: 20 preguntas (6 fáciles, 8 medias y 6 difíciles).
 -- Las funciones de public son SECURITY DEFINER, con search_path fijo y solo
 -- ejecutables por service_role (la Edge Function). Los errores esperados se
 -- devuelven como {"ok": false, "error": "..."} sin lanzar excepción: así no se
@@ -132,9 +133,9 @@ begin
     return trivia_privado.error('demasiadas_solicitudes');
   end if;
 
-  if (select count(*) filter (where dificultad = 'facil') < 3
-          or count(*) filter (where dificultad = 'media') < 4
-          or count(*) filter (where dificultad = 'dificil') < 3
+  if (select count(*) filter (where dificultad = 'facil') < 6
+          or count(*) filter (where dificultad = 'media') < 8
+          or count(*) filter (where dificultad = 'dificil') < 6
       from trivia_privado.preguntas where activa) then
     return trivia_privado.error('banco_insuficiente');
   end if;
@@ -149,18 +150,18 @@ begin
   values (sha256(convert_to(v_token, 'UTF8')), v_ip, clock_timestamp() + interval '2 hours')
   returning id into v_sesion;
 
-  -- 3 fáciles, 4 medias y 3 difíciles, sin repetir y en orden aleatorio.
+  -- 6 fáciles, 8 medias y 6 difíciles, sin repetir y en orden aleatorio.
   insert into trivia_privado.sesion_preguntas (sesion_id, numero, pregunta_id, orden)
   select v_sesion, row_number() over (order by random()), e.id, trivia_privado.permutacion()
   from (
-    (select id from trivia_privado.preguntas where activa and dificultad = 'facil' order by random() limit 3)
+    (select id from trivia_privado.preguntas where activa and dificultad = 'facil' order by random() limit 6)
     union all
-    (select id from trivia_privado.preguntas where activa and dificultad = 'media' order by random() limit 4)
+    (select id from trivia_privado.preguntas where activa and dificultad = 'media' order by random() limit 8)
     union all
-    (select id from trivia_privado.preguntas where activa and dificultad = 'dificil' order by random() limit 3)
+    (select id from trivia_privado.preguntas where activa and dificultad = 'dificil' order by random() limit 6)
   ) e;
 
-  return jsonb_build_object('ok', true, 'token', v_token, 'total', 10,
+  return jsonb_build_object('ok', true, 'token', v_token, 'total', 20,
                             'pregunta', trivia_privado.entregar(v_sesion, 1));
 end $$;
 
@@ -175,7 +176,7 @@ begin
   s := trivia_privado.buscar_sesion(p_token);
   if s.id is null then return trivia_privado.error('sesion_no_encontrada'); end if;
   if s.expira_en <= clock_timestamp() then return trivia_privado.error('sesion_expirada'); end if;
-  if p_numero is null or p_numero not between 1 and 10 then return trivia_privado.error('numero_invalido'); end if;
+  if p_numero is null or p_numero not between 1 and 20 then return trivia_privado.error('numero_invalido'); end if;
   if p_numero > 1 and not exists (
        select 1 from trivia_privado.sesion_preguntas
        where sesion_id = s.id and numero = p_numero - 1 and respondida_en is not null) then
@@ -216,7 +217,7 @@ begin
   from trivia_privado.preguntas p
   where p.id = x.pregunta_id and x.sesion_id = s.id and x.numero = p_numero;
 
-  -- Con la décima respuesta se fijan aciertos y tiempo (suma de los tramos
+  -- Con la vigésima respuesta se fijan aciertos y tiempo (suma de los tramos
   -- entre entrega y respuesta; las pausas entre preguntas no cuentan).
   update trivia_privado.sesiones
   set estado = 'terminada', aciertos = t.aciertos, tiempo_ms = t.tiempo_ms
@@ -224,7 +225,7 @@ begin
                greatest(1, round(extract(epoch from sum(respondida_en - entregada_en)) * 1000))::bigint as tiempo_ms
         from trivia_privado.sesion_preguntas
         where sesion_id = s.id
-        having count(respondida_en) = 10) t
+        having count(respondida_en) = 20) t
   where id = s.id and estado = 'en_curso';
 
   return trivia_privado.correccion(s.id, p_numero);
