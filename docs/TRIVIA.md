@@ -119,3 +119,19 @@ La trivia no guarda nada por sí sola (ni en el navegador ni en red).
 
 1. Abre `trivia.html` (doble clic o con un servidor local).
 2. Revisa la consola del navegador: cada registro omitido explica el motivo.
+
+## Modo competitivo (en integración)
+
+La configuración está en `js/trivia-config.js` y la comunicación con Supabase en `js/trivia-api.js` (sin DOM). Todavía no están conectadas a `trivia.html`.
+
+- Rellena los marcadores `PENDIENTE_SUPABASE_URL` y `PENDIENTE_SUPABASE_CLAVE_PUBLICABLE` con la URL del proyecto y la clave **publicable** (`sb_publishable_…`). Nunca pongas una clave secreta (`sb_secret_…`) ni la de `service_role`: la configuración las rechaza.
+- Mientras sigan los marcadores, o si los valores no son válidos, el modo competitivo queda deshabilitado. El modo práctica no usa la red.
+
+Pruebas automáticas del frontend (Node, sin conexión con Supabase):
+
+```bash
+npm run test:front   # solo frontend: pruebas/*.test.mjs
+npm run test         # backend y frontend
+```
+
+Las pruebas de integración usan la Edge Function y el SQL reales sobre PGlite, con preguntas ficticias.
