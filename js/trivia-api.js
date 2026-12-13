@@ -17,8 +17,11 @@
                                            → { ok, numero, id, elegida, correcta, acierto,
                                                explicacion, respondidas, terminada
                                                [, aciertos, tiempo_ms] }
-       registrar(token, nombre[, o])       → { ok, nombre, aciertos, tiempo_ms, posicion }
-                                             (posicion null si la fila se moderó)
+       registrar(token, nombre[, o])       → { ok, nombre, aciertos, tiempo_ms, posicion, resultado, mejor }
+                                             aciertos y tiempo_ms: de la partida.
+                                             resultado: "nuevo" | "mejorado" | "mantenido" (o null).
+                                             mejor: { nombre, aciertos, tiempo_ms } del récord (o null).
+                                             posicion: la del récord (null si la fila se moderó).
        ranking([{busqueda, pagina, tamano}][, o])
                                            → { ok, total, pagina, tamano, filas }
      o = { senal }: AbortSignal para abandonar la petición (resultado "cancelada").
@@ -188,10 +191,22 @@
   // trivia_registrar. El nombre devuelto es el normalizado que se envió (el
   // servidor normaliza igual). "posicion" puede ser null en un reintento si la
   // fila pública se moderó (puntuacion_id no tiene clave foránea).
+  // aciertos y tiempo_ms son los de la partida; resultado y mejor, el récord del
+  // apodo (script 05). Sin esos dos campos (backend anterior) llegan como null.
+  const RESULTADOS = ["nuevo", "mejorado", "mantenido"];
   function limpiarRegistro(d, nombre) {
     if (d.nombre !== nombre || !esEntero(d.aciertos, 0, TOTAL) || !esTiempo(d.tiempo_ms) ||
         !(d.posicion === null || esEntero(d.posicion, 1))) return null;
-    return { ok: true, nombre: d.nombre, aciertos: d.aciertos, tiempo_ms: d.tiempo_ms, posicion: d.posicion };
+    const resultado = d.resultado === undefined ? null : d.resultado;
+    if (resultado !== null && RESULTADOS.indexOf(resultado) === -1) return null;
+    let mejor = null;
+    if (d.mejor !== undefined && d.mejor !== null) {
+      const m = d.mejor;
+      if (!esObjeto(m) || !esTexto(m.nombre) || !esEntero(m.aciertos, 0, TOTAL) || !esTiempo(m.tiempo_ms)) return null;
+      mejor = { nombre: m.nombre, aciertos: m.aciertos, tiempo_ms: m.tiempo_ms };
+    }
+    return { ok: true, nombre: d.nombre, aciertos: d.aciertos, tiempo_ms: d.tiempo_ms, posicion: d.posicion,
+      resultado: resultado, mejor: mejor };
   }
 
   // trivia_ranking: página y tamaño son los enviados (ya ajustados igual que en

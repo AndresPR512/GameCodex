@@ -13,7 +13,9 @@
      pregunta(numero)           → { ok, pregunta }                (sin precarga)
      responder(numero, elegida) → { ok, numero, id, elegida, correcta, acierto, explicacion,
                                     respondidas, terminada [, aciertos, tiempoMs] }
-     registrar(apodo)           → { ok, nombre, aciertos, tiempoMs, posicion (o null) }
+     registrar(apodo)           → { ok, nombre, aciertos, tiempoMs (de la partida), posicion (o null),
+                                    resultado ("nuevo" | "mejorado" | "mantenido" | null),
+                                    mejor ({ nombre, aciertos, tiempoMs } del récord, o null) }
      abandonar()                → cancela lo pendiente; las respuestas tardías llegan como "cancelada".
      eleccionPendiente(numero)  → posición enviada sin resultado seguro, o null.
      apodoPendiente()           → apodo enviado sin resultado seguro, o null.
@@ -120,7 +122,11 @@
         return api.registrar(token, nombre, opciones).then(function (r) {
           if (r.ok) {
             apodoEnviado = null;
-            registro = { ok: true, nombre: r.nombre, aciertos: r.aciertos, tiempoMs: r.tiempo_ms, posicion: r.posicion };
+            registro = {
+              ok: true, nombre: r.nombre, aciertos: r.aciertos, tiempoMs: r.tiempo_ms, posicion: r.posicion,
+              resultado: r.resultado,
+              mejor: r.mejor ? { nombre: r.mejor.nombre, aciertos: r.mejor.aciertos, tiempoMs: r.mejor.tiempo_ms } : null
+            };
             return registro;
           }
           // La incertidumbre (de este intento o de uno anterior) solo la despeja

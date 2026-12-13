@@ -1025,24 +1025,47 @@
     }
   }
 
-  // Registro confirmado: puesto (si el servidor lo dio), aciertos y tiempo oficiales.
+  const TITULOS_REGISTRO = {
+    nuevo: "¡Puntuación registrada!",
+    mejorado: "¡Nuevo récord personal!",
+    mantenido: "Tu récord anterior se mantiene"
+  };
+
+  function textoTiempo(ms) {
+    return Cronometro ? Cronometro.formatearDecimas(ms) : (Math.floor(ms / 100) / 10).toFixed(1) + " s";
+  }
+
+  // La fila del apodo en la clasificación (el récord, que puede no ser esta partida).
+  function filaPropia(r) {
+    return { nombre: r.mejor ? r.mejor.nombre : r.nombre, posicion: r.posicion };
+  }
+
+  // Registro confirmado. La pantalla de resultados sigue mostrando esta
+  // partida; aquí se dice qué pasó con el récord del apodo y su puesto.
   function mostrarRegistro(p, r) {
     p.registro = r;
     ui.registroForm.hidden = true;
     mensajeRegistro("", "");
-    ui.registroPosicion.textContent = Number.isInteger(r.posicion)
-      ? "¡Estás en el puesto " + r.posicion + " de la clasificación global!"
-      : "¡Tu resultado quedó registrado!";
-    const tiempo = Cronometro ? Cronometro.formatearDecimas(r.tiempoMs) : (r.tiempoMs / 1000).toFixed(1) + " s";
-    ui.registroDetalle.textContent = r.nombre + " · " + r.aciertos + " de " + p.total + " aciertos · " + tiempo;
+    // Sin "resultado" (backend anterior al script 05) se trata como un registro.
+    ui.registroPosicion.textContent = TITULOS_REGISTRO[r.resultado] || TITULOS_REGISTRO.nuevo;
+    const puesto = Number.isInteger(r.posicion) ? " · Puesto " + r.posicion + " de la clasificación global" : "";
+    if (r.resultado === "mantenido") {
+      ui.registroDetalle.textContent = r.mejor
+        ? "Tu mejor puntuación con «" + r.mejor.nombre + "»: " + r.mejor.aciertos + " de " + p.total +
+          " aciertos en " + textoTiempo(r.mejor.tiempoMs) + puesto
+        : "";
+    } else {
+      ui.registroDetalle.textContent = r.nombre + " · " + r.aciertos + " de " + p.total + " aciertos · " +
+        textoTiempo(r.tiempoMs) + puesto;
+    }
     ui.registroExito.hidden = false;
     ui.registroExito.focus();
-    if (ranking) ranking.marcarPropio({ nombre: r.nombre, posicion: r.posicion });
+    if (ranking) ranking.marcarPropio(filaPropia(r));
   }
 
   function verRankingDesdeFinal() {
     const r = partida && partida.registro;
-    abrirRanking(r ? { propio: { nombre: r.nombre, posicion: r.posicion } } : {});
+    abrirRanking(r ? { propio: filaPropia(r) } : {});
   }
 
   /* ---------- 6. Arranque ---------- */
