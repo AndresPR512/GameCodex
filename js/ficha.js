@@ -198,9 +198,14 @@
     if (window.Favoritos) filaTitulo.appendChild(window.Favoritos.crearBoton(juego));
     info.appendChild(filaTitulo);
 
+    // Los juegos sin lanzar tienen valoracion -1 (o 0) en juegos.js: se muestra "Próximamente"
     const valoracion = crear("div", "ficha-valoracion");
-    valoracion.appendChild(crearEstrellas(juego.valoracion));
-    valoracion.appendChild(crear("span", "ficha-valoracion-numero", juego.valoracion.toFixed(1) + " / 5"));
+    if (Number(juego.valoracion) > 0) {
+      valoracion.appendChild(crearEstrellas(juego.valoracion));
+      valoracion.appendChild(crear("span", "ficha-valoracion-numero", Number(juego.valoracion).toFixed(1) + " / 5"));
+    } else {
+      valoracion.appendChild(crear("span", "ficha-proximamente", "Próximamente"));
+    }
     info.appendChild(valoracion);
 
     info.appendChild(crear("p", "ficha-descripcion", juego.descripcion));

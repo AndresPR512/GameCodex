@@ -96,10 +96,14 @@
 
     cuerpo.appendChild(crear("p", "juego-descripcion", juego.descripcion));
 
-    // Valoración
+    // Valoración. Los juegos sin lanzar tienen valoracion -1 (o 0) en juegos.js: se muestra "Próximamente"
     const valoracion = crear("div", "juego-valoracion");
-    valoracion.appendChild(crearEstrellas(juego.valoracion));
-    valoracion.appendChild(crear("span", "", Number(juego.valoracion).toFixed(1) + " / 5"));
+    if (Number(juego.valoracion) > 0) {
+      valoracion.appendChild(crearEstrellas(juego.valoracion));
+      valoracion.appendChild(crear("span", "", Number(juego.valoracion).toFixed(1) + " / 5"));
+    } else {
+      valoracion.appendChild(crear("span", "juego-proximamente", "Próximamente"));
+    }
     cuerpo.appendChild(valoracion);
 
     tarjeta.appendChild(cuerpo);
