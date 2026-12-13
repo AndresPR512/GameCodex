@@ -12,7 +12,7 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
-import { fijarConfiguracion, FICTICIA } from "./navegador.mjs";
+import { fijarConfiguracion, FICTICIA, SIN_CONFIGURAR } from "./navegador.mjs";
 import { URL_PRUEBAS } from "./supabase-local.mjs";
 
 const RAIZ = resolve(import.meta.dirname, "../..");
@@ -50,6 +50,7 @@ export async function abrirServidorWeb(entorno, { raiz = RAIZ } = {}) {
     origen: "",
     api: [],          // Acciones que llegaron a la API, en orden ("iniciar", "ranking"…).
     fallar: null,     // (accion, cuerpo) => "red" | "perder" | null
+    sinConfigurar: false, // true: trivia-config.js se sirve con los marcadores (competitivo deshabilitado).
   };
 
   async function atenderApi(req, res, ruta) {
@@ -74,7 +75,8 @@ export async function abrirServidorWeb(entorno, { raiz = RAIZ } = {}) {
     let contenido;
     try { contenido = await readFile(archivo); } catch { res.writeHead(404).end(); return; }
     if (ruta === "/js/trivia-config.js") {
-      contenido = fijarConfiguracion(contenido.toString("utf8"), { url: servidor.origen, clave: FICTICIA.clave });
+      contenido = fijarConfiguracion(contenido.toString("utf8"),
+        servidor.sinConfigurar ? SIN_CONFIGURAR : { url: servidor.origen, clave: FICTICIA.clave });
     }
     res.writeHead(200, { "content-type": TIPOS[extname(archivo).toLowerCase()] ?? "application/octet-stream", "cache-control": "no-store" });
     res.end(contenido);

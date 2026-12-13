@@ -237,6 +237,9 @@
     ui.cantidades.hidden = competitivo;
     ui.descripcion.hidden = competitivo;
     ui.descripcionCompetitiva.hidden = !competitivo;
+    // La clasificación solo se ofrece (y se ve) en el modo competitivo.
+    ui.verRanking.hidden = !competitivo;
+    if (!competitivo) ocultarRanking();
     mensajeInicio("");
     if (competitivo) {
       // El banco local no interviene: lo elige el servidor.
@@ -265,7 +268,6 @@
     const disponible = competitivoDisponible();
     ui.modoCompetitivo.disabled = !disponible;
     ui.competitivoEstado.hidden = disponible;
-    ui.verRanking.hidden = !disponible;
     if (!disponible && api && api.motivo) console.info("[Trivia] Modo competitivo deshabilitado: " + api.motivo);
     const marcado = ui.inicio.querySelector('input[name="trivia-modo"][value="' + modoElegido() + '"]');
     if (marcado) marcado.checked = true;
@@ -824,6 +826,7 @@
     }
     // La partida anterior se abandona: sus respuestas tardías se descartan.
     if (partida && partida.proveedor.abandonar) partida.proveedor.abandonar();
+    ocultarRanking();
     const nueva = {
       proveedor: proveedor, modo: proveedor.modo, total: proveedor.total, actual: null, respondida: false,
       ocupado: true, iniciando: true, terminada: false, aciertos: null, tiempoOficial: null,
@@ -911,6 +914,12 @@
     if (!ranking) ranking = Ranking.crear(ui.ranking, api);
     if (!ranking) return;
     ranking.abrir(opciones || {});
+  }
+
+  // Oculta la clasificación y cancela lo pendiente (si nunca se abrió, no hay nada que cancelar).
+  function ocultarRanking() {
+    if (ranking) ranking.ocultar();
+    else ui.ranking.hidden = true;
   }
 
   // tipo: "" (informativo), "error" o "aviso".

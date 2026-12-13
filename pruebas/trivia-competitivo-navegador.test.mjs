@@ -125,14 +125,34 @@ describe("trivia.html: modo competitivo con el backend local", { skip: CHROME ? 
   const $oculto = (id) => pagina.evaluar(`document.getElementById(${JSON.stringify(id)}).hidden`);
   const clic = (id) => pagina.evaluar(`document.getElementById(${JSON.stringify(id)}).click()`);
 
-  test("al abrir: competitivo disponible y ninguna petición a la API", async () => {
+  test("sin Supabase configurado: competitivo deshabilitado con explicación y sin clasificación", async () => {
+    servidor.sinConfigurar = true;
+    const otra = await chrome.nuevaPagina({ permitir: servidor.origen });
+    await otra.ir(servidor.origen + "/trivia.html");
+    servidor.sinConfigurar = false;
+    const r = await otra.evaluar(`(() => {
+      document.querySelector('input[name="trivia-modo"][value="competitivo"]').click(); // Deshabilitado: no cambia.
+      return {
+        deshabilitado: document.getElementById("trivia-modo-competitivo").disabled,
+        explicacion: document.getElementById("trivia-competitivo-estado").hidden ? "" : document.getElementById("trivia-competitivo-estado").textContent,
+        modo: document.getElementById("trivia-app").dataset.modo,
+        verRanking: document.getElementById("trivia-ver-ranking").hidden,
+        ranking: document.getElementById("trivia-ranking").hidden
+      };
+    })()`);
+    await otra.cerrar();
+    assert.deepEqual(r, { deshabilitado: true, explicacion: "No disponible por ahora", modo: "practica", verRanking: true, ranking: true });
+    assert.deepEqual(servidor.api, []);
+  });
+
+  test("al abrir: competitivo disponible, «Ver clasificación» oculto en práctica y ninguna petición", async () => {
     const r = await pagina.evaluar(`({
       competitivo: !document.getElementById("trivia-modo-competitivo").disabled,
       explicacion: document.getElementById("trivia-competitivo-estado").hidden,
       verRanking: !document.getElementById("trivia-ver-ranking").hidden,
       modo: document.getElementById("trivia-app").dataset.modo
     })`);
-    assert.deepEqual(r, { competitivo: true, explicacion: true, verRanking: true, modo: "practica" });
+    assert.deepEqual(r, { competitivo: true, explicacion: true, verRanking: false, modo: "practica" });
     assert.deepEqual(servidor.api, []);
   });
 
@@ -164,9 +184,10 @@ describe("trivia.html: modo competitivo con el backend local", { skip: CHROME ? 
         modo: document.getElementById("trivia-app").dataset.modo,
         cantidades: document.getElementById("trivia-cantidades").hidden,
         descripcion: document.getElementById("trivia-descripcion").hidden,
-        competitiva: document.getElementById("trivia-descripcion-competitiva").hidden };
+        competitiva: document.getElementById("trivia-descripcion-competitiva").hidden,
+        verRanking: !document.getElementById("trivia-ver-ranking").hidden };
     })()`);
-    assert.deepEqual(r, { estado: "inicio", modo: "competitivo", cantidades: true, descripcion: true, competitiva: false });
+    assert.deepEqual(r, { estado: "inicio", modo: "competitivo", cantidades: true, descripcion: true, competitiva: false, verRanking: true });
     assert.deepEqual(servidor.api, [], "elegir el modo no hace peticiones");
   });
 
@@ -305,7 +326,9 @@ describe("trivia.html: modo competitivo con el backend local", { skip: CHROME ? 
 
   test("respuesta sin confirmar: el panel ofrece reintentar y la elección no cambia", async () => {
     await borrarSesiones();
+    assert.equal(await $oculto("trivia-ranking"), false, "la clasificación quedó abierta");
     await clic("trivia-reiniciar"); // Ya registrada: empieza sin avisar.
+    assert.equal(await $oculto("trivia-ranking"), true, "se oculta al empezar otra partida");
     await hasta(pagina, `document.getElementById("trivia-app").dataset.estado === "partida" &&
       document.querySelectorAll(".trivia-opcion").length === 4`);
 
@@ -379,11 +402,52 @@ describe("trivia.html: modo competitivo con el backend local", { skip: CHROME ? 
     assert.equal(await $oculto("trivia-ranking-reintentar"), true);
     await pagina.evaluar(`document.querySelector('[data-vista="top"]').click()`);
     await hasta(pagina, `document.getElementById("trivia-ranking-estado").textContent.startsWith("Aún no hay puntuaciones")`);
+
+    // Con un solo registro, el texto va en singular.
+    await entorno.admin("insert into public.trivia_puntuaciones (nombre, aciertos, tiempo_ms) values ('Solo Uno', 12, 61234)");
+    await pagina.evaluar(`document.querySelector('[data-vista="general"]').click()`);
+    await pagina.evaluar(`document.querySelector('[data-vista="top"]').click()`);
+    await hasta(pagina, `document.getElementById("trivia-ranking-estado").textContent === "La mejor puntuación."`);
+  });
+
+  test("al cambiar a práctica se oculta la clasificación y se cancelan la carga y la búsqueda pendientes", async () => {
+    const practica = `document.querySelector('input[name="trivia-modo"][value="practica"]').click()`;
+    const competitivo = `document.querySelector('input[name="trivia-modo"][value="competitivo"]').click()`;
+    const rankings = () => servidor.api.filter((a) => a === "ranking").length;
+
+    // Búsqueda programada (espera de 300 ms) y cambio de modo antes de que se envíe.
+    await pagina.evaluar(`document.querySelector('[data-vista="general"]').click()`);
+    await hasta(pagina, `!document.getElementById("trivia-ranking").hasAttribute("aria-busy")`);
+    const antes = rankings();
+    await pagina.evaluar(`(() => { const i = document.getElementById("trivia-ranking-busqueda");
+      i.value = "Solo"; i.dispatchEvent(new Event("input")); ${practica}; })()`);
+    const tras = await pagina.evaluar(`({ ranking: document.getElementById("trivia-ranking").hidden,
+      verRanking: document.getElementById("trivia-ver-ranking").hidden })`);
+    assert.deepEqual(tras, { ranking: true, verRanking: true });
+    await pagina.evaluar("new Promise((r) => setTimeout(r, 600))");
+    assert.equal(rankings(), antes, "la búsqueda programada no se envió");
+
+    // Carga en curso (con fallos de red y reintentos automáticos) y cambio de modo.
+    await pagina.evaluar(competitivo);
+    servidor.fallar = (accion) => (accion === "ranking" ? "red" : null);
+    await clic("trivia-ver-ranking");
+    await hasta(pagina, `document.getElementById("trivia-ranking").hasAttribute("aria-busy")`);
+    const enCurso = rankings();
+    await pagina.evaluar(practica);
+    assert.equal(await pagina.evaluar(`document.getElementById("trivia-ranking").hasAttribute("aria-busy")`), false);
+    await pagina.evaluar("new Promise((r) => setTimeout(r, 3500))"); // Más que las esperas de reintento (0,7 s + 2 s).
+    servidor.fallar = null;
+    assert.ok(rankings() <= enCurso + 1, "sin reintentos tras ocultarla");
+    assert.doesNotMatch(await $texto("trivia-ranking-estado"), /No pudimos cargar/, "la respuesta cancelada se ignora");
+    assert.equal(await $oculto("trivia-ranking"), true);
   });
 
   test("responsive: inicio y clasificación sin desbordar a 360 px", async () => {
     await pagina.tamano(360, 800);
-    await pagina.evaluar(`document.querySelector('[data-vista="top"]').click()`);
+    await pagina.evaluar(`document.querySelector('input[name="trivia-modo"][value="competitivo"]').click()`);
+    await clic("trivia-ver-ranking");
+    await hasta(pagina, `!document.getElementById("trivia-ranking").hidden &&
+      !document.getElementById("trivia-ranking").hasAttribute("aria-busy")`);
     const desborde = await pagina.evaluar(`document.documentElement.scrollWidth > window.innerWidth`);
     assert.equal(desborde, false);
     await pagina.tamano(1280, 900);

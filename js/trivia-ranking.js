@@ -9,7 +9,7 @@
    antes de trivia.js, que la crea al abrirla por primera vez (nunca al
    cargar la página: una sesión solo de práctica no hace peticiones).
    API: window.GameCodexTriviaRanking = { crear(seccion, api) }
-     → { abrir([{ vista, propio }]), marcarPropio(propio) }
+     → { abrir([{ vista, propio }]), marcarPropio(propio), ocultar() }
      vista: "top" | "general".
      propio: { nombre, posicion } devuelto al registrar. El servidor no da un
        identificador de fila, así que solo se resalta la fila si su puesto Y
@@ -134,7 +134,9 @@
           ? "Ningún apodo coincide con «" + estado.busqueda + "»."
           : "Aún no hay puntuaciones registradas. ¡Juega una partida competitiva y sé el primero!";
       }
-      if (estado.vista === "top") return "Las " + r.filas.length + " mejores puntuaciones.";
+      if (estado.vista === "top") {
+        return r.filas.length === 1 ? "La mejor puntuación." : "Las " + r.filas.length + " mejores puntuaciones.";
+      }
       const desde = (estado.pagina - 1) * r.tamano + 1;
       return "Puntuaciones " + desde + " a " + (desde + r.filas.length - 1) + " de " + r.total +
         (buscando ? " que coinciden con «" + estado.busqueda + "»." : ".");
@@ -241,7 +243,16 @@
       seccion.focus({ preventScroll: true });
     }
 
-    return Object.freeze({ abrir: abrir, marcarPropio: marcarPropio });
+    // Oculta la sección y cancela la petición en curso y la búsqueda programada.
+    function ocultar() {
+      clearTimeout(temporizador);
+      if (controlador) controlador.abort(); // Su respuesta llegará como "cancelada" y se ignora.
+      controlador = null;
+      cargando(false);
+      seccion.hidden = true;
+    }
+
+    return Object.freeze({ abrir: abrir, marcarPropio: marcarPropio, ocultar: ocultar });
   }
 
   global.GameCodexTriviaRanking = Object.freeze({ crear: crear });

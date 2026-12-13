@@ -146,7 +146,7 @@ La configuración está en `js/trivia-config.js` y la comunicación con Supabase
 
 **Registro.** Tras una partida competitiva se puede registrar un apodo (3 a 12 caracteres: letras, números, espacios, guion o guion bajo). El formato se valida antes de enviar; las palabras no permitidas las rechaza el servidor. Al registrar se muestran el puesto, los aciertos y el tiempo oficial (si el servidor no da puesto, solo se confirma el registro). Si la respuesta del registro no llega, el apodo queda bloqueado y «Reintentar registro» envía el mismo. «Jugar otra vez» o «Cambiar modo» sin registrar avisan una vez de que el resultado se perderá.
 
-**Clasificación.** Se carga solo al abrirla («Ver clasificación»): TOP 10 o clasificación general en páginas de 20, con búsqueda por apodo (espera 300 ms tras dejar de escribir). Los tiempos se muestran con décimas. El servidor no devuelve un identificador de fila, así que la fila propia solo se resalta si coinciden el puesto y el apodo del registro; además se muestra el puesto obtenido al registrarse.
+**Clasificación.** Se carga solo al abrirla con «Ver clasificación», que aparece en la pantalla inicial con el modo competitivo elegido y en los resultados competitivos. Se oculta al empezar cualquier partida y al cambiar a práctica; al ocultarse se cancelan la carga y la búsqueda pendientes. Ofrece TOP 10 o clasificación general en páginas de 20, con búsqueda por apodo (espera 300 ms tras dejar de escribir). Los tiempos se muestran con décimas. El servidor no devuelve un identificador de fila, así que la fila propia solo se resalta si coinciden el puesto y el apodo del registro; además se muestra el puesto obtenido al registrarse.
 
 Pruebas automáticas del frontend (Node, sin conexión con Supabase):
 

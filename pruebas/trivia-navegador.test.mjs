@@ -193,22 +193,27 @@ describe("trivia.html en Chrome (file://, sin red)", { skip: CHROME ? false : "n
     });
   });
 
-  // Sin URL ni clave publicable (marcadores del repositorio) el competitivo
-  // queda deshabilitado y no se ofrece la clasificación. Con TRIVIA_WEB puede
+  // Aquí se carga trivia-config.js tal como está en disco (marcadores o el
+  // proyecto real), así que solo se comprueba lo que no depende de ello: en
+  // práctica no se ofrece la clasificación. El caso sin configuración se
+  // prueba en trivia-competitivo-navegador.test.mjs. Con TRIVIA_WEB puede
   // ser una copia anterior sin selector: se omite.
-  test("sin Supabase configurado: competitivo deshabilitado con explicación y sin clasificación", async () => {
+  test("al abrir en práctica: competitivo según la configuración y sin clasificación", async () => {
     const r = await pagina.evaluar(`(() => {
       const radio = document.getElementById("trivia-modo-competitivo");
       if (!radio) return null;
       return {
         deshabilitado: radio.disabled,
-        explicacion: document.getElementById("trivia-competitivo-estado").hidden ? "" : document.getElementById("trivia-competitivo-estado").textContent,
+        configurado: window.GameCodexTriviaConfig.supabase.configurado,
+        explicacion: !document.getElementById("trivia-competitivo-estado").hidden,
         verRanking: document.getElementById("trivia-ver-ranking").hidden,
         ranking: document.getElementById("trivia-ranking").hidden
       };
     })()`);
     if (r === null) return;
-    assert.deepEqual(r, { deshabilitado: true, explicacion: "No disponible por ahora", verRanking: true, ranking: true });
+    assert.equal(r.deshabilitado, !r.configurado);
+    assert.equal(r.explicacion, !r.configurado);
+    assert.deepEqual([r.verRanking, r.ranking], [true, true], "en práctica no se ofrece la clasificación");
   });
 
   test("selector de cantidad: 20 y 30 cambian el total anunciado; 10 lo restablece", async () => {
