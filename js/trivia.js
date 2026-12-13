@@ -1,11 +1,16 @@
 /* ==========================================================================
    GameCodex | trivia.js (HU-19)
-   Lógica de la trivia gamer. Los datos viven en js/trivia-preguntas.js.
-   Orden de carga: trivia-preguntas.js primero, trivia.js después (ambos defer).
+   Interfaz de la trivia gamer. Los datos viven en js/trivia-preguntas.js.
+   Orden de carga (defer): trivia-config.js, trivia-preguntas.js,
+   trivia-practica.js, trivia-cronometro.js y trivia-resultados.js; trivia.js al final.
 
-   Bloques: 1 configuración, 2 utilidades, 3 validación del banco,
-            4 partida (sin DOM), 5 interfaz, 5b música, 5c efectos,
+   Bloques: 1 configuración, 2 utilidades, 4 partida (estado de la interfaz),
+            5 interfaz, 5b música, 5c efectos,
             5d cronómetro (cálculo en js/trivia-cronometro.js), 6 arranque.
+   La partida la dirige un "proveedor" con promesas (iniciar, pregunta,
+   responder). El de práctica (local, sin red) está en js/trivia-practica.js,
+   junto con la validación del banco y la selección de preguntas (los
+   antiguos bloques 3 y 4 sin DOM).
    El fondo animado de la sección está aparte, en js/trivia-fondo.js.
    La pantalla de resultados (HU-20) se dibuja en js/trivia-resultados.js.
    Para ampliar (estadísticas, ranking) la partida avisa al terminar con el
@@ -15,14 +20,10 @@
   "use strict";
 
   /* ---------- 1. Configuración ---------- */
+  // Cantidades y distribuciones por dificultad: js/trivia-config.js (práctica).
   const CONFIG = {
-    preguntasPorPartida: 10,
-    opcionesPorPregunta: 4,
-    patronId: /^TR-\d{3,}$/,
     eventoFinal: "gamecodex:trivia-finalizada",
     dificultades: { facil: "Fácil", media: "Media", dificil: "Difícil" },
-    // Preguntas de cada dificultad por partida (suman preguntasPorPartida).
-    distribucion: { facil: 3, media: 4, dificil: 3 },
     // volumenAtenuado: el de la música mientras suena un efecto.
     musica: { ruta: "audio/kahoot.mp3", volumen: 0.10, volumenAtenuado: 0.04 },
     efectos: {
@@ -44,221 +45,50 @@
     return el;
   }
 
-  // Pasa a minúsculas, quita tildes y signos para comparar textos.
-  function normalizar(texto) {
-    return String(texto)
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[̀-ͯ]/g, "")
-      .replace(/[^a-z0-9ñ ]/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
+  /* ---------- 4. Partida (estado de la interfaz) ---------- */
+
+  // Validación del banco, selección y corrección locales: js/trivia-practica.js.
+  const Practica = window.GameCodexTriviaPractica;
+
+  // Partida en curso (null antes de la primera). Se sustituye entera al
+  // empezar otra; lo que responda el proveedor de una partida anterior se
+  // descarta comparando con "partida".
+  // { proveedor, total, actual (pregunta mostrada), respondida, ocupado,
+  //   terminada, aciertos (los del proveedor al terminar), respuestas }
+  let partida = null;
+
+  // Cantidad de preguntas de la práctica. El selector (etapa siguiente)
+  // escribirá data-cantidad en #trivia-app; sin él, o con un valor no
+  // admitido, se usa la predeterminada (10).
+  function cantidadElegida() {
+    if (!Practica) return 10;
+    const valor = Number(ui.app.dataset.cantidad);
+    return Practica.distribucion(valor) ? valor : Practica.predeterminada;
   }
 
-  // Indica si el valor es un texto con contenido visible.
-  function textoValido(valor) {
-    return typeof valor === "string" && valor.trim().length > 0;
-  }
-
-  // Devuelve una copia mezclada con Fisher-Yates (sin repetir elementos).
-  function mezclar(lista) {
-    const copia = lista.slice();
-    for (let i = copia.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      const temporal = copia[i];
-      copia[i] = copia[j];
-      copia[j] = temporal;
-    }
-    return copia;
-  }
-
-  /* ---------- 3. Validación del banco ---------- */
-
-  // Revisa un registro y devuelve la lista de problemas (vacía si es válido).
-  function revisarRegistro(registro, idsVistos, enunciadosVistos) {
-    const problemas = [];
-    if (!registro || typeof registro !== "object" || Array.isArray(registro)) {
-      return ["el registro no es un objeto"];
-    }
-
-    if (!textoValido(registro.id) || !CONFIG.patronId.test(registro.id)) {
-      problemas.push("id inválido (formato esperado: TR-001)");
-    } else if (idsVistos.has(registro.id)) {
-      problemas.push("id duplicado");
-    }
-
-    if (!textoValido(registro.categoria)) problemas.push("categoría vacía");
-    if (!Object.prototype.hasOwnProperty.call(CONFIG.dificultades, registro.dificultad)) {
-      problemas.push("dificultad inválida (usa facil, media o dificil)");
-    }
-
-    if (!textoValido(registro.pregunta)) {
-      problemas.push("pregunta vacía");
-    } else if (enunciadosVistos.has(normalizar(registro.pregunta))) {
-      problemas.push("pregunta repetida");
-    }
-
-    const opciones = registro.opciones;
-    if (!Array.isArray(opciones) || opciones.length !== CONFIG.opcionesPorPregunta) {
-      problemas.push("debe tener exactamente " + CONFIG.opcionesPorPregunta + " opciones");
-    } else if (!opciones.every(textoValido)) {
-      problemas.push("hay opciones vacías o que no son texto");
-    } else if (new Set(opciones.map(normalizar)).size !== opciones.length) {
-      problemas.push("hay opciones repetidas");
-    }
-
-    const correcta = registro.correcta;
-    if (!Number.isInteger(correcta) || correcta < 0 || correcta >= CONFIG.opcionesPorPregunta) {
-      problemas.push("correcta debe ser un número de 0 a " + (CONFIG.opcionesPorPregunta - 1));
-    }
-
-    if (registro.explicacion !== undefined && typeof registro.explicacion !== "string") {
-      problemas.push("explicacion debe ser texto");
-    }
-    return problemas;
-  }
-
-  // Valida todo el banco. Devuelve { validas, avisos, error }.
-  function validarBanco(banco) {
-    const resultado = { validas: [], avisos: [], error: "" };
-
-    if (banco === undefined) {
-      resultado.error = "No se cargó el banco de preguntas. Revisa que js/trivia-preguntas.js exista y se cargue antes que js/trivia.js.";
-      return resultado;
-    }
-    if (!Array.isArray(banco)) {
-      resultado.error = "window.GameCodexTriviaPreguntas debe ser una lista (array) de preguntas.";
-      return resultado;
-    }
-
-    const idsVistos = new Set();
-    const enunciadosVistos = new Set();
-
-    banco.forEach(function (registro, posicion) {
-      let problemas;
-      try {
-        problemas = revisarRegistro(registro, idsVistos, enunciadosVistos);
-      } catch (error) {
-        problemas = ["no se pudo leer el registro"];
-      }
-
-      if (problemas.length) {
-        const nombre = registro && textoValido(registro.id) ? registro.id : "posición " + (posicion + 1);
-        resultado.avisos.push(nombre + ": " + problemas.join("; "));
-        return;
-      }
-      idsVistos.add(registro.id);
-      enunciadosVistos.add(normalizar(registro.pregunta));
-      resultado.validas.push({
-        id: registro.id,
-        categoria: registro.categoria.trim(),
-        dificultad: registro.dificultad,
-        pregunta: registro.pregunta.trim(),
-        opciones: registro.opciones.map(function (o) { return o.trim(); }),
-        correcta: registro.correcta,
-        explicacion: textoValido(registro.explicacion) ? registro.explicacion.trim() : ""
-      });
-    });
-    return resultado;
-  }
-
-  /* ---------- 4. Partida (sin DOM) ---------- */
-
-  // Elige las preguntas según CONFIG.distribucion (3 fáciles, 4 medias y
-  // 3 difíciles), al azar y sin repetir. Si alguna dificultad no alcanza,
-  // completa con preguntas sobrantes de las otras.
-  function seleccionarPreguntas(validas) {
-    const total = CONFIG.preguntasPorPartida;
-    const elegidas = [];
-    const sobrantes = [];
-
-    Object.keys(CONFIG.dificultades).forEach(function (nivel) {
-      const grupo = mezclar(validas.filter(function (p) { return p.dificultad === nivel; }));
-      const cupo = CONFIG.distribucion[nivel] || 0;
-      if (grupo.length < cupo) {
-        console.info("[Trivia] Solo hay " + grupo.length + " preguntas de dificultad \"" + nivel +
-          "\" (se piden " + cupo + "). Se completará con otras dificultades.");
-      }
-      elegidas.push.apply(elegidas, grupo.slice(0, cupo));
-      sobrantes.push.apply(sobrantes, grupo.slice(cupo));
-    });
-
-    const faltan = Math.max(0, total - elegidas.length);
-    const seleccion = elegidas.concat(mezclar(sobrantes).slice(0, faltan));
-    // Orden final aleatorio para que la dificultad no sea predecible.
-    return mezclar(seleccion).slice(0, total);
-  }
-
-  // Devuelve una copia de la pregunta con las opciones en orden aleatorio.
-  // Se mezclan las POSICIONES y la correcta se recalcula a partir de su
-  // posición original, así nunca se confunde con otra opción.
-  function mezclarOpciones(pregunta) {
-    const orden = mezclar(pregunta.opciones.map(function (_, i) { return i; }));
-    const copia = Object.assign({}, pregunta, {
-      opciones: orden.map(function (i) { return pregunta.opciones[i]; }),
-      correcta: orden.indexOf(pregunta.correcta)
-    });
-    // Comprobación de seguridad: si algo no cuadra se usa el orden original.
-    if (copia.opciones[copia.correcta] !== pregunta.opciones[pregunta.correcta]) {
-      console.error("[Trivia] No se pudieron mezclar las opciones de " + pregunta.id + "; se usa el orden original.");
-      return Object.assign({}, pregunta, { opciones: pregunta.opciones.slice() });
-    }
-    return copia;
-  }
-
-  // Crea una partida con preguntas equilibradas y opciones mezcladas.
-  function crearPartida(validas) {
+  // Ficha de una respuesta para la revisión (HU-20) y el evento final. Se
+  // arma con la pregunta tal como se mostró y la corrección del proveedor,
+  // así sirve igual para cualquier modo.
+  function fichaRespuesta(pregunta, correccion) {
     return {
-      preguntas: seleccionarPreguntas(validas).map(mezclarOpciones),
-      indice: 0,
-      respondida: false,
-      aciertos: 0,
-      respuestas: []
-    };
-  }
-
-  // Pregunta que se está mostrando.
-  function preguntaActual(partida) {
-    return partida.preguntas[partida.indice];
-  }
-
-  // Registra la respuesta (solo una por pregunta). Devuelve true si se aceptó.
-  function registrarRespuesta(partida, elegida) {
-    if (partida.respondida) return false;
-    const pregunta = preguntaActual(partida);
-    const acierto = elegida === pregunta.correcta;
-    partida.respondida = true;
-    if (acierto) partida.aciertos++;
-    partida.respuestas.push({
-      numero: partida.indice + 1,            // Orden en que se mostró (HU-20).
-      id: pregunta.id,
+      numero: correccion.numero,                // Orden en que se mostró (HU-20).
+      id: correccion.id,
       categoria: pregunta.categoria,
       dificultad: pregunta.dificultad,
-      pregunta: pregunta.pregunta,           // Texto tal como se vio (HU-20).
-      explicacion: pregunta.explicacion,     // "" si la pregunta no tiene (HU-20).
+      pregunta: pregunta.pregunta,              // Texto tal como se vio (HU-20).
+      explicacion: correccion.explicacion,      // "" si la pregunta no tiene (HU-20).
       // Posiciones según el orden mostrado (las opciones se mezclan).
-      elegida: elegida,
-      correcta: pregunta.correcta,
-      textoElegida: pregunta.opciones[elegida],
-      textoCorrecta: pregunta.opciones[pregunta.correcta],
-      acierto: acierto
-    });
-    return true;
-  }
-
-  // Avanza a la siguiente pregunta. Devuelve false si ya era la última.
-  function avanzar(partida) {
-    if (!partida.respondida) return false;
-    if (partida.indice >= partida.preguntas.length - 1) return false;
-    partida.indice++;
-    partida.respondida = false;
-    return true;
+      elegida: correccion.elegida,
+      correcta: correccion.correcta,
+      textoElegida: pregunta.opciones[correccion.elegida],
+      textoCorrecta: pregunta.opciones[correccion.correcta],
+      acierto: correccion.acierto
+    };
   }
 
   /* ---------- 5. Interfaz ---------- */
 
   const ui = {};
-  let partida = null;
 
   // Busca los elementos de la página una sola vez.
   function buscarElementos() {
@@ -305,8 +135,9 @@
 
   // Escribe el número de preguntas por partida donde corresponda.
   function mostrarTotalConfigurado() {
+    const cantidad = String(cantidadElegida());
     document.querySelectorAll("[data-trivia-total]").forEach(function (el) {
-      el.textContent = String(CONFIG.preguntasPorPartida);
+      el.textContent = cantidad;
     });
   }
 
@@ -318,14 +149,17 @@
   }
 
   // Valida el banco, informa en la consola y actualiza el aviso. Devuelve el resultado.
-  function prepararBanco() {
-    const banco = validarBanco(window.GameCodexTriviaPreguntas);
-    const insuficiente = banco.validas.length < CONFIG.preguntasPorPartida;
+  // "cantidad": preguntas de la partida que se quiere jugar.
+  function prepararBanco(cantidad) {
+    const banco = Practica
+      ? Practica.validarBanco(window.GameCodexTriviaPreguntas)
+      : { validas: [], avisos: [], error: "No se cargó js/trivia-practica.js; debe cargarse antes que js/trivia.js." };
+    const insuficiente = banco.validas.length < cantidad;
     if (banco.error) console.warn("[Trivia] " + banco.error);
     banco.avisos.forEach(function (aviso) { console.warn("[Trivia] Registro omitido. " + aviso); });
     if (!banco.error && insuficiente) {
       console.warn("[Trivia] Hay " + banco.validas.length + " preguntas válidas y se necesitan al menos " +
-        CONFIG.preguntasPorPartida + " para iniciar una partida.");
+        cantidad + " para iniciar una partida.");
     }
     mostrarAviso(insuficiente);
     ui.comenzar.disabled = insuficiente;
@@ -557,11 +391,12 @@
     return boton;
   }
 
-  // Dibuja la pregunta actual y reinicia el estado visual.
-  function mostrarPregunta() {
-    const pregunta = preguntaActual(partida);
-    const numero = partida.indice + 1;
-    const total = partida.preguntas.length;
+  // Dibuja la pregunta recibida del proveedor y reinicia el estado visual.
+  function mostrarPregunta(pregunta) {
+    const numero = pregunta.numero;
+    const total = partida.total;
+    partida.actual = pregunta;
+    partida.respondida = false;
 
     ui.progresoTexto.textContent = "Pregunta " + numero + " de " + total;
     ui.barra.setAttribute("aria-valuemax", String(total));
@@ -586,12 +421,35 @@
     reanudarReloj();
   }
 
-  // Marca las opciones, muestra la explicación y habilita el avance.
+  // Envía la elección al proveedor. Una sola respuesta por pregunta: mientras
+  // espera ("ocupado") o ya respondida, los demás clics no hacen nada.
   function responder(posicion) {
-    if (!partida || !registrarRespuesta(partida, posicion)) return;
+    const p = partida;
+    if (!p || !p.actual || p.respondida || p.ocupado) return;
+    const pregunta = p.actual;
+    p.ocupado = true;
     pausarReloj(); // Lo primero: los efectos y la retroalimentación no cuentan.
-    const pregunta = preguntaActual(partida);
-    const acierto = posicion === pregunta.correcta;
+    p.proveedor.responder(pregunta.numero, posicion).then(function (r) {
+      if (partida !== p) return; // Partida reiniciada: la respuesta ya no cuenta.
+      p.ocupado = false;
+      if (!r.ok) {
+        console.warn("[Trivia] No se pudo registrar la respuesta (" + r.error + ").");
+        reanudarReloj();
+        return;
+      }
+      p.respondida = true;
+      p.terminada = r.terminada;
+      if (r.terminada) p.aciertos = r.aciertos;
+      p.respuestas.push(fichaRespuesta(pregunta, r));
+      mostrarCorreccion(pregunta, r);
+    });
+  }
+
+  // Marca las opciones, muestra la explicación y habilita el avance.
+  // "correccion" viene del proveedor: elegida y correcta son posiciones mostradas.
+  function mostrarCorreccion(pregunta, correccion) {
+    const posicion = correccion.elegida;
+    const acierto = correccion.acierto;
     sonarEfecto(acierto ? "correcto" : "incorrecto");
 
     ui.opciones.querySelectorAll(".trivia-opcion").forEach(function (boton, i) {
@@ -600,7 +458,7 @@
       // La elegida conserva el foco; las demás salen del orden de tabulación,
       // así con un solo Tab se llega a «Siguiente pregunta».
       if (i !== posicion) boton.disabled = true;
-      if (i === pregunta.correcta) {
+      if (i === correccion.correcta) {
         boton.classList.add("trivia-opcion--correcta");
         estado.textContent = "Correcta";
       } else if (i === posicion) {
@@ -615,10 +473,10 @@
     ui.retro.dataset.resultado = acierto ? "correcta" : "incorrecta";
     ui.retro.appendChild(crear(
       "strong", "trivia-retro-titulo",
-      acierto ? "¡Correcto!" : "Incorrecto. La respuesta correcta es: " + pregunta.opciones[pregunta.correcta]
+      acierto ? "¡Correcto!" : "Incorrecto. La respuesta correcta es: " + pregunta.opciones[correccion.correcta]
     ));
-    if (pregunta.explicacion) {
-      ui.retro.appendChild(crear("p", "trivia-retro-texto", pregunta.explicacion));
+    if (correccion.explicacion) {
+      ui.retro.appendChild(crear("p", "trivia-retro-texto", correccion.explicacion));
     }
 
     // El foco no se mueve aquí: un cambio de foco puede tapar el anuncio de
@@ -626,30 +484,48 @@
     ui.siguiente.disabled = false;
   }
 
-  // Pasa a la siguiente pregunta o, si era la última, al resultado.
+  // Pasa a la siguiente pregunta o, si la partida terminó, al resultado.
   function siguiente() {
-    if (!partida || !partida.respondida) return;
-    if (avanzar(partida)) {
-      mostrarPregunta();
-    } else {
+    const p = partida;
+    if (!p || !p.respondida || p.ocupado) return;
+    p.ocupado = true; // También evita mostrar el resultado dos veces.
+    if (p.terminada) {
       terminar();
+      return;
     }
+    ui.siguiente.disabled = true;
+    p.proveedor.pregunta(p.actual.numero + 1).then(function (r) {
+      if (partida !== p) return;
+      p.ocupado = false;
+      if (!r.ok) {
+        console.warn("[Trivia] No se pudo cargar la siguiente pregunta (" + r.error + ").");
+        ui.siguiente.disabled = false;
+        return;
+      }
+      mostrarPregunta(r.pregunta);
+    });
   }
 
   // Datos finales de la partida. Es lo que recibe la pantalla de resultados
-  // (HU-20) y el detalle del evento final; el futuro leaderboard partirá de aquí.
+  // (HU-20) y el detalle del evento final.
   function resultadoPartida() {
-    const total = partida.preguntas.length;
+    const total = partida.total;
+    const contados = partida.respuestas.filter(function (r) { return r.acierto; }).length;
+    // Los aciertos los da el proveedor al terminar; en práctica coinciden con
+    // las respuestas registradas.
+    const aciertos = Number.isInteger(partida.aciertos) ? partida.aciertos : contados;
     return {
-      version: 3,                                   // v1: aciertos, total, respuestas. v2: HU-20. v3: tiempoMs.
-      aciertos: partida.aciertos,
-      incorrectas: total - partida.aciertos,
+      version: 4,                                   // v1: aciertos, total, respuestas. v2: HU-20. v3: tiempoMs. v4: modo, oficial.
+      aciertos: aciertos,
+      incorrectas: total - aciertos,
       total: total,
-      porcentaje: total ? Math.round((partida.aciertos / total) * 100) : 0,
-      // Tiempo de respuesta en ms enteros (desempate del futuro ranking); null sin cronómetro.
+      porcentaje: total ? Math.round((aciertos / total) * 100) : 0,
+      // Tiempo de respuesta en ms enteros (cronómetro local); null sin cronómetro.
       tiempoMs: tiempoPartidaMs(),
       fecha: new Date().toISOString(),
-      respuestas: partida.respuestas.map(function (r) { return Object.assign({}, r); })
+      respuestas: partida.respuestas.map(function (r) { return Object.assign({}, r); }),
+      modo: partida.proveedor.modo,                 // "practica" (o "competitivo").
+      oficial: partida.proveedor.oficial            // true solo si el servidor calculó aciertos y tiempo.
     };
   }
 
@@ -663,7 +539,7 @@
 
   // Muestra la pantalla de resultados (HU-20) y avisa con un evento.
   function terminar() {
-    pausarReloj(); // Ya estaba pausado desde la décima respuesta; se asegura.
+    pausarReloj(); // Ya estaba pausado desde la última respuesta; se asegura.
     const datos = resultadoPartida();
     pausarMusica(true);
     const resultados = window.GameCodexTriviaResultados;
@@ -688,19 +564,38 @@
 
   // Valida el banco y empieza una partida nueva con otra selección.
   function iniciar() {
-    const banco = prepararBanco();
-    if (banco.validas.length < CONFIG.preguntasPorPartida) {
+    const cantidad = cantidadElegida();
+    mostrarTotalConfigurado();
+    const banco = prepararBanco(cantidad);
+    if (banco.validas.length < cantidad) {
       mostrarPantalla("inicio");
       return;
     }
-    partida = crearPartida(banco.validas);
+    const proveedor = Practica.crearProveedor(banco.validas, { cantidad: cantidad });
+    const nueva = {
+      proveedor: proveedor, total: cantidad, actual: null, respondida: false,
+      ocupado: true, terminada: false, aciertos: null, respuestas: []
+    };
+    partida = nueva; // Desde aquí, lo pendiente de la partida anterior se ignora.
     reiniciarReloj(); // 00:00; mostrarPregunta() lo pone en marcha.
-    mostrarPantalla("partida");
-    mostrarPregunta();
     // Dentro del clic de «Comenzar» o «Jugar otra vez»: empieza desde el inicio.
     detenerEfecto();
     pausarMusica(true);
     sonarMusica();
+    proveedor.iniciar().then(function (r) {
+      if (partida !== nueva) return;
+      nueva.ocupado = false;
+      if (!r.ok) {
+        console.warn("[Trivia] No se pudo iniciar la partida (" + r.error + ").");
+        pausarMusica(true);
+        mostrarAviso(true);
+        mostrarPantalla("inicio");
+        return;
+      }
+      nueva.total = r.total;
+      mostrarPantalla("partida");
+      mostrarPregunta(r.pregunta);
+    });
   }
 
   /* ---------- 6. Arranque ---------- */
@@ -720,7 +615,7 @@
     document.addEventListener("visibilitychange", cambiarVisibilidad);
     actualizarBotonMusica();
     mostrarPantalla("inicio");
-    prepararBanco();
+    prepararBanco(cantidadElegida());
   }
 
   if (document.readyState === "loading") {

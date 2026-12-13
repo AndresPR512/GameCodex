@@ -18,8 +18,9 @@
   const DIFICULTADES = { facil: "Fácil", media: "Media", dificil: "Difícil" };
   const DURACION_CONTADOR = 900; // ms; igual que la animación del anillo en CSS.
 
-  // Escala de valoración. "minimo" es el porcentaje de aciertos necesario;
-  // con 10 preguntas equivale a 10, 9, 7-8, 4-6 y 0-3 aciertos.
+  // Escala de valoración. "minimo" es el porcentaje de aciertos necesario.
+  // Aciertos por rango con 10 preguntas: 10, 9, 7-8, 4-6 y 0-3;
+  // con 20: 20, 18-19, 14-17, 8-13 y 0-7; con 30: 30, 27-29, 21-26, 12-20 y 0-11.
   const NIVELES = [
     {
       id: "leyenda", minimo: 100, rango: "Leyenda", icono: "trofeo",
@@ -29,7 +30,7 @@
     {
       id: "casi", minimo: 90, rango: "Maestro", icono: "estrella",
       titulo: "¡Casi perfecto!",
-      mensaje: "Te quedaste a un paso de la puntuación máxima. La próxima puede ser la perfecta."
+      mensaje: "Te quedaste muy cerca de la puntuación máxima. La próxima puede ser la perfecta."
     },
     {
       id: "gran", minimo: 70, rango: "Experto", icono: "rayo",
