@@ -4,7 +4,8 @@
    Orden de carga: trivia-preguntas.js primero, trivia.js después (ambos defer).
 
    Bloques: 1 configuración, 2 utilidades, 3 validación del banco,
-            4 partida (sin DOM), 5 interfaz, 5b música, 5c efectos, 6 arranque.
+            4 partida (sin DOM), 5 interfaz, 5b música, 5c efectos,
+            5d cronómetro (cálculo en js/trivia-cronometro.js), 6 arranque.
    El fondo animado de la sección está aparte, en js/trivia-fondo.js.
    La pantalla de resultados (HU-20) se dibuja en js/trivia-resultados.js.
    Para ampliar (estadísticas, ranking) la partida avisa al terminar con el
@@ -280,6 +281,8 @@
     ui.resultados = id("trivia-resultados");
     ui.revision = id("trivia-revision");
     ui.reiniciar = id("trivia-reiniciar");
+    ui.reloj = id("trivia-reloj");
+    ui.relojTiempo = id("trivia-reloj-tiempo");
     ui.musica = id("trivia-musica");
     ui.musicaEstado = id("trivia-musica-estado");
     return Object.keys(ui).every(function (clave) { return ui[clave]; });
@@ -402,11 +405,14 @@
   }
 
   // Pausa si la pestaña queda oculta y reanuda al volver, solo durante la partida.
+  // El cronómetro NO se pausa aquí: el tiempo sigue contando en segundo plano;
+  // al volver solo se repinta (el navegador pudo frenar el intervalo).
   function cambiarVisibilidad() {
     if (document.hidden) {
       pausarMusica(false);
-    } else if (partidaEnCurso()) {
-      sonarMusica();
+    } else {
+      pintarReloj();
+      if (partidaEnCurso()) sonarMusica();
     }
   }
 
@@ -471,6 +477,72 @@
     }
   }
 
+  /* ---------- 5d. Cronómetro de la partida ---------- */
+
+  // Cuenta solo mientras hay una pregunta sin responder: se pausa al
+  // responder (retroalimentación y paso a la siguiente no cuentan) y se
+  // reanuda al mostrar la siguiente. El tiempo lo calcula
+  // js/trivia-cronometro.js con performance.now(); el intervalo solo repinta
+  // el texto, así que una pestaña en segundo plano no congela la medición.
+  const Cronometro = window.GameCodexTriviaCronometro;
+  let cronometro = null;   // Uno solo para toda la página; se reinicia por partida.
+  let relojIntervalo = 0;  // Único intervalo de repintado (0 = ninguno).
+  let relojTexto = "";
+
+  function prepararCronometro() {
+    if (Cronometro) {
+      cronometro = Cronometro.crear();
+    } else {
+      console.warn("[Trivia] No se cargó js/trivia-cronometro.js; la partida se jugará sin cronómetro.");
+      ui.reloj.hidden = true;
+    }
+  }
+
+  function pintarReloj() {
+    if (!cronometro) return;
+    const ms = cronometro.tiempo();
+    const texto = Cronometro.formatear(ms);
+    if (texto === relojTexto) return; // Solo toca el DOM cuando cambia el segundo.
+    relojTexto = texto;
+    ui.relojTiempo.textContent = texto;
+    ui.relojTiempo.setAttribute("datetime", "PT" + Math.floor(ms / 1000) + "S");
+  }
+
+  function detenerIntervaloReloj() {
+    if (!relojIntervalo) return;
+    clearInterval(relojIntervalo);
+    relojIntervalo = 0;
+  }
+
+  function reanudarReloj() {
+    if (!cronometro) return;
+    cronometro.reanudar();
+    ui.reloj.dataset.estado = "activo";
+    pintarReloj();
+    // 250 ms: el cambio de segundo se ve a tiempo (no hay desfase de hasta 1 s).
+    if (!relojIntervalo) relojIntervalo = setInterval(pintarReloj, 250);
+  }
+
+  function pausarReloj() {
+    if (!cronometro) return;
+    cronometro.pausar();
+    detenerIntervaloReloj();
+    ui.reloj.dataset.estado = "pausado";
+    pintarReloj();
+  }
+
+  function reiniciarReloj() {
+    if (!cronometro) return;
+    pausarReloj();
+    cronometro.reiniciar();
+    pintarReloj();
+  }
+
+  // Tiempo total en milisegundos enteros (null si no hay cronómetro).
+  function tiempoPartidaMs() {
+    return cronometro ? Math.round(cronometro.tiempo()) : null;
+  }
+
   // Crea el botón de una opción de respuesta.
   function crearOpcion(texto, posicion) {
     const boton = crear("button", "trivia-opcion");
@@ -510,11 +582,14 @@
 
     reanimar(ui.juego, "trivia-entrada");
     ui.pregunta.focus();
+    // Pregunta visible y opciones habilitadas: el tiempo corre.
+    reanudarReloj();
   }
 
   // Marca las opciones, muestra la explicación y habilita el avance.
   function responder(posicion) {
     if (!partida || !registrarRespuesta(partida, posicion)) return;
+    pausarReloj(); // Lo primero: los efectos y la retroalimentación no cuentan.
     const pregunta = preguntaActual(partida);
     const acierto = posicion === pregunta.correcta;
     sonarEfecto(acierto ? "correcto" : "incorrecto");
@@ -566,11 +641,13 @@
   function resultadoPartida() {
     const total = partida.preguntas.length;
     return {
-      version: 2,                                   // v1 solo tenía aciertos, total y respuestas.
+      version: 3,                                   // v1: aciertos, total, respuestas. v2: HU-20. v3: tiempoMs.
       aciertos: partida.aciertos,
       incorrectas: total - partida.aciertos,
       total: total,
       porcentaje: total ? Math.round((partida.aciertos / total) * 100) : 0,
+      // Tiempo de respuesta en ms enteros (desempate del futuro ranking); null sin cronómetro.
+      tiempoMs: tiempoPartidaMs(),
       fecha: new Date().toISOString(),
       respuestas: partida.respuestas.map(function (r) { return Object.assign({}, r); })
     };
@@ -578,13 +655,15 @@
 
   // Resumen mínimo por si js/trivia-resultados.js no se cargó.
   function resumenBasico(datos) {
+    const tiempo = datos.tiempoMs !== null && Cronometro ? " en " + Cronometro.formatear(datos.tiempoMs) : "";
     ui.resultados.replaceChildren(crear("p", "trivia-resumen",
-      "Acertaste " + datos.aciertos + " de " + datos.total + " preguntas (" + datos.porcentaje + " %)."));
+      "Acertaste " + datos.aciertos + " de " + datos.total + " preguntas (" + datos.porcentaje + " %)" + tiempo + "."));
     ui.revision.replaceChildren();
   }
 
   // Muestra la pantalla de resultados (HU-20) y avisa con un evento.
   function terminar() {
+    pausarReloj(); // Ya estaba pausado desde la décima respuesta; se asegura.
     const datos = resultadoPartida();
     pausarMusica(true);
     const resultados = window.GameCodexTriviaResultados;
@@ -615,6 +694,7 @@
       return;
     }
     partida = crearPartida(banco.validas);
+    reiniciarReloj(); // 00:00; mostrarPregunta() lo pone en marcha.
     mostrarPantalla("partida");
     mostrarPregunta();
     // Dentro del clic de «Comenzar» o «Jugar otra vez»: empieza desde el inicio.
@@ -632,6 +712,7 @@
       return;
     }
     mostrarTotalConfigurado();
+    prepararCronometro();
     ui.comenzar.addEventListener("click", iniciar);
     ui.siguiente.addEventListener("click", siguiente);
     ui.reiniciar.addEventListener("click", iniciar);

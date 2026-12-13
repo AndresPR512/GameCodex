@@ -4,7 +4,8 @@
    «Revisar respuestas». Solo presenta datos: no toca la partida, no usa red
    ni almacenamiento.
 
-   Orden de carga: antes que js/trivia.js (ambos defer).
+   Orden de carga: después de js/trivia-cronometro.js (formato del tiempo)
+   y antes que js/trivia.js (todos defer).
    API: window.GameCodexTriviaResultados = { calcularResumen, obtenerNivel, mostrar }
    - mostrar({ resumen, revision }, datos) recibe los dos contenedores y el
      mismo objeto que viaja en el evento "gamecodex:trivia-finalizada".
@@ -180,7 +181,19 @@
     return item;
   }
 
-  function crearMarcador(resumen) {
+  // Tarjeta del tiempo de respuesta. null si no hay tiempo o falta el cronómetro.
+  function crearEstadisticaTiempo(tiempoMs) {
+    const cronometro = window.GameCodexTriviaCronometro;
+    if (!Number.isFinite(tiempoMs) || tiempoMs < 0 || !cronometro) return null;
+    const item = crear("li", "trivia-estadistica trivia-estadistica--tiempo");
+    const valor = crear("time", "trivia-estadistica-valor", cronometro.formatear(tiempoMs));
+    valor.setAttribute("datetime", "PT" + (Math.round(tiempoMs) / 1000) + "S");
+    item.appendChild(valor);
+    item.appendChild(crear("span", "trivia-estadistica-etiqueta", "Tiempo"));
+    return item;
+  }
+
+  function crearMarcador(resumen, tiempoMs) {
     const marcador = crear("div", "trivia-marcador");
     marcador.appendChild(crearAnillo(resumen));
 
@@ -199,6 +212,11 @@
     lista.appendChild(crearEstadistica("trivia-estadistica--incorrectas", String(resumen.incorrectas),
       resumen.incorrectas === 1 ? "Incorrecta" : "Incorrectas"));
     lista.appendChild(crearEstadistica("trivia-estadistica--porcentaje", resumen.porcentaje + "%", "De aciertos"));
+    const tiempo = crearEstadisticaTiempo(tiempoMs);
+    if (tiempo) {
+      lista.appendChild(tiempo);
+      lista.classList.add("trivia-estadisticas--con-tiempo"); // 2 × 2 en lugar de 3 columnas.
+    }
     info.appendChild(lista);
 
     marcador.appendChild(info);
@@ -335,7 +353,7 @@
     }
 
     destinos.resumen.dataset.nivel = resumen.nivel.id;
-    destinos.resumen.replaceChildren(crearMarcador(resumen), crearValoracion(resumen.nivel));
+    destinos.resumen.replaceChildren(crearMarcador(resumen, datos && datos.tiempoMs), crearValoracion(resumen.nivel));
     destinos.revision.replaceChildren(crearRevision(respuestas, resumen));
     destinos.revision.hidden = respuestas.length === 0;
     return resumen;

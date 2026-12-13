@@ -9,10 +9,11 @@ Las preguntas se editan solo en `js/trivia-preguntas.js`. No hace falta tocar `j
 | `trivia.html` | Estructura de la página (inicio, partida y final). |
 | `css/trivia.css` | Estilos de la trivia (clases con prefijo `trivia-`). |
 | `js/trivia-preguntas.js` | Banco de preguntas. Solo datos. |
+| `js/trivia-cronometro.js` | Cronómetro de la partida (cálculo y formato del tiempo, sin DOM). |
 | `js/trivia-resultados.js` | Pantalla de resultados (HU-20): puntuación, porcentaje, valoración y «Revisar respuestas». Solo presentación. |
 | `js/trivia.js` | Validación del banco y lógica de la partida. |
 
-`trivia-preguntas.js` y `trivia-resultados.js` deben cargarse antes que `trivia.js` (ya está así en `trivia.html`). El banco es un archivo JS y no un JSON con `fetch()`, para que la página funcione abriéndola directamente con `file://`.
+`trivia-preguntas.js`, `trivia-cronometro.js` y `trivia-resultados.js` deben cargarse antes que `trivia.js`, en ese orden (ya está así en `trivia.html`). El banco es un archivo JS y no un JSON con `fetch()`, para que la página funcione abriéndola directamente con `file://`.
 
 ## Formato de una pregunta
 
@@ -78,6 +79,20 @@ Todo se calcula con las respuestas registradas durante la partida; no hay númer
 
 Si `trivia-resultados.js` no carga, la trivia muestra un resumen básico en texto y sigue funcionando.
 
+## Cronómetro de la partida
+
+Junto al progreso se muestra el tiempo de la partida en `MM:SS` (`H:MM:SS` desde una hora). Es informativo: **no hay límite de tiempo**.
+
+- Cuenta solo mientras hay una pregunta visible y sin responder.
+- Se pausa al elegir una respuesta: la retroalimentación, los sonidos y el paso a la siguiente pregunta no cuentan.
+- Se reanuda cuando aparece la siguiente pregunta y se detiene con la décima respuesta.
+- Si el jugador cambia de pestaña con una pregunta pendiente, el tiempo sigue contando.
+- «Jugar otra vez» lo vuelve a `00:00`.
+
+El tiempo se calcula con marcas de `performance.now()` (reloj monotónico), sumando solo los tramos activos, con precisión de milisegundos. El intervalo de 250 ms solo repinta el texto. Hay un único cronómetro y un único intervalo por página.
+
+El valor se mide en el navegador, así que no es seguro frente a manipulaciones: el ranking deberá validarlo en el servidor.
+
 ## Evento al terminar (para ampliar en otra HU)
 
 Al terminar una partida, `trivia.js` lanza el evento `gamecodex:trivia-finalizada` en `document`. Estadísticas o el futuro ranking pueden escucharlo sin modificar la lógica de la partida:
@@ -85,8 +100,9 @@ Al terminar una partida, `trivia.js` lanza el evento `gamecodex:trivia-finalizad
 ```javascript
 document.addEventListener("gamecodex:trivia-finalizada", function (e) {
   // e.detail = {
-  //   version: 2,
+  //   version: 3,
   //   aciertos, incorrectas, total, porcentaje,   // porcentaje entero de 0 a 100
+  //   tiempoMs,                                     // tiempo de respuesta en ms enteros (null sin cronómetro)
   //   fecha,                                        // ISO 8601 de cuando terminó la partida
   //   respuestas: [{ numero, id, categoria, dificultad, pregunta, explicacion,
   //                  elegida, correcta, textoElegida, textoCorrecta, acierto }]
@@ -95,7 +111,7 @@ document.addEventListener("gamecodex:trivia-finalizada", function (e) {
 });
 ```
 
-Los campos `aciertos`, `total` y `respuestas` (con sus datos originales) se mantienen igual que en la versión 1; el resto se añadió en HU-20 y es compatible. El nombre del jugador y el tiempo se agregarán cuando se implemente el ranking.
+Los campos `aciertos`, `total` y `respuestas` (con sus datos originales) se mantienen igual que en la versión 1. El resto se añadió después y es compatible: `version` 2 (HU-20) y `tiempoMs` en la `version` 3 (cronómetro). Para el futuro ranking, el orden será: más `aciertos`, luego menor `tiempoMs` y, en caso de empate, el orden de registro. El nombre del jugador se agregará cuando se implemente el ranking.
 
 La trivia no guarda nada por sí sola (ni en el navegador ni en red).
 

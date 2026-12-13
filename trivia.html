@@ -16,7 +16,8 @@
     <script src="js/trivia-fondo.js" defer></script>
     <!-- El banco de preguntas debe cargarse antes que la lógica. -->
     <script src="js/trivia-preguntas.js" defer></script>
-    <!-- Pantalla de resultados (HU-20); antes que la lógica. -->
+    <!-- Cronómetro y pantalla de resultados (HU-20); antes que la lógica. -->
+    <script src="js/trivia-cronometro.js" defer></script>
     <script src="js/trivia-resultados.js" defer></script>
     <script src="js/trivia.js" defer></script>
 </head>
@@ -54,7 +55,18 @@
                     <div id="trivia-partida" class="trivia-pantalla" hidden>
                         <div class="trivia-progreso">
                             <div class="trivia-progreso-cabecera">
-                                <p id="trivia-progreso-texto" class="trivia-progreso-texto">Pregunta 1 de 10</p>
+                                <div class="trivia-progreso-info">
+                                    <p id="trivia-progreso-texto" class="trivia-progreso-texto">Pregunta 1 de 10</p>
+                                    <!-- Cronómetro informativo (sin límite de tiempo). role="timer" no anuncia cada segundo. -->
+                                    <p id="trivia-reloj" class="trivia-reloj" role="timer" data-estado="pausado">
+                                        <svg class="trivia-reloj-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                            <circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+                                            <path d="M12 9v4l2.5 2.5M10 2h4M12 2v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        <span class="trivia-reloj-etiqueta">Tiempo</span>
+                                        <time id="trivia-reloj-tiempo" class="trivia-reloj-tiempo" datetime="PT0S">00:00</time>
+                                    </p>
+                                </div>
                                 <!-- Música de fondo: aria-pressed="true" significa que está activada. -->
                                 <button id="trivia-musica" class="trivia-musica" type="button" aria-pressed="true" aria-label="Música">
                                     <svg class="trivia-musica-icono trivia-musica-icono--on" viewBox="0 0 24 24" aria-hidden="true" focusable="false">

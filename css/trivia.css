@@ -94,6 +94,53 @@
   color: var(--color-text);
 }
 
+.trivia-progreso-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2) var(--espacio-3);
+}
+
+/* Cronómetro (informativo; data-estado="activo" | "pausado") */
+.trivia-reloj {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-height: 2.25rem;
+  margin: 0;
+  padding: var(--espacio-1) var(--espacio-3);
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  transition: border-color var(--transition), box-shadow var(--transition), color var(--transition);
+}
+.trivia-reloj[hidden] { display: none; }
+.trivia-reloj-icono { flex: none; width: 1rem; height: 1rem; }
+.trivia-reloj-etiqueta {
+  font-size: var(--text-xs);
+  font-weight: var(--peso-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.trivia-reloj-tiempo {
+  min-width: 5ch;
+  font-family: var(--font-title);
+  font-size: var(--text-sm);
+  font-weight: var(--peso-bold);
+  letter-spacing: 0.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+/* Corriendo: acento cian. Pausado (tras responder): atenuado. */
+.trivia-reloj[data-estado="activo"] {
+  border-color: var(--color-secondary);
+  border-color: color-mix(in srgb, var(--color-secondary) 55%, var(--color-border));
+  color: var(--color-secondary);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.18);
+}
+.trivia-reloj[data-estado="activo"] .trivia-reloj-tiempo { color: var(--color-text); }
+
 .trivia-barra {
   --trivia-avance: 0%;
   height: 0.6rem;
@@ -437,6 +484,10 @@
 .trivia-estadistica--correctas .trivia-estadistica-valor { color: var(--color-success); }
 .trivia-estadistica--incorrectas { border-top-color: var(--color-danger); }
 .trivia-estadistica--incorrectas .trivia-estadistica-valor { color: var(--color-danger); }
+/* Con la tarjeta de tiempo son cuatro: rejilla 2 × 2 */
+.trivia-estadisticas--con-tiempo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.trivia-estadistica--tiempo { border-top-color: var(--epic-6); }
+.trivia-estadistica--tiempo .trivia-estadistica-valor { color: var(--epic-6); font-variant-numeric: tabular-nums; }
 
 /* 8b. Valoración con medalla */
 .trivia-valoracion {
@@ -731,7 +782,8 @@
   .trivia-musica,
   .trivia-revision-control,
   .trivia-revision-detalles,
-  .trivia-revision-resumen::after { transition: none; }
+  .trivia-revision-resumen::after,
+  .trivia-reloj { transition: none; }
   .trivia-boton:not(:disabled):hover,
   .trivia-musica:not(:disabled):hover { transform: none; }
 }
@@ -762,6 +814,22 @@
   .trivia-tarjeta:hover { padding: var(--espacio-5) var(--espacio-4); }
   .trivia-boton { width: 100%; }
   .trivia-acciones { justify-content: stretch; }
+  /* Cabecera de la partida: progreso arriba; reloj y música en una fila */
+  /* (Si no caben juntos, la música baja entera a la fila siguiente.) */
+  .trivia-progreso-cabecera { column-gap: var(--espacio-2); }
+  .trivia-progreso-info { display: contents; }
+  .trivia-progreso-texto { flex-basis: 100%; }
+  .trivia-reloj { padding: var(--espacio-1) var(--espacio-2); }
+  .trivia-musica { white-space: nowrap; }
+  /* "Tiempo" solo oculto a la vista: sigue siendo el nombre del cronómetro */
+  .trivia-reloj-etiqueta {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
   /* Estadísticas en filas: las etiquetas no caben en tres columnas */
   .trivia-estadisticas { grid-template-columns: 1fr; }
   .trivia-estadistica {
@@ -774,6 +842,7 @@
   }
   .trivia-estadistica--correctas { border-left-color: var(--color-success); }
   .trivia-estadistica--incorrectas { border-left-color: var(--color-danger); }
+  .trivia-estadistica--tiempo { border-left-color: var(--epic-6); }
   .trivia-revision-controles { width: 100%; }
   .trivia-revision-control { flex: 1 1 0; }
   .trivia-revision-resumen { padding: var(--espacio-3); }
