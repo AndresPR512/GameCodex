@@ -12,7 +12,14 @@
     <script src="js/menu.js" defer></script>
     <script src="js/juegos.js" defer></script>
     <script src="js/consolas.js" defer></script>
-    <script src="js/consolas-escena.js" defer></script>
+    <!-- Three.js (librería 3D) para los modelos de la introducción -->
+    <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+    </script>
+    <script type="module" src="js/consolas-escena.js"></script>
 </head>
 <body data-pagina="consolas">
     <!-- HU-02: aquí se insertará el menú lateral compartido mediante menu.js. -->
@@ -33,7 +40,7 @@
                     <span class="escena-rejilla"></span>
                 </div>
 
-                <!-- Objetos 3D: los crea consolas-escena.js -->
+                <!-- Modelos 3D: consolas-escena.js dibuja aquí un lienzo con Three.js -->
                 <div class="escena-camara" aria-hidden="true">
                     <div class="escena-mundo" id="escena-mundo"></div>
                 </div>

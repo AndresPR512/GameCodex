@@ -223,6 +223,9 @@
 /* ---------- 1.4 Objetos 3D (cajas con seis caras) ---------- */
 .escena-camara { z-index: 3; perspective: 900px; perspective-origin: 50% 42%; }
 
+/* Lienzo de Three.js con los modelos */
+.escena-lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
 .escena-mundo {
   position: absolute;
   top: 50%;
@@ -348,14 +351,15 @@
   display: flex;
   flex-direction: column;
   scroll-margin-top: var(--espacio-6); /* para consolas.html#xbox */
-  /* Entrada escalonada: "backwards" evita que bloquee el hover al terminar */
-  animation: consolas-entrada 0.6s ease backwards;
 }
-.plataforma-card:nth-child(1) { animation-delay: 0s; }
-.plataforma-card:nth-child(2) { animation-delay: 0.1s; }
-.plataforma-card:nth-child(3) { animation-delay: 0.2s; }
-.plataforma-card:nth-child(4) { animation-delay: 0.3s; }
-.plataforma-card:nth-child(5) { animation-delay: 0.4s; }
+
+/* Entrada al aparecer en pantalla (consolas.js pone las clases).
+   Sin JavaScript las tarjetas se ven normales. --orden escalona las que entran juntas. */
+.plataforma-card.por-revelar { opacity: 0; transform: translateY(32px) scale(0.97); }
+.plataforma-card.revelada {
+  animation: consolas-entrada 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--orden, 0) * 0.12s);
+}
 
 /* Borde superior con degradado que se desplaza */
 .plataforma-card::before {
@@ -565,7 +569,7 @@
   50% { transform: translateY(6px); }
 }
 @keyframes consolas-entrada {
-  from { opacity: 0; transform: translateY(24px); }
+  from { opacity: 0; transform: translateY(32px) scale(0.97); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes consolas-borde {
@@ -603,10 +607,12 @@
   .escena-flecha,
   .objeto-flota,
   .plataforma-card,
+  .plataforma-card.revelada,
   .plataforma-card::before,
   .plataforma-icono,
   .plataforma-juego.entra,
   .plataforma-card:hover .plataforma-visual::before { animation: none; }
   .plataforma-visual img,
   .plataforma-card:hover .plataforma-visual img { transform: none; transition: none; }
+  .plataforma-card.por-revelar { opacity: 1; transform: none; }
 }

@@ -230,8 +230,39 @@ function completarTarjeta(tarjeta) {
 }
 
 /* ---------- 6. Iniciar la página ---------- */
+/* Las tarjetas entran con una animación cuando llegan a la pantalla
+   (antes se animaban al cargar, escondidas debajo de la introducción). */
+function revelarTarjetas() {
+  if (reducirMovimiento || !("IntersectionObserver" in window)) return;
+
+  const observador = new IntersectionObserver(function (entradas) {
+    // Las que aparecen a la vez entran una tras otra
+    let orden = 0;
+    entradas.forEach(function (entrada) {
+      if (!entrada.isIntersecting) return;
+      const tarjeta = entrada.target;
+      tarjeta.style.setProperty("--orden", orden++);
+      tarjeta.classList.remove("por-revelar");
+      tarjeta.classList.add("revelada");
+      observador.unobserve(tarjeta);
+      // Al terminar se quita la clase, para que el hover y :target funcionen normal
+      tarjeta.addEventListener("animationend", function fin(evento) {
+        if (evento.animationName !== "consolas-entrada") return;
+        tarjeta.classList.remove("revelada");
+        tarjeta.removeEventListener("animationend", fin);
+      });
+    });
+  }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+
+  tarjetasPlataforma.forEach(function (tarjeta) {
+    tarjeta.classList.add("por-revelar");
+    observador.observe(tarjeta);
+  });
+}
+
 function iniciar() {
   tarjetasPlataforma.forEach(completarTarjeta);
+  revelarTarjetas();
 
   // Con movimiento reducido las portadas no cambian solas: queda un juego al azar fijo
   if (!reducirMovimiento) setInterval(rotarPortadas, INTERVALO_PORTADA);
