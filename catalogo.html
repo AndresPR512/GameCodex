@@ -35,8 +35,8 @@
                     <p id="catalogo-contador" aria-live="polite"></p>
                 </div>
 
-                <!-- HU-05 y HU-06: buscador por nombre y filtros por género y plataforma.
-                     catalogo.js combina los tres controles y actualiza las tarjetas sin recargar. -->
+                <!-- HU-05, HU-06 y HU-07: buscador por nombre, filtros por género y plataforma y orden.
+                     catalogo.js combina los controles y actualiza las tarjetas sin recargar. -->
                 <div class="herramientas catalogo-herramientas" role="search">
                     <div class="buscador-campo">
                         <label for="catalogo-buscador" class="sr-only">Buscar videojuegos por nombre</label>
@@ -58,6 +58,20 @@
                         <label for="catalogo-filtro-plataforma">Plataforma</label>
                         <select id="catalogo-filtro-plataforma">
                             <option value="">Todas las plataformas</option>
+                        </select>
+                    </div>
+
+                    <!-- HU-07: criterio de ordenamiento -->
+                    <div class="filtro-campo">
+                        <label for="catalogo-orden">Ordenar por</label>
+                        <select id="catalogo-orden">
+                            <option value="">Predeterminado</option>
+                            <option value="nombre-asc">Nombre (A-Z)</option>
+                            <option value="nombre-desc">Nombre (Z-A)</option>
+                            <option value="anio-desc">Año (recientes)</option>
+                            <option value="anio-asc">Año (antiguos)</option>
+                            <option value="valoracion-desc">Valoración (mayor)</option>
+                            <option value="valoracion-asc">Valoración (menor)</option>
                         </select>
                     </div>
 
