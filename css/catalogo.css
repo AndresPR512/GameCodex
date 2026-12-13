@@ -82,6 +82,17 @@
   font-weight: var(--peso-medio);
 }
 
+/* Juegos que aún no se lanzan (en lugar de las estrellas) */
+.juego-proximamente {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  font-weight: var(--peso-semibold);
+}
+
 /* ---------- 3. Mensajes de estado ---------- */
 .catalogo-estado {
   grid-column: 1 / -1;
