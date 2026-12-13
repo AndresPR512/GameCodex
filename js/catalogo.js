@@ -1,12 +1,14 @@
-// HU-04, HU-05 y HU-06 — Adrián: catálogo de videojuegos con buscador y filtros.
+// HU-04 a HU-07 — Adrián: catálogo de videojuegos con buscador, filtros y orden.
 // Dibuja una tarjeta por cada elemento del arreglo "juegos" de js/juegos.js.
 // Cada juego nuevo que se agregue a juegos.js aparece solo, y sus géneros y
 // plataformas aparecen solos en los filtros.
 // Cada tarjeta enlaza a ficha.html?id=<id> (HU-09).
-// Las tarjetas se crean una sola vez; la búsqueda y los filtros solo muestran u ocultan.
+// Las tarjetas se crean una sola vez; la búsqueda y los filtros solo muestran u ocultan,
+// y el orden las reacomoda en la cuadrícula.
 //
 // Parámetros de URL que entiende (los usan generos.html y consolas.html):
 //   catalogo.html?genero=Terror   catalogo.html?plataforma=PC   catalogo.html?q=zelda
+//   catalogo.html?orden=valoracion-desc
 
 (function () {
   "use strict";
@@ -16,6 +18,7 @@
   const buscador = document.getElementById("catalogo-buscador");
   const selectGenero = document.getElementById("catalogo-filtro-genero");
   const selectPlataforma = document.getElementById("catalogo-filtro-plataforma");
+  const selectOrden = document.getElementById("catalogo-orden");
   const botonRestablecer = document.getElementById("catalogo-restablecer");
   const botonRestablecerVacio = document.getElementById("catalogo-restablecer-vacio");
   const filtrosActivos = document.getElementById("catalogo-filtros-activos");
@@ -23,7 +26,8 @@
   const sinResultadosTexto = document.getElementById("catalogo-sin-resultados-texto");
   if (!lista) return;
 
-  // Una entrada por juego: { juego, tarjeta, nombreNormalizado }
+  // Una entrada por juego: { juego, tarjeta, nombreNormalizado, indice }
+  // "indice" es la posición original en juegos.js (orden "Predeterminado").
   const items = [];
 
   // Opciones del filtro de plataforma: { clave, etiqueta, valores, total }
@@ -159,6 +163,54 @@
     return opcionesPlataforma.find(function (o) { return o.clave === clave; });
   }
 
+  // ---------- Orden (HU-07) ----------
+  // Compara nombres en español: ignora mayúsculas y tildes y ordena los números como números
+  const collator = new Intl.Collator("es", { sensitivity: "base", numeric: true });
+
+  function porNombre(a, b) {
+    return collator.compare(a.juego.nombre, b.juego.nombre);
+  }
+
+  // Los juegos sin lanzar tienen valoracion 0 o -1 en juegos.js (se muestran como "Próximamente").
+  // Nunca deben aparecer como los mejor valorados, así que van al final en cualquier dirección.
+  function tieneValoracion(item) {
+    return Number(item.juego.valoracion) > 0;
+  }
+
+  function porValoracion(direccion) {
+    return function (a, b) {
+      const conA = tieneValoracion(a);
+      const conB = tieneValoracion(b);
+      if (conA !== conB) return conA ? -1 : 1;
+      return direccion * (Number(a.juego.valoracion) - Number(b.juego.valoracion)) || porNombre(a, b);
+    };
+  }
+
+  function porAnio(direccion) {
+    return function (a, b) {
+      return direccion * ((Number(a.juego.anio) || 0) - (Number(b.juego.anio) || 0)) || porNombre(a, b);
+    };
+  }
+
+  // Si dos juegos empatan (hay muchos con la misma valoración o año), desempata el nombre A-Z
+  const COMPARADORES = {
+    "": function (a, b) { return a.indice - b.indice; },
+    "nombre-asc": porNombre,
+    "nombre-desc": function (a, b) { return porNombre(b, a); },
+    "anio-desc": porAnio(-1),
+    "anio-asc": porAnio(1),
+    "valoracion-desc": porValoracion(-1),
+    "valoracion-asc": porValoracion(1)
+  };
+
+  // Reacomoda las tarjetas en la cuadrícula. Se mueven las mismas tarjetas (no se vuelven a crear),
+  // así conservan sus enlaces y la búsqueda y los filtros siguen funcionando sobre ellas.
+  function ordenar(clave) {
+    const comparador = COMPARADORES[clave] || COMPARADORES[""];
+    const ordenados = items.slice().sort(comparador);
+    lista.append.apply(lista, ordenados.map(function (item) { return item.tarjeta; }));
+  }
+
   // ---------- Búsqueda y filtros (HU-05, HU-06 y HU-08) ----------
   // Los tres controles se combinan: un juego se muestra si cumple todos los activos.
   function coincide(item, texto, genero, plataforma) {
@@ -181,10 +233,10 @@
 
   // Deja en la URL lo que hay en los controles, para que al volver desde una ficha
   // (botón "atrás") el catálogo siga como estaba. Si el navegador no lo permite, se ignora.
-  function sincronizarUrl(consulta, genero, plataforma) {
+  function sincronizarUrl(consulta, genero, plataforma, orden) {
     try {
       const url = new URL(window.location.href);
-      [["q", consulta], ["genero", genero], ["plataforma", plataforma]].forEach(function (par) {
+      [["q", consulta], ["genero", genero], ["plataforma", plataforma], ["orden", orden]].forEach(function (par) {
         if (par[1]) url.searchParams.set(par[0], par[1]);
         else url.searchParams.delete(par[0]);
       });
@@ -220,7 +272,7 @@
 
     mostrarFiltrosActivos(consulta, genero, plataforma);
     mostrarSinResultados(visibles === 0, consulta, genero, plataforma);
-    sincronizarUrl(consulta, genero, plataforma ? plataforma.clave : "");
+    sincronizarUrl(consulta, genero, plataforma ? plataforma.clave : "", selectOrden ? selectOrden.value : "");
   }
 
   // Fila de "filtros activos": deja claro qué está seleccionado y permite quitarlo
@@ -269,7 +321,8 @@
     }
   }
 
-  // Vuelve al catálogo completo: borra la búsqueda y deja los filtros en "Todos"
+  // Vuelve al catálogo completo: borra la búsqueda y deja los filtros en "Todos".
+  // El orden elegido se conserva: no es un filtro, solo cambia cómo se ve la lista.
   function restablecer() {
     if (buscador) buscador.value = "";
     if (selectGenero) selectGenero.value = "";
@@ -278,7 +331,7 @@
     if (buscador) buscador.focus();
   }
 
-  // Lee ?q=, ?genero= y ?plataforma= (generos.html y consolas.html enlazan así).
+  // Lee ?q=, ?genero=, ?plataforma= y ?orden= (generos.html y consolas.html enlazan así).
   // Si el valor no existe en los datos, se ignora sin romper nada.
   function aplicarParametrosUrl() {
     const parametros = new URLSearchParams(window.location.search);
@@ -294,6 +347,7 @@
     if (buscador && parametros.get("q")) buscador.value = parametros.get("q");
     elegir(selectGenero, parametros.get("genero"));
     elegir(selectPlataforma, parametros.get("plataforma"));
+    elegir(selectOrden, parametros.get("orden"));
   }
 
   // ---------- Pantalla ----------
@@ -314,9 +368,9 @@
     }
 
     const fragmento = document.createDocumentFragment();
-    juegos.forEach(function (juego) {
+    juegos.forEach(function (juego, indice) {
       const tarjeta = crearTarjeta(juego);
-      items.push({ juego: juego, tarjeta: tarjeta, nombreNormalizado: normalizar(juego.nombre) });
+      items.push({ juego: juego, tarjeta: tarjeta, nombreNormalizado: normalizar(juego.nombre), indice: indice });
       fragmento.appendChild(tarjeta);
     });
     lista.replaceChildren(fragmento);
@@ -332,10 +386,17 @@
     }
     if (selectGenero) selectGenero.addEventListener("change", actualizar);
     if (selectPlataforma) selectPlataforma.addEventListener("change", actualizar);
+    if (selectOrden) {
+      selectOrden.addEventListener("change", function () {
+        ordenar(selectOrden.value);
+        actualizar();
+      });
+    }
     if (botonRestablecer) botonRestablecer.addEventListener("click", restablecer);
     if (botonRestablecerVacio) botonRestablecerVacio.addEventListener("click", restablecer);
 
     aplicarParametrosUrl();
+    if (selectOrden) ordenar(selectOrden.value);
     actualizar();
   }
 
