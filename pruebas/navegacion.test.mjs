@@ -26,15 +26,14 @@ const PAGINAS = [
   ["consolas.html", [["consolas.html", "page"]], "Aprender"],
   ["recomendaciones.html", [["recomendaciones.html", "page"]], "Descubrir"],
   ["trivia.html", [["trivia.html", "page"]], null],
-  ["curiosidades.html", [], null],
-  ["galeria.html", [], null],
+  ["curiosidades.html", [["curiosidades.html", "page"]], "Descubrir"],
 ];
 
 const ejecutable = buscarChrome();
 
 describe("Navegación compartida", { skip: ejecutable ? false : "No se encontró Chrome (usar CHROME_PATH)" }, () => {
   let chrome, http, origen;
-  let habilitarCuriosidades = false;
+  let ocultarCuriosidades = false;
 
   before(async () => {
     http = createServer(async (req, res) => {
@@ -43,8 +42,8 @@ describe("Navegación compartida", { skip: ejecutable ? false : "No se encontró
       if (!archivo.startsWith(RAIZ + sep) || ruta.startsWith(".") || !TIPOS[extname(ruta)]) return res.writeHead(404).end();
       try {
         let contenido = await readFile(archivo);
-        if (habilitarCuriosidades && ruta === "js/menu.js") {
-          contenido = contenido.toString("utf8").replace("disponible: false }", "disponible: true }");
+        if (ocultarCuriosidades && ruta === "js/menu.js") {
+          contenido = contenido.toString("utf8").replace("disponible: true }", "disponible: false }");
         }
         res.writeHead(200, { "content-type": TIPOS[extname(ruta)], "cache-control": "no-store" }).end(contenido);
       } catch {
@@ -103,9 +102,12 @@ describe("Navegación compartida", { skip: ejecutable ? false : "No se encontró
       assert.deepEqual(datos.orden, ["logo", "Inicio", "Catálogo", "Aprender", "Descubrir", "Favoritos", "Jugar trivia"]);
       for (const destino of [...datos.barra, ...datos.panel, ...datos.pie]) {
         assert.ok(existsSync(resolve(RAIZ, destino)), `enlace roto: ${destino}`);
-        assert.doesNotMatch(destino, /curiosidades|galeria|ficha/);
+        assert.doesNotMatch(destino, /galeria|demo-estilos|ficha/);
       }
-      assert.doesNotMatch(datos.textos, /backlog|próximamente|fichas|galería|curiosidades/i);
+      for (const menu of [datos.barra, datos.panel, datos.pie]) {
+        assert.ok(menu.includes("curiosidades.html"), "falta el enlace a Curiosidades");
+      }
+      assert.doesNotMatch(datos.textos, /backlog|próximamente|fichas|galería/i);
       assert.deepEqual(datos.actualesBarra, actuales);
       assert.deepEqual(datos.actualesPanel, actuales);
       assert.deepEqual(datos.actualesPie, actuales);
@@ -224,7 +226,7 @@ describe("Navegación compartida", { skip: ejecutable ? false : "No se encontró
 
     const textos = await pagina.evaluar(`[...document.querySelectorAll("#menu-lateral :is(.panel-enlace, .panel-titulo, .panel-trivia)")].map((e) => e.textContent)`);
     assert.deepEqual(textos, ["Inicio", "Catálogo", "Favoritos", "Aprender", "Géneros", "Consolas",
-      "Descubrir", "Tops y recomendaciones", "Jugar trivia"]);
+      "Descubrir", "Tops y recomendaciones", "Curiosidades", "Jugar trivia"]);
     const cabe = await pagina.evaluar(`(() => { const p = document.getElementById("menu-lateral"); return p.scrollHeight <= p.clientHeight; })()`);
     assert.ok(cabe, "a 360x640 el panel cabe sin desplazarse");
 
@@ -284,16 +286,16 @@ describe("Navegación compartida", { skip: ejecutable ? false : "No se encontró
     await consolas.cerrar();
   });
 
-  test("HU-18: Curiosidades se habilita cambiando un solo valor", async () => {
-    habilitarCuriosidades = true;
+  test("disponible: false oculta un enlace en los tres menús", async () => {
+    ocultarCuriosidades = true;
     try {
-      const pagina = await abrir("curiosidades.html");
-      const r = await pagina.ejecutar(() => [".barra-superior", "#menu-lateral", "#pie-pagina"]
-        .map((s) => document.querySelector(s + ' a[href="curiosidades.html"]')?.getAttribute("aria-current") ?? null));
-      assert.deepEqual(r, ["page", "page", "page"]);
+      const pagina = await abrir("index.html");
+      const hay = await pagina.ejecutar(() => [".barra-superior", "#menu-lateral", "#pie-pagina"]
+        .map((s) => Boolean(document.querySelector(s + ' a[href="curiosidades.html"]'))));
+      assert.deepEqual(hay, [false, false, false]);
       await pagina.cerrar();
     } finally {
-      habilitarCuriosidades = false;
+      ocultarCuriosidades = false;
     }
   });
 });
