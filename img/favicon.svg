@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- GameCodex: iniciales GC sobre el degradado oficial (css/variables.css).
+       Las letras son trazos: un favicon no puede cargar la tipografía del sitio. -->
+  <defs>
+    <linearGradient id="degradado" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#degradado)"/>
+  <g fill="none" stroke="#0B0E1A" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M27 20H14a4 4 0 0 0-4 4v16a4 4 0 0 0 4 4h13V33h-7"/>
+    <path d="M54 20H41a4 4 0 0 0-4 4v16a4 4 0 0 0 4 4h13"/>
+  </g>
+</svg>
