@@ -144,3 +144,38 @@
   .reco-aviso { padding: var(--espacio-3); }
   .reco-posicion { font-size: var(--text-base); }
 }
+
+/* ---------- 7. Datos de la sección y opiniones largas ---------- */
+.reco-encabezado-meta,
+.encabezado-seccion .reco-meta {
+  margin-top: var(--espacio-2);
+  color: var(--color-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--peso-medio);
+}
+
+/* Opinión recortada a 5 líneas con botón "Leer más" */
+.reco-cuerpo .reco-motivo-corto {
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.reco-opinion { display: flex; flex-direction: column; gap: var(--espacio-2); }
+
+/* Queda por encima del enlace que cubre toda la tarjeta */
+.reco-leer-mas {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--peso-medio);
+  cursor: pointer;
+  transition: color var(--transition);
+}
+.reco-leer-mas:hover { color: var(--color-text); text-decoration: underline; }
