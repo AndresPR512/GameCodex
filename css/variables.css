@@ -22,8 +22,7 @@
   --color-success: #34D399;       /* correcto */
   --color-danger: #F87171;        /* error */
 
-  /* ---------- Colores de las épicas (menú y encabezados) ---------- */
-  --epic-1: #22D3EE;              /* Conocer GameCodex */
+  /* ---------- Colores de las épicas (encabezados y acentos) ---------- */
   --epic-2: #3B82F6;              /* Explorar videojuegos */
   --epic-3: #6366F1;              /* Consultar videojuegos */
   --epic-4: #8B5CF6;              /* Aprender sobre videojuegos */
@@ -87,5 +86,6 @@
 
 /* Puntos de corte usados en todo el proyecto (las variables CSS no funcionan
    dentro de @media, por eso se documentan aquí):
-   - 900px: el menú lateral se oculta y aparece el botón de hamburguesa
+   - 960px: por debajo, el header cambia al menú móvil (también en menu.js)
+   - 900px: el contenido pasa a tableta
    - 600px: celular */

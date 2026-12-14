@@ -1,45 +1,304 @@
 /* ==========================================================================
    GameCodex, menu.css (HU-02)
-   Barra superior, menú superpuesto y pie de página compartidos.
+   Header, menú móvil y pie de página compartidos.
    Solo usa variables de variables.css. Cargar DESPUÉS de base.css.
-   Clases con prefijo menu-, barra- y pie- para no chocar con otros módulos.
+   Clases con prefijo barra-, menu-, panel- y pie- para no chocar con otros módulos.
    ========================================================================== */
 
 :root {
-  --menu-alto-barra: 3.5rem;   /* alto de la barra superior */
+  --menu-alto-barra: 4.25rem;   /* alto del header */
   /* Solo colores: con "all" la visibility de los hijos se animaría y no recibirían foco al abrir */
   --menu-transicion: background-color var(--transition), border-color var(--transition), color var(--transition);
 }
 
 /* ---------- 1. Ajustes de layout ---------- */
 
-/* El menú es superpuesto: el contenido nunca reserva los 280px de base.css */
-.contenido-principal { margin-left: 0; }
-
-/* Que las anclas (generos.html#rol) no queden tapadas por la barra fija */
+/* Que las anclas (generos.html#rol) no queden tapadas por el header fijo */
 html { scroll-padding-top: var(--menu-alto-barra); }
 
-/* Menú abierto: se bloquea el scroll del fondo sin que la página "salte" */
+/* Menú abierto: se bloquea el scroll del fondo sin que la página "salte".
+   El body vuelve a overflow visible: si no, pasa a ser el contenedor de scroll
+   y el header pegajoso desaparece detrás del fondo oscuro. */
 html.menu-abierto { overflow: hidden; scrollbar-gutter: stable; }
+html.menu-abierto body { overflow: visible; }
 
 /* Pie de página siempre al fondo, aunque la página sea corta */
 body { display: flex; flex-direction: column; }
 body > main { flex: 1 0 auto; }
 
-/* ---------- 2. Barra superior con el botón de hamburguesa ---------- */
+/* ---------- 2. Header ---------- */
 .barra-superior {
   position: sticky;
   top: 0;
   z-index: calc(var(--z-overlay) - 1);
-  display: flex;
-  align-items: center;
-  gap: var(--espacio-4);
+  flex-shrink: 0;
   height: var(--menu-alto-barra);
-  padding: 0 var(--espacio-5);
-  background: var(--color-surface);
+  background: color-mix(in srgb, var(--color-bg) 80%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
   border-bottom: var(--borde);
 }
 
+/* Línea de luz morada y cian en el borde inferior */
+.barra-superior::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  background: var(--gradiente);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Logo a la izquierda, enlaces al centro y acciones a la derecha */
+.barra-contenido {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--espacio-4);
+  height: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--espacio-5);
+}
+
+/* ---------- 3. Logotipo e iconos ---------- */
+.menu-logo,
+.pie-logo {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-weight: var(--peso-bold);
+  color: var(--color-text);
+}
+.menu-logo:hover,
+.pie-logo:hover { text-decoration: none; }
+.logo-resalte { color: var(--color-secondary); }
+
+.menu-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--espacio-3);
+  font-size: 1.3rem;
+  font-weight: var(--peso-black);
+  white-space: nowrap;
+}
+
+.logo-marca {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius);
+  background: var(--gradiente);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--color-primary) 55%, transparent);
+  color: var(--color-bg);
+  font-size: 1.35rem;
+  transition: box-shadow var(--transition);
+}
+.menu-logo:hover .logo-marca { box-shadow: 0 0 24px color-mix(in srgb, var(--color-secondary) 65%, transparent); }
+
+.nav-icono {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- 4. Enlaces del header ---------- */
+.barra-lista,
+.barra-acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-1);
+}
+.barra-lista { list-style: none; padding: 0; }
+.barra-acciones { justify-self: end; gap: var(--espacio-3); }
+
+.barra-enlace {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  height: 42px;
+  padding: 0 var(--espacio-3);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+  font-weight: var(--peso-medio);
+  white-space: nowrap;
+  transition: var(--menu-transicion);
+}
+.barra-enlace:hover {
+  background: color-mix(in srgb, var(--color-surface-2) 75%, transparent);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.barra-enlace.activo { color: var(--color-text); font-weight: var(--peso-semibold); }
+
+/* Indicador de sección: crece desde el centro al pasar el cursor o al estar activo */
+.barra-enlace::after {
+  content: "";
+  position: absolute;
+  right: var(--espacio-3);
+  bottom: 3px;
+  left: var(--espacio-3);
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--gradiente);
+  transform: scaleX(0);
+  transition: transform var(--transition);
+}
+.barra-enlace:hover::after { transform: scaleX(0.4); }
+.barra-enlace.activo::after { transform: scaleX(1); animation: barra-indicador 0.45s ease both; }
+@keyframes barra-indicador { from { transform: scaleX(0); } }
+
+.barra-favoritos .nav-icono { color: var(--color-danger); }
+.barra-favoritos.activo .nav-icono { fill: currentColor; }
+
+/* Botón de trivia: degradado con más morado que cian para que el texto blanco se lea */
+.boton-trivia {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+  height: 42px;
+  padding: 0 var(--espacio-4);
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 60%, transparent);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--color-primary), color-mix(in srgb, var(--color-primary) 72%, var(--color-secondary)));
+  box-shadow: 0 0 16px color-mix(in srgb, var(--color-primary) 45%, transparent);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: var(--peso-semibold);
+  white-space: nowrap;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.boton-trivia:hover {
+  color: #fff;
+  text-decoration: none;
+  transform: translateY(-1px);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--color-secondary) 55%, transparent);
+}
+.boton-trivia.activo {
+  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-secondary);
+}
+.boton-trivia:focus-visible { outline-offset: 4px; }
+.boton-trivia:hover .nav-icono { animation: barra-mando 0.5s ease; }
+@keyframes barra-mando {
+  35% { transform: rotate(-14deg); }
+  70% { transform: rotate(10deg); }
+}
+
+/* ---------- 5. Desplegables ---------- */
+.barra-grupo { position: relative; }
+
+.barra-grupo-boton .nav-icono {
+  width: 14px;
+  height: 14px;
+  margin-left: calc(var(--espacio-1) * -1);
+  stroke-width: 2.4;
+  transition: transform var(--transition);
+}
+.barra-grupo.abierto .barra-grupo-boton {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+.barra-grupo.abierto .barra-grupo-boton .nav-icono { transform: rotate(180deg); }
+
+.barra-desplegable {
+  position: absolute;
+  top: calc(100% + var(--espacio-4));
+  left: 50%;
+  width: 320px;
+  padding: var(--espacio-2);
+  background: var(--color-surface);
+  border: var(--borde);
+  border-radius: var(--radius);
+  box-shadow:
+    0 18px 40px color-mix(in srgb, var(--color-bg) 85%, transparent),
+    var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -8px) scale(0.98);
+  transform-origin: top;
+  transition: opacity var(--transition), transform var(--transition), visibility 0s linear 0.25s;
+}
+.barra-grupo.abierto .barra-desplegable {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0) scale(1);
+  transition: opacity var(--transition), transform var(--transition), visibility 0s;
+}
+/* Pico que une el panel con su botón */
+.barra-desplegable::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  background: var(--color-surface);
+  border-top: var(--borde);
+  border-left: var(--borde);
+  transform: rotate(45deg);
+}
+
+.barra-opciones { display: grid; gap: var(--espacio-1); }
+
+.barra-opcion {
+  --tono: var(--color-secondary);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  padding: var(--espacio-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  transition: var(--menu-transicion);
+}
+.barra-opcion-generos { --tono: var(--epic-4); }
+.barra-opcion-consolas { --tono: var(--color-secondary); }
+.barra-opcion-recomendaciones { --tono: var(--color-accent); }
+.barra-opcion-curiosidades { --tono: var(--epic-6); }
+
+.barra-opcion:hover { background: var(--color-surface-2); text-decoration: none; }
+.barra-opcion.activo {
+  background: var(--color-surface-2);
+  border-color: color-mix(in srgb, var(--tono) 55%, transparent);
+}
+
+.barra-opcion-icono {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border: 1px solid color-mix(in srgb, var(--tono) 45%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--tono) 16%, transparent);
+  color: var(--tono);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.barra-opcion:hover .barra-opcion-icono {
+  transform: scale(1.06);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--tono) 45%, transparent);
+}
+.barra-opcion-texto { display: grid; line-height: 1.35; }
+.barra-opcion-titulo { font-size: 0.88rem; font-weight: var(--peso-semibold); }
+.barra-opcion-descripcion { color: var(--color-text-muted); font-size: 0.76rem; }
+
+/* ---------- 6. Botones de abrir y cerrar el menú móvil ---------- */
 .menu-boton,
 .menu-cerrar {
   position: relative;
@@ -59,6 +318,7 @@ body > main { flex: 1 0 auto; }
 }
 .menu-boton:hover,
 .menu-cerrar:hover { background: var(--color-surface-2); border-color: var(--color-secondary); }
+.menu-boton { display: none; }   /* solo en el header móvil */
 
 /* Tres líneas de la hamburguesa */
 .menu-boton-linea {
@@ -82,20 +342,7 @@ body > main { flex: 1 0 auto; }
 .menu-cerrar::before { transform: rotate(45deg); }
 .menu-cerrar::after { transform: rotate(-45deg); }
 
-/* Logotipo GameCodex (barra, panel y pie) */
-.menu-logo,
-.pie-logo {
-  font-family: var(--font-title);
-  font-size: 1.15rem;
-  font-weight: var(--peso-bold);
-  color: var(--color-text);
-}
-.menu-logo:hover,
-.pie-logo:hover { text-decoration: none; }
-.menu-logo span,
-.pie-logo span { color: var(--color-secondary); }
-
-/* ---------- 3. Fondo oscuro detrás del panel ---------- */
+/* ---------- 7. Menú móvil: fondo y panel lateral ---------- */
 .menu-fondo {
   position: fixed;
   inset: 0;
@@ -111,8 +358,6 @@ body > main { flex: 1 0 auto; }
   visibility: visible;
   transition: opacity var(--transition), visibility 0s;
 }
-
-/* ---------- 4. Panel lateral ---------- */
 
 /* Estado cerrado definido sobre el id: así ya está oculto desde el primer
    pintado y no se anima cuando menu.js agrega la clase .menu-panel */
@@ -131,7 +376,7 @@ body > main { flex: 1 0 auto; }
   flex-direction: column;
   width: var(--sidebar-width);
   max-width: 85vw;
-  padding: var(--espacio-4);
+  padding: var(--espacio-3);
   background: var(--color-surface);
   border-right: var(--borde);
   overflow-y: auto;
@@ -149,109 +394,98 @@ body > main { flex: 1 0 auto; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--espacio-3);
+  gap: var(--espacio-2);
+  margin-bottom: var(--espacio-3);
+  padding-bottom: var(--espacio-3);
+  border-bottom: var(--borde);
 }
-.menu-eslogan {
-  margin: var(--espacio-1) 0 var(--espacio-5);
+.menu-panel .menu-logo { gap: var(--espacio-2); font-size: 1.05rem; }
+.menu-panel .logo-marca { width: 34px; height: 34px; font-size: 1.1rem; }
+
+.panel-lista { display: grid; flex-shrink: 0; gap: 2px; }
+
+.panel-titulo {
+  margin: var(--espacio-3) 0 var(--espacio-1);
+  padding: 0 var(--espacio-3);
   color: var(--color-text-muted);
-  font-size: var(--text-sm);
+  font-family: var(--font-title);
+  font-size: var(--text-xs);
+  font-weight: var(--peso-semibold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
-.menu-grupos { display: grid; gap: var(--espacio-1); }
-
-/* ---------- 5. Grupos desplegables (una épica cada uno) ---------- */
-.menu-grupo-boton {
+.panel-enlace {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--espacio-3);
-  width: 100%;
   min-height: 44px;
   padding: var(--espacio-2) var(--espacio-3);
-  background: transparent;
-  border: 1px solid transparent;
   border-radius: var(--radius-sm);
   color: var(--color-text);
-  font-size: var(--text-sm);
-  font-weight: var(--peso-medio);
-  text-align: left;
+  font-size: 0.92rem;
   transition: var(--menu-transicion);
 }
-.menu-grupo-boton:hover { background: var(--color-surface-2); }
-
-/* Punto con el color de la épica (--epica se define desde menu.js) */
-.menu-punto {
-  flex-shrink: 0;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--epica);
-}
-
-/* Flecha: apunta a la derecha cerrado y hacia abajo abierto */
-.menu-grupo-boton::after {
-  content: "";
-  flex-shrink: 0;
-  width: 8px;
-  height: 8px;
-  margin-left: auto;
-  border-right: 2px solid var(--color-text-muted);
-  border-bottom: 2px solid var(--color-text-muted);
-  transform: rotate(-45deg);
-  transition: transform var(--transition);
-}
-.menu-grupo.abierto > .menu-grupo-boton::after { transform: rotate(45deg); }
-
-/* Animación de altura: la fila del grid pasa de 0fr a 1fr */
-.menu-sublista {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows var(--transition);
-}
-.menu-grupo.abierto > .menu-sublista { grid-template-rows: 1fr; }
-
-.menu-enlaces {
-  min-height: 0;
-  overflow: hidden;
-  visibility: hidden;   /* los enlaces de un grupo cerrado no reciben foco */
-  transition: visibility 0s linear 0.25s;
-}
-.menu-grupo.abierto .menu-enlaces { visibility: visible; transition: visibility 0s; }
-
-/* ---------- 6. Enlaces dentro de cada grupo ---------- */
-.menu-enlace {
-  display: flex;
-  align-items: center;
-  gap: var(--espacio-2);
-  min-height: 40px;
-  margin-top: var(--espacio-1);
-  padding: var(--espacio-2) var(--espacio-3) var(--espacio-2) var(--espacio-6);
-  border-left: 3px solid transparent;
-  border-radius: var(--radius-sm);
-  color: var(--color-text);
-  font-size: var(--text-sm);
-  transition: var(--menu-transicion);
-}
-.menu-enlace:hover { background: var(--color-surface-2); text-decoration: none; }
-.menu-enlace:focus-visible { outline-offset: -2px; }   /* el contenedor recorta el contorno */
-.menu-grupo-boton:focus-visible { outline-offset: -2px; }
-
-/* Páginas aún no disponibles (V2, Backlog) o informativas (fichas) */
-.menu-enlace-inactivo { color: var(--color-text-muted); cursor: default; }
-.menu-enlace-inactivo:hover { background: transparent; }
-
-.menu-texto { display: grid; }
-.menu-nota { color: var(--color-text-muted); font-size: var(--text-xs); font-weight: var(--peso-normal); }
-.menu-enlace .etiqueta-fase { margin-left: auto; }
+.panel-enlace .nav-icono { color: var(--color-text-muted); }
+.panel-enlace:hover { background: var(--color-surface-2); text-decoration: none; }
+.panel-enlace:focus-visible { outline-offset: -2px; }   /* el panel recorta el contorno */
 
 /* Página actual */
-.menu-enlace.activo {
-  background: var(--color-surface-2);
-  border-left-color: var(--color-secondary);
-  color: var(--color-secondary);
+.panel-enlace.activo {
+  background: color-mix(in srgb, var(--color-primary) 22%, transparent);
+  color: var(--color-text);
   font-weight: var(--peso-semibold);
 }
+.panel-enlace.activo .nav-icono { color: var(--color-secondary); }
+.panel-enlace.activo::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 0;
+  width: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--gradiente);
+}
 
-/* ---------- 7. Pie de página ---------- */
+/* Al final del panel; si no hay alto suficiente, el panel se desplaza */
+.panel-trivia {
+  flex-shrink: 0;
+  height: 46px;
+  margin: auto var(--espacio-1) var(--espacio-1);
+}
+.panel-lista:last-of-type { margin-bottom: var(--espacio-4); }
+
+/* ---------- 7.1 Header adaptable ---------- */
+
+/* Escritorio justo: se compactan los espacios antes de pasar al menú móvil */
+@media (min-width: 960px) and (max-width: 1099.98px) {
+  .barra-contenido { gap: var(--espacio-2); padding: 0 var(--espacio-4); }
+  .barra-lista { gap: 0; }
+  .barra-acciones { gap: var(--espacio-2); }
+  .barra-enlace { gap: 0.35rem; padding: 0 var(--espacio-2); font-size: 0.85rem; }
+  .barra-enlace::after { right: var(--espacio-2); left: var(--espacio-2); }
+  .boton-trivia { padding: 0 var(--espacio-3); font-size: 0.85rem; }
+  .menu-logo { gap: var(--espacio-2); font-size: 1.1rem; }
+  .logo-marca { width: 34px; height: 34px; font-size: 1.15rem; }
+}
+
+@media (min-width: 960px) {
+  #menu-lateral,
+  .menu-fondo { display: none; }
+}
+
+/* Menú móvil (el mismo corte que usa menu.js) */
+@media (max-width: 959.98px) {
+  :root { --menu-alto-barra: 3.75rem; }
+  .barra-contenido { display: flex; gap: var(--espacio-4); padding: 0 var(--espacio-4); }
+  .barra-nav,
+  .barra-acciones { display: none; }
+  .menu-boton { display: inline-flex; }
+}
+
+/* ---------- 8. Pie de página ---------- */
 .pie {
   background: var(--color-surface);
   border-top: var(--borde);
@@ -297,13 +531,12 @@ body > main { flex: 1 0 auto; }
   text-align: center;
 }
 
-/* ---------- 8. Responsivo (900px tableta, 600px celular) ---------- */
+/* ---------- 9. Responsivo del pie (900px tableta, 600px celular) ---------- */
 @media (max-width: 900px) {
   .pie-contenido { grid-template-columns: 1fr 1fr; }
   .pie-marca { grid-column: 1 / -1; }
 }
 
 @media (max-width: 600px) {
-  .barra-superior { padding: 0 var(--espacio-4); }
   .pie-contenido { grid-template-columns: 1fr; padding: var(--espacio-6) 0 var(--espacio-5); }
 }

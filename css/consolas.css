@@ -45,7 +45,8 @@
 /* Enlace para saltar la introducción (solo se ve al enfocarlo con el teclado) */
 .escena-saltar {
   position: absolute;
-  top: var(--espacio-4);
+  /* Debajo del header: la escena fija queda por detrás de él al avanzar */
+  top: calc(var(--menu-alto-barra) + var(--espacio-4));
   left: var(--espacio-4);
   z-index: 10;
   padding: var(--espacio-2) var(--espacio-4);
@@ -53,7 +54,7 @@
   background: var(--color-primary);
   color: #fff;
   font-size: var(--text-sm);
-  transform: translateY(-300%);
+  transform: translateY(calc(-100% - var(--menu-alto-barra) - var(--espacio-5)));
 }
 .escena-saltar:focus { transform: none; }
 

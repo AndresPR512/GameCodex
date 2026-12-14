@@ -210,63 +210,7 @@
     });
   }
 
-  // ---------- 4. Estadísticas ----------
-
-  function contarDistintos(campo) {
-    const valores = new Set();
-    catalogo.forEach(function (juego) {
-      (juego[campo] || []).forEach(function (valor) {
-        const limpio = String(valor).trim().toLowerCase();
-        if (limpio) valores.add(limpio);
-      });
-    });
-    return valores.size;
-  }
-
-  function animarCifra(elemento, total) {
-    const duracion = 1400;
-    let inicio = null;
-    function paso(ahora) {
-      if (inicio === null) inicio = ahora;
-      const avance = Math.min(1, (ahora - inicio) / duracion);
-      elemento.textContent = Math.round(total * (1 - Math.pow(1 - avance, 3)));
-      if (avance < 1) requestAnimationFrame(paso);
-    }
-    requestAnimationFrame(paso);
-  }
-
-  function iniciarCifras() {
-    const bloque = document.getElementById("inicio-cifras");
-    if (!bloque || catalogo.length === 0) return;
-
-    const totales = {
-      juegos: catalogo.length,
-      generos: contarDistintos("genero"),
-      plataformas: contarDistintos("plataformas")
-    };
-    const animar = !reducirMovimiento.matches && "IntersectionObserver" in window;
-    const contadores = [];
-
-    bloque.querySelectorAll("[data-cifra]").forEach(function (dato) {
-      const total = totales[dato.dataset.cifra];
-      // El lector de pantalla recibe el total; el conteo es solo visual
-      const visible = crear("span", "", animar ? "0" : String(total));
-      visible.setAttribute("aria-hidden", "true");
-      dato.replaceChildren(visible, crear("span", "sr-only", String(total)));
-      contadores.push({ elemento: visible, total: total });
-    });
-    bloque.hidden = false;
-
-    if (!animar) return;
-    const observador = new IntersectionObserver(function (entradas) {
-      if (!entradas.some(function (entrada) { return entrada.isIntersecting; })) return;
-      observador.disconnect();
-      contadores.forEach(function (c) { animarCifra(c.elemento, c.total); });
-    }, { threshold: 0.4 });
-    observador.observe(bloque);
-  }
-
-  // ---------- 5. Animaciones ----------
+  // ---------- 4. Animaciones ----------
 
   // Aparición al hacer scroll. Sin JavaScript o con movimiento reducido todo se ve.
   function iniciarRevelado() {
@@ -331,7 +275,7 @@
     hero.addEventListener("pointerleave", function () { pedir(0, 0); });
   }
 
-  // ---------- 6. Cuadrícula del hero ----------
+  // ---------- 5. Cuadrícula del hero ----------
 
   // Se dibuja en un <canvas>: animar con CSS un plano en perspectiva hacía
   // parpadear sus líneas. Aquí cada una conserva un grosor visible en pantalla.
@@ -453,8 +397,7 @@
     reducirMovimiento.addEventListener("change", actualizar);
   }
 
-  // ---------- 7. Inicio ----------
-  iniciarCifras();
+  // ---------- 6. Inicio ----------
   iniciarDestacados();
   iniciarSorpresa();
   iniciarRevelado();

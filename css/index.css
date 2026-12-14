@@ -55,7 +55,7 @@ body[data-pagina="index"] [hidden] { display: none !important; }
   display: flex;
   align-items: center;
   min-height: min(720px, 92vh);
-  padding: var(--espacio-8) 0 calc(var(--espacio-8) + var(--espacio-6));
+  padding: var(--espacio-8) 0 var(--espacio-7);
 }
 
 .inicio-fondo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
@@ -206,41 +206,8 @@ body[data-pagina="index"] [hidden] { display: none !important; }
 /* Con la página fuera de la vista no se gasta batería animando */
 .inicio-pausado *, .inicio-pausado *::before { animation-play-state: paused !important; }
 
-/* ---------- 3. Estadísticas ---------- */
-.inicio-cifras {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  max-width: 900px;
-  margin: calc(-1 * var(--espacio-7)) auto 0;
-  padding: var(--espacio-5) var(--espacio-3);
-  border: 1px solid color-mix(in srgb, var(--color-primary) 55%, var(--color-border));
-  border-radius: var(--radius);
-  background: color-mix(in srgb, var(--color-surface) 94%, transparent);
-  box-shadow: var(--shadow);
-  text-align: center;
-}
-/* flex-direction: la cifra se ve arriba, pero se lee después de su nombre */
-.inicio-cifra { display: flex; flex-direction: column-reverse; min-width: 0; }
-.inicio-cifra + .inicio-cifra { border-left: var(--borde); }
-.inicio-cifra dt {
-  color: var(--color-text-muted);
-  font-size: clamp(0.72rem, 2.4vw, var(--text-sm));
-  font-weight: var(--peso-medio);
-}
-.inicio-cifra dd {
-  background: var(--gradiente);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  font-family: var(--font-title);
-  font-size: clamp(1.7rem, 6vw, 3rem);
-  font-weight: var(--peso-black);
-  font-variant-numeric: tabular-nums;
-}
-
-/* ---------- 4. Qué es GameCodex (compacto) ---------- */
-.inicio-que-es { padding: var(--espacio-8) 0 var(--espacio-6); }
+/* ---------- 3. Qué es GameCodex (compacto) ---------- */
+.inicio-que-es { padding: var(--espacio-6) 0; }
 .inicio-presentacion {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
@@ -264,7 +231,7 @@ body[data-pagina="index"] [hidden] { display: none !important; }
 .inicio-pilar h3 { font-size: var(--text-base); }
 .inicio-pilar p { color: var(--color-text-muted); font-size: var(--text-sm); }
 
-/* ---------- 5. Destacados (HU-03) ---------- */
+/* ---------- 4. Destacados (HU-03) ---------- */
 .inicio-destacados {
   background:
     radial-gradient(800px 500px at 100% 0, color-mix(in srgb, var(--color-primary) 18%, transparent), transparent),
@@ -348,7 +315,7 @@ body[data-pagina="index"] [hidden] { display: none !important; }
   font-weight: var(--peso-semibold);
 }
 
-/* ---------- 6. Explorar: un panel grande y una columna de accesos ---------- */
+/* ---------- 5. Explorar: un panel grande y una columna de accesos ---------- */
 .inicio-explorar { padding: var(--espacio-8) 0; }
 .inicio-mosaico {
   display: grid;
@@ -441,7 +408,7 @@ body[data-pagina="index"] [hidden] { display: none !important; }
 .inicio-guia { color: var(--color-secondary); font-size: var(--text-sm); font-weight: var(--peso-semibold); }
 .inicio-guia::after { content: " →"; }
 
-/* ---------- 7. Zona Gamer ---------- */
+/* ---------- 6. Zona Gamer ---------- */
 .inicio-zona {
   position: relative;
   isolation: isolate;
@@ -534,7 +501,7 @@ body[data-pagina="index"] [hidden] { display: none !important; }
   text-shadow: 0 0 24px var(--epic-6);
 }
 
-/* ---------- 8. Descubrimiento aleatorio ---------- */
+/* ---------- 7. Descubrimiento aleatorio ---------- */
 .inicio-azar { padding: var(--espacio-8) 0; }
 .inicio-portal {
   display: flex;
@@ -567,7 +534,7 @@ body[data-pagina="index"] [hidden] { display: none !important; }
 .inicio-dado .inicio-svg { width: 46px; height: 46px; }
 .inicio-portal:hover .inicio-dado { transform: rotate(350deg); }
 
-/* ---------- 9. Pie de página (solo en Inicio) ---------- */
+/* ---------- 8. Pie de página (solo en Inicio) ---------- */
 body[data-pagina="index"] .pie {
   position: relative;
   background:
@@ -582,7 +549,7 @@ body[data-pagina="index"] .pie::before {
   background: var(--gradiente);
 }
 
-/* ---------- 10. Aparición al hacer scroll (la activa js/index.js) ---------- */
+/* ---------- 9. Aparición al hacer scroll (la activa js/index.js) ---------- */
 /* Usa "translate" para no chocar con el transform de los efectos hover */
 .inicio-revelar { opacity: 0; translate: 0 28px; }
 .inicio-revelar.inicio-visible {
@@ -595,7 +562,7 @@ body[data-pagina="index"] .pie::before {
 @keyframes inicio-entrar { from { opacity: 0; translate: 0 22px; } }
 @keyframes inicio-flotar { 50% { translate: 0 -12px; } }
 @keyframes inicio-derivar { to { transform: translate3d(-6vmax, 4vmax, 0) scale(1.12); } }
-/* ---------- 11. Responsivo (900px tableta, 600px celular) ---------- */
+/* ---------- 10. Responsivo (900px tableta, 600px celular) ---------- */
 @media (max-width: 900px) {
   .inicio-hero { min-height: 0; padding-top: var(--espacio-7); }
   .inicio-hero-contenido,
@@ -615,7 +582,6 @@ body[data-pagina="index"] .pie::before {
 @media (max-width: 600px) {
   .inicio-ficha-flotante span { width: 48px; height: 48px; border-radius: 14px; }
   .inicio-ficha-flotante .inicio-svg { width: 24px; height: 24px; }
-  .inicio-cifra dt { overflow-wrap: anywhere; }
   .inicio-pilar { padding: 0 var(--espacio-2); }
   .inicio-lista { grid-template-columns: minmax(0, 1fr); }
   .inicio-btn { width: 100%; }
@@ -624,7 +590,7 @@ body[data-pagina="index"] .pie::before {
   .inicio-portal { justify-content: center; text-align: center; }
 }
 
-/* ---------- 12. Movimiento reducido ---------- */
+/* ---------- 11. Movimiento reducido ---------- */
 /* base.css ya anula animaciones y transiciones; aquí se quitan los desplazamientos */
 @media (prefers-reduced-motion: reduce) {
   .inicio-capa { translate: none !important; }
