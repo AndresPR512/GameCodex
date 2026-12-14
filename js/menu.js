@@ -32,7 +32,7 @@
         icono: "trofeo", descripcion: "Encuentra tu próximo juego." },
       // HU-18: cuando curiosidades.html tenga contenido, cambiar a "disponible: true"
       { pagina: "curiosidades", texto: "Curiosidades", archivo: "curiosidades.html",
-        icono: "bombilla", descripcion: "Historias y datos del mundo gamer.", disponible: false }
+        icono: "bombilla", descripcion: "Historias y datos del mundo gamer.", disponible: true }
     ]
   };
 
