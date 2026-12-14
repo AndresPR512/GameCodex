@@ -158,6 +158,29 @@
     return seccion;
   }
 
+  // ---------- Entrada al hacer scroll ----------
+  // Igual que en Géneros. Las clases se ponen aquí: sin IntersectionObserver o
+  // con movimiento reducido, todo se ve desde el principio.
+  function animarEntradas() {
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const observador = new IntersectionObserver(function (entradas) {
+      let orden = 0;
+      entradas.forEach(function (entrada) {
+        if (!entrada.isIntersecting) return;
+        // Las que aparecen a la vez entran una tras otra
+        entrada.target.style.setProperty("--retraso", (orden++ * 0.08) + "s");
+        entrada.target.classList.add("visible");
+        observador.unobserve(entrada.target);
+      });
+    }, { threshold: 0, rootMargin: "0px 0px -40px 0px" });
+
+    lista.querySelectorAll(".encabezado-seccion, .reco-item").forEach(function (elemento) {
+      elemento.classList.add("revelar");
+      observador.observe(elemento);
+    });
+  }
+
   // ---------- Pantalla ----------
   function mostrarMensaje(texto) {
     lista.replaceChildren(crear("p", "reco-estado", texto));
@@ -192,6 +215,7 @@
       fragmento.appendChild(crearSeccion(top));
     });
     lista.replaceChildren(fragmento);
+    animarEntradas();
   }
 
   mostrarRecomendaciones();
