@@ -61,7 +61,8 @@ document.addEventListener("DOMContentLoaded", () => {
           }, 700 + orden * 80);
         });
       },
-      { threshold: 0.15 }
+      // threshold 0: un bloque más alto que la pantalla también se revela
+      { threshold: 0, rootMargin: "0px 0px -40px 0px" }
     );
   }
 
@@ -76,7 +77,13 @@ document.addEventListener("DOMContentLoaded", () => {
   // Elementos fijos del HTML que también aparecen al hacer scroll
   document.querySelectorAll(".konami-bonus").forEach(revelar);
 
-  function crearTarjetaCuriosidad(item, alHacerScroll) {
+  // Minúsculas y sin tildes, como en el catálogo: "Pokémon" -> "pokemon"
+  function normalizar(texto) {
+    return String(texto).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  }
+
+  // "modo": "scroll" (primera carga), "filtro" (chip) o "busqueda" (sin animación)
+  function crearTarjetaCuriosidad(item, modo) {
     const article = document.createElement("article");
     article.className = "tarjeta tarjeta-curiosidad";
 
@@ -91,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
              alt="${altTexto}"
              class="tarjeta-imagen curiosidad-imagen"
              loading="lazy"
-             onerror="const p=this.src.replace(/\\.(jpg|jpeg|png|webp)$/i,'');if(!this.dataset.ext){this.dataset.ext='1';this.src=p+'.png';}else if(this.dataset.ext==='1'){this.dataset.ext='2';this.src=p+'.webp';}else if(this.dataset.ext==='2'){this.dataset.ext='3';this.src=p+'.jpg';}else{this.closest('.curiosidad-media').remove();}"
+             onerror="this.closest('.curiosidad-media').remove()"
            />
          </div>`
       : "";
@@ -108,41 +115,50 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
     `;
 
-    if (alHacerScroll) {
+    if (modo === "scroll") {
       // Primera carga: aparece al hacer scroll
       revelar(article);
-    } else if (observador) {
-      // Buscar o filtrar: aparece de inmediato con una animación corta
-      article.classList.add("revelar", "visible", "aparecer");
+    } else if (modo === "filtro" && observador) {
+      // Al filtrar aparece de inmediato con una animación corta
+      article.classList.add("aparecer");
     }
 
     return article;
   }
 
+  // Los chips se crean una sola vez: así el que tiene el foco no desaparece
   function renderizarNavCategorias() {
     if (!curioNav) return;
 
     const botones = [
-      `<button type="button" class="chip ${categoriaSeleccionada === "todas" ? "activo" : ""}" data-cat="todas">Todas (${CURIOSIDADES_DATOS.length})</button>`,
+      `<button type="button" class="chip" data-cat="todas">Todas (${CURIOSIDADES_DATOS.length})</button>`,
       ...CATEGORIAS.map((cat) => {
         const totalCat = CURIOSIDADES_DATOS.filter((c) => c.categoria === cat.nombre).length;
-        const activa = categoriaSeleccionada === cat.id ? "activo" : "";
-        return `<a href="#${cat.id}" class="chip ${activa}" data-cat="${cat.id}">${cat.nombre} (${totalCat})</a>`;
+        return `<a href="#${cat.id}" class="chip" data-cat="${cat.id}">${cat.nombre} (${totalCat})</a>`;
       })
     ];
 
     curioNav.innerHTML = botones.join("");
+    marcarCategoria();
   }
 
-  function renderizarSecciones(alHacerScroll = false) {
-    const termino = textoBusqueda.trim().toLowerCase();
+  function marcarCategoria() {
+    if (!curioNav) return;
+    curioNav.querySelectorAll("[data-cat]").forEach((chip) => {
+      const activo = chip.dataset.cat === categoriaSeleccionada;
+      chip.classList.toggle("activo", activo);
+      if (activo) chip.setAttribute("aria-current", "true");
+      else chip.removeAttribute("aria-current");
+    });
+  }
+
+  function renderizarSecciones(modo) {
+    const termino = normalizar(textoBusqueda);
 
     const coincideItem = (item) => {
       if (!termino) return true;
-      return (
-        item.titulo.toLowerCase().includes(termino) ||
-        item.descripcion.toLowerCase().includes(termino) ||
-        item.categoria.toLowerCase().includes(termino)
+      return [item.titulo, item.descripcion, item.categoria].some((texto) =>
+        normalizar(texto).includes(termino)
       );
     };
 
@@ -176,14 +192,14 @@ document.addEventListener("DOMContentLoaded", () => {
         <h2 id="titulo-${cat.id}">${cat.nombre}</h2>
         <p>${cat.descripcion}</p>
       `;
-      if (alHacerScroll) revelar(encabezado);
+      if (modo === "scroll") revelar(encabezado);
       contenedor.appendChild(encabezado);
 
       const cuadricula = document.createElement("div");
       cuadricula.className = "cuadricula grid-curiosidades";
 
       const fragmento = document.createDocumentFragment();
-      itemsCat.forEach((item) => fragmento.appendChild(crearTarjetaCuriosidad(item, alHacerScroll)));
+      itemsCat.forEach((item) => fragmento.appendChild(crearTarjetaCuriosidad(item, modo)));
       cuadricula.appendChild(fragmento);
 
       contenedor.appendChild(cuadricula);
@@ -216,19 +232,34 @@ document.addEventListener("DOMContentLoaded", () => {
       const trigger = e.target.closest("[data-cat]");
       if (!trigger) return;
 
+      // Con Ctrl, Cmd o Mayús el enlace se abre como siempre
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+
       categoriaSeleccionada = trigger.dataset.cat;
-      renderizarNavCategorias();
-      renderizarSecciones();
+      marcarCategoria();
+      renderizarSecciones("filtro");
+
+      const enlace = trigger.getAttribute("href");
+      if (!enlace) return;
+      history.replaceState(null, "", enlace);
+      // e.detail es 0 con teclado: no se desplaza, para que el foco siga a la vista
+      if (e.detail > 0) {
+        document.getElementById(categoriaSeleccionada)?.scrollIntoView({
+          behavior: reducirMovimiento ? "auto" : "smooth",
+          block: "start"
+        });
+      }
     });
   }
 
   if (buscador) {
     buscador.addEventListener("input", (e) => {
       textoBusqueda = e.target.value;
-      renderizarSecciones();
+      renderizarSecciones("busqueda");
     });
   }
 
   renderizarNavCategorias();
-  renderizarSecciones(true);
+  renderizarSecciones("scroll");
 });

@@ -68,7 +68,7 @@
 
   // ---------- Tarjeta ----------
   function crearTarjeta(juego) {
-    const tarjeta = crear("article", "tarjeta tarjeta-juego");
+    const tarjeta = crear("article", "tarjeta tarjeta-juego anim-tarjeta");
 
     // Portada 16:9 (la proporción la fija .tarjeta-imagen en base.css)
     const imagen = crear("img", "tarjeta-imagen");
@@ -77,7 +77,9 @@
     imagen.width = 640;
     imagen.height = 360;
     imagen.loading = "lazy";
-    tarjeta.appendChild(imagen);
+    const portada = crear("div", "anim-portada"); // recorta el zoom y el destello
+    portada.appendChild(imagen);
+    tarjeta.appendChild(portada);
 
     const cuerpo = crear("div", "tarjeta-cuerpo");
 
@@ -283,6 +285,17 @@
     return visibles + " de " + items.length + " videojuegos";
   }
 
+  // Cambios hechos por el visitante: las tarjetas se reacomodan con suavidad
+  // (si js/animaciones.js no cargó, el cambio es inmediato)
+  function conTransicion(cambio) {
+    if (window.Animaciones) window.Animaciones.reacomodar(lista, cambio);
+    else cambio();
+  }
+
+  function filtrarConTransicion() {
+    conTransicion(actualizar);
+  }
+
   // Muestra u oculta las tarjetas según el buscador y los filtros
   function actualizar() {
     const consulta = buscador ? buscador.value.trim() : "";
@@ -317,21 +330,21 @@
     if (consulta) {
       chips.push(crearChipFiltro("Búsqueda: «" + consulta + "»", function () {
         buscador.value = "";
-        actualizar();
+        filtrarConTransicion();
         buscador.focus();
       }));
     }
     if (genero) {
       chips.push(crearChipFiltro("Género: " + genero, function () {
         selectGenero.value = "";
-        actualizar();
+        filtrarConTransicion();
         selectGenero.focus();
       }));
     }
     if (plataforma) {
       chips.push(crearChipFiltro("Plataforma: " + plataforma.etiqueta, function () {
         selectPlataforma.value = "";
-        actualizar();
+        filtrarConTransicion();
         selectPlataforma.focus();
       }));
     }
@@ -361,7 +374,7 @@
     if (buscador) buscador.value = "";
     if (selectGenero) selectGenero.value = "";
     if (selectPlataforma) selectPlataforma.value = "";
-    actualizar();
+    filtrarConTransicion();
     if (buscador) buscador.focus();
   }
 
@@ -412,18 +425,20 @@
     prepararFiltros();
 
     if (buscador) {
-      buscador.addEventListener("input", actualizar);
+      buscador.addEventListener("input", filtrarConTransicion);
       // Evita que Enter recargue la página si algún día el buscador queda dentro de un formulario
       buscador.addEventListener("keydown", function (evento) {
         if (evento.key === "Enter") evento.preventDefault();
       });
     }
-    if (selectGenero) selectGenero.addEventListener("change", actualizar);
-    if (selectPlataforma) selectPlataforma.addEventListener("change", actualizar);
+    if (selectGenero) selectGenero.addEventListener("change", filtrarConTransicion);
+    if (selectPlataforma) selectPlataforma.addEventListener("change", filtrarConTransicion);
     if (selectOrden) {
       selectOrden.addEventListener("change", function () {
-        ordenar(selectOrden.value);
-        actualizar();
+        conTransicion(function () {
+          ordenar(selectOrden.value);
+          actualizar();
+        });
       });
     }
     if (botonRestablecer) botonRestablecer.addEventListener("click", restablecer);
@@ -432,6 +447,9 @@
     aplicarParametrosUrl();
     if (selectOrden) ordenar(selectOrden.value);
     actualizar();
+
+    // Cada tarjeta aparece una sola vez, al llegar a ella
+    if (window.Animaciones) window.Animaciones.revelar(lista.children);
   }
 
   mostrarCatalogo();

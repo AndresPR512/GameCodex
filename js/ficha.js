@@ -107,7 +107,7 @@
 
   function crearTarjetaSimilar(similar) {
     const juego = similar.juego;
-    const tarjeta = crear("article", "tarjeta similar-tarjeta");
+    const tarjeta = crear("article", "tarjeta similar-tarjeta anim-tarjeta");
 
     const img = crear("img", "tarjeta-imagen");
     img.src = juego.imagen;
@@ -118,7 +118,9 @@
     img.addEventListener("error", function () {
       img.replaceWith(crear("div", "ficha-sin-imagen", "Imagen no disponible"));
     });
-    tarjeta.appendChild(img);
+    const portada = crear("div", "anim-portada"); // recorta el zoom y el destello
+    portada.appendChild(img);
+    tarjeta.appendChild(portada);
 
     const cuerpo = crear("div", "tarjeta-cuerpo similar-cuerpo");
 
@@ -190,8 +192,6 @@
 
     // Información
     const info = crear("div", "ficha-info");
-    info.appendChild(crear("span", "ficha-seccion", "Consultar videojuegos"));
-
     // Título y botón de favorito (si js/favoritos.js no cargó, la ficha funciona sin el botón)
     const filaTitulo = crear("div", "ficha-titulo-fila");
     filaTitulo.appendChild(crear("h1", null, juego.nombre));
@@ -234,6 +234,10 @@
   if (juego) {
     mostrarFicha(juego);
     mostrarSimilares(juego);
+    // Los datos y los similares aparecen al llegar a ellos
+    if (window.Animaciones) {
+      window.Animaciones.revelar(document.querySelectorAll(".ficha-dato, .ficha-similares .encabezado-seccion, .similar-tarjeta"));
+    }
   } else {
     mostrarNoEncontrado();
   }

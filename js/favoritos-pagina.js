@@ -9,6 +9,10 @@
   const contador = document.getElementById("favoritos-contador");
   if (!lista) return;
 
+  // Tarjetas en pantalla por id: al cambiar los favoritos se reutilizan, sin volver a cargar portadas
+  const tarjetasPorId = new Map();
+  let primeraVez = true;
+
   // ---------- Utilidades ----------
   // Crea un elemento usando textContent (los datos nunca se insertan como HTML).
   function crear(etiqueta, clase, texto) {
@@ -35,7 +39,7 @@
 
   // ---------- Tarjeta ----------
   function crearTarjeta(juego) {
-    const tarjeta = crear("article", "tarjeta favorito-tarjeta");
+    const tarjeta = crear("article", "tarjeta favorito-tarjeta anim-tarjeta");
 
     const imagen = crear("img", "tarjeta-imagen");
     imagen.src = juego.imagen;
@@ -46,7 +50,9 @@
     imagen.addEventListener("error", function () {
       imagen.replaceWith(crear("div", "favorito-sin-imagen", "Imagen no disponible"));
     });
-    tarjeta.appendChild(imagen);
+    const portada = crear("div", "anim-portada"); // recorta el zoom y el destello
+    portada.appendChild(imagen);
+    tarjeta.appendChild(portada);
 
     const cuerpo = crear("div", "tarjeta-cuerpo favorito-cuerpo");
 
@@ -78,6 +84,19 @@
     if (contador) contador.textContent = "";
   }
 
+  // Las tarjetas que se van se desvanecen y las que quedan se deslizan a su sitio
+  function aplicarCambio(favoritos, cambio) {
+    const siguen = new Set(favoritos.map(function (juego) { return juego.id; }));
+    tarjetasPorId.forEach(function (tarjeta, id) {
+      if (siguen.has(id)) return;
+      if (window.Animaciones) window.Animaciones.despedir(tarjeta);
+      tarjetasPorId.delete(id);
+    });
+
+    if (window.Animaciones && !primeraVez) window.Animaciones.reacomodar(lista, cambio);
+    else cambio();
+  }
+
   function mostrarVacio(enfocar) {
     const vacio = crear("div", "favoritos-vacio");
     vacio.tabIndex = -1;
@@ -87,7 +106,8 @@
     enlace.href = "catalogo.html";
     vacio.appendChild(enlace);
 
-    lista.replaceChildren(vacio);
+    aplicarCambio([], function () { lista.replaceChildren(vacio); });
+    primeraVez = false;
     if (contador) contador.textContent = "No hay videojuegos guardados";
     if (enfocar) vacio.focus();
   }
@@ -112,9 +132,15 @@
       return;
     }
 
-    const fragmento = document.createDocumentFragment();
-    favoritos.forEach(function (juego) { fragmento.appendChild(crearTarjeta(juego)); });
-    lista.replaceChildren(fragmento);
+    aplicarCambio(favoritos, function () {
+      lista.replaceChildren.apply(lista, favoritos.map(function (juego) {
+        if (!tarjetasPorId.has(juego.id)) tarjetasPorId.set(juego.id, crearTarjeta(juego));
+        return tarjetasPorId.get(juego.id);
+      }));
+    });
+    // Entrada escalonada solo al abrir la página
+    if (primeraVez && window.Animaciones) window.Animaciones.revelar(lista.children);
+    primeraVez = false;
 
     if (contador) {
       contador.textContent = favoritos.length === 1 ? "1 videojuego guardado" : favoritos.length + " videojuegos guardados";

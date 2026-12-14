@@ -28,6 +28,12 @@ const TECLAS = {
   Tab: { key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 },
   Enter: { key: "Enter", code: "Enter", windowsVirtualKeyCode: 13, text: "\r" },
   Space: { key: " ", code: "Space", windowsVirtualKeyCode: 32, text: " " },
+  ArrowUp: { key: "ArrowUp", code: "ArrowUp", windowsVirtualKeyCode: 38 },
+  ArrowDown: { key: "ArrowDown", code: "ArrowDown", windowsVirtualKeyCode: 40 },
+  ArrowLeft: { key: "ArrowLeft", code: "ArrowLeft", windowsVirtualKeyCode: 37 },
+  ArrowRight: { key: "ArrowRight", code: "ArrowRight", windowsVirtualKeyCode: 39 },
+  a: { key: "a", code: "KeyA", windowsVirtualKeyCode: 65, text: "a" },
+  b: { key: "b", code: "KeyB", windowsVirtualKeyCode: 66, text: "b" },
 };
 
 export async function abrirChrome(ejecutable) {
@@ -139,6 +145,8 @@ export async function abrirChrome(ejecutable) {
       // Captura PNG de la página entera (para revisar el diseño a mano).
       pagina.captura = async () =>
         Buffer.from((await s("Page.captureScreenshot", { format: "png", captureBeyondViewport: true })).data, "base64");
+      // Orden directa del protocolo (emular preferencias, ratón, etc.).
+      pagina.cdp = s;
       pagina.cerrar = () => enviar("Target.closeTarget", { targetId });
       return pagina;
     },

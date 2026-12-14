@@ -582,7 +582,9 @@ body[data-pagina="index"] .pie::before {
 @media (max-width: 600px) {
   .inicio-ficha-flotante span { width: 48px; height: 48px; border-radius: 14px; }
   .inicio-ficha-flotante .inicio-svg { width: 24px; height: 24px; }
-  .inicio-pilar { padding: 0 var(--espacio-2); }
+  .inicio-pilares { grid-template-columns: minmax(0, 1fr); gap: var(--espacio-4); }
+  .inicio-pilar { flex-direction: row; padding: 0; text-align: left; }
+  .inicio-pilar + .inicio-pilar { border-left: 0; border-top: var(--borde); padding-top: var(--espacio-4); }
   .inicio-lista { grid-template-columns: minmax(0, 1fr); }
   .inicio-btn { width: 100%; }
   .inicio-destino:hover,

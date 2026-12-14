@@ -90,6 +90,9 @@ const MAX_EJEMPLOS = 8;
 /* Cada cuántos milisegundos cambia la portada de cada género */
 const INTERVALO_PORTADA = 5000;
 
+/* Cuántos géneros (los de más juegos) se ven antes de "Mostrar más géneros" */
+const MAX_FILTROS = 10;
+
 /* ---------- 2. Referencias al HTML ---------- */
 const contenedorFiltros = document.getElementById("generos-filtros");
 const contenedorLista = document.getElementById("generos-lista");
@@ -144,7 +147,7 @@ function armarGeneros() {
           id: crearId(nombreGenero),
           nombre: nombreGenero,
           descripcion: "Juegos del género " + nombreGenero + " que forman parte del catálogo de GameCodex.",
-          caracteristicas: ["Presente en el catálogo", "Consulta cada juego en su ficha", "Descripción ampliada próximamente"],
+          caracteristicas: [], // sin texto propio: la tarjeta omite esa parte
           juegos: []
         };
         lista.push(genero);
@@ -265,13 +268,15 @@ function crearTarjeta(genero) {
   cuerpo.appendChild(crear("h3", "", genero.nombre));
   cuerpo.appendChild(crear("p", "", genero.descripcion));
 
-  // Características
-  cuerpo.appendChild(crear("h4", "genero-subtitulo", "Características"));
-  const ul = crear("ul", "genero-caracteristicas");
-  genero.caracteristicas.forEach(function (texto) {
-    ul.appendChild(crear("li", "", texto));
-  });
-  cuerpo.appendChild(ul);
+  // Características (solo los géneros que las tienen escritas)
+  if (genero.caracteristicas.length > 0) {
+    cuerpo.appendChild(crear("h4", "genero-subtitulo", "Características"));
+    const ul = crear("ul", "genero-caracteristicas");
+    genero.caracteristicas.forEach(function (texto) {
+      ul.appendChild(crear("li", "", texto));
+    });
+    cuerpo.appendChild(ul);
+  }
 
   // Ejemplos: todos los juegos de juegos.js con este género
   cuerpo.appendChild(crear("h4", "genero-subtitulo", "Ejemplos"));
@@ -355,12 +360,90 @@ function rotarPortadas() {
 }
 
 /* ---------- 6. Filtro con chips ---------- */
+let filtrosAbiertos = false;
+let generoEnlazado = ""; // género al que se llegó con generos.html#id
+
+/* Plegado solo se ven los principales, más el elegido o el del enlace */
+function actualizarFiltros() {
+  contenedorFiltros.querySelectorAll(".chip-extra").forEach(function (chip) {
+    const fijo = chip.classList.contains("activo") || chip.dataset.valor === generoEnlazado;
+    chip.classList.toggle("oculto", !filtrosAbiertos && !fijo);
+  });
+}
+
+/* Botón "Mostrar más géneros" / "Mostrar menos" */
+function crearBotonFiltros() {
+  const boton = crear("button", "generos-mas-filtros");
+  boton.type = "button";
+  boton.setAttribute("aria-expanded", "false");
+  boton.setAttribute("aria-controls", contenedorFiltros.id);
+  const texto = crear("span", "", "Mostrar más géneros");
+
+  const ns = "http://www.w3.org/2000/svg";
+  const icono = document.createElementNS(ns, "svg");
+  icono.setAttribute("viewBox", "0 0 24 24");
+  icono.setAttribute("aria-hidden", "true");
+  icono.setAttribute("focusable", "false");
+  const flecha = document.createElementNS(ns, "path");
+  flecha.setAttribute("d", "M6 9l6 6 6-6");
+  icono.appendChild(flecha);
+
+  boton.append(texto, icono);
+  boton.addEventListener("click", function () {
+    const alturaAntes = contenedorFiltros.offsetHeight;
+    filtrosAbiertos = !filtrosAbiertos;
+    boton.setAttribute("aria-expanded", filtrosAbiertos ? "true" : "false");
+    texto.textContent = filtrosAbiertos ? "Mostrar menos" : "Mostrar más géneros";
+    actualizarFiltros();
+    animarFiltros(boton, alturaAntes);
+  });
+  return boton;
+}
+
+/* La altura cambia con suavidad y los géneros nuevos entran uno tras otro */
+function animarFiltros(boton, alturaAntes) {
+  // Al plegar en celular el botón podría quedar fuera de la pantalla: se vuelve a él
+  function noPerderBoton() {
+    const caja = boton.getBoundingClientRect();
+    if (!filtrosAbiertos && (caja.top < 80 || caja.bottom > window.innerHeight)) {
+      boton.scrollIntoView({ block: "center" });
+    }
+  }
+
+  if (reducirMovimiento || !contenedorFiltros.animate) {
+    noPerderBoton();
+    return;
+  }
+
+  contenedorFiltros.getAnimations().forEach(function (animacion) { animacion.cancel(); });
+  contenedorFiltros.classList.add("animando");
+  const cambio = contenedorFiltros.animate(
+    [{ height: alturaAntes + "px" }, { height: contenedorFiltros.offsetHeight + "px" }],
+    { duration: 350, easing: "ease" }
+  );
+  cambio.onfinish = function () {
+    contenedorFiltros.classList.remove("animando");
+    noPerderBoton();
+  };
+
+  if (!filtrosAbiertos) return;
+  contenedorFiltros.querySelectorAll(".chip-extra").forEach(function (chip, i) {
+    chip.animate(
+      [{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }],
+      { duration: 250, delay: Math.min(i * 10, 250), fill: "backwards" }
+    );
+  });
+}
+
 function crearChip(texto, valor) {
   const chip = crear("button", "chip", texto);
   chip.type = "button";
   chip.dataset.valor = valor;
   chip.setAttribute("aria-pressed", "false");
-  chip.addEventListener("click", function () { filtrar(valor, true); });
+  chip.addEventListener("click", function () {
+    generoEnlazado = ""; // el visitante ya eligió: deja de fijarse el del enlace
+    filtrar(valor, true);
+  });
   return chip;
 }
 
@@ -376,6 +459,7 @@ function filtrar(valor, animar) {
     chip.setAttribute("aria-pressed", activo ? "true" : "false");
     if (activo) nombreActivo = chip.textContent;
   });
+  actualizarFiltros();
 
   // Mostrar u ocultar tarjetas con una aparición suave
   let visibles = 0;
@@ -408,8 +492,17 @@ function iniciar() {
 
   contenedorFiltros.appendChild(crearChip("Todos", "todos"));
 
+  // Filtros: de más a menos juegos. Las tarjetas conservan su orden de siempre.
+  generos.slice()
+    .sort(function (a, b) { return b.juegos.length - a.juegos.length || a.nombre.localeCompare(b.nombre, "es"); })
+    .forEach(function (genero, posicion) {
+      const chip = crearChip(genero.nombre, genero.id);
+      if (posicion >= MAX_FILTROS) chip.classList.add("chip-extra");
+      contenedorFiltros.appendChild(chip);
+    });
+  if (generos.length > MAX_FILTROS) contenedorFiltros.after(crearBotonFiltros());
+
   generos.forEach(function (genero) {
-    contenedorFiltros.appendChild(crearChip(genero.nombre, genero.id));
     const tarjeta = crearTarjeta(genero);
     contenedorLista.appendChild(tarjeta);
     if (observador) observador.observe(tarjeta);
@@ -426,6 +519,8 @@ function iniciar() {
   const destino = ancla ? document.getElementById(ancla) : null;
   if (destino && destino.classList.contains("genero-card")) {
     destino.classList.add("visible", "destacada");
+    generoEnlazado = destino.id; // su filtro queda a la vista aunque no sea de los principales
+    actualizarFiltros();
     destino.scrollIntoView({ behavior: reducirMovimiento ? "auto" : "smooth", block: "start" });
   }
 }

@@ -5,7 +5,19 @@
    ========================================================================== */
 
 /* ---------- 1. Encabezado ---------- */
-.reco-hero { border-bottom: var(--borde); }
+/* Franja de luz que cruza el banner (como en Géneros), movida con transform */
+.reco-hero { position: relative; overflow: hidden; border-bottom: var(--borde); }
+.reco-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, color-mix(in srgb, var(--epic-5) 18%, transparent) 50%, transparent 70%);
+  transform: translateX(70%);
+  animation: reco-barrido 8s ease-in-out infinite;
+  pointer-events: none;
+}
+.reco-hero .contenedor { position: relative; z-index: 1; }
+.reco-hero h1 { animation: reco-titulo-enfoque 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
 
 /* Etiqueta de la épica "Descubrir recomendaciones" */
 .reco-epica {
@@ -179,3 +191,101 @@
   transition: color var(--transition);
 }
 .reco-leer-mas:hover { color: var(--color-text); text-decoration: underline; }
+
+/* ---------- 8. Entrada al hacer scroll (recomendaciones.js pone las clases) ---------- */
+.revelar {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition-delay: var(--retraso, 0s);
+}
+.revelar.visible { opacity: 1; transform: none; }
+.revelar:focus-within { opacity: 1; }
+
+/* El número de posición entra con un pequeño salto después de su tarjeta */
+.reco-item.visible .reco-posicion {
+  animation: reco-posicion-entra 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  animation-delay: calc(var(--retraso, 0s) + 0.3s);
+}
+
+/* ---------- 9. Interacción ---------- */
+.reco-tarjeta:hover,
+.reco-tarjeta:focus-within { transform: translateY(-6px); }
+
+/* Borde superior en degradado: solo se anima en la tarjeta activa */
+.reco-tarjeta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 3;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--epic-5), var(--color-primary));
+  background-size: 300% 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+.reco-tarjeta:hover::before,
+.reco-tarjeta:focus-within::before { opacity: 1; animation: reco-borde 6s linear infinite; }
+
+/* Zoom, color y destello en la portada */
+.reco-portada { overflow: hidden; }
+.reco-portada img { transition: transform 0.6s ease, filter var(--transition); }
+.reco-tarjeta:hover .reco-portada img,
+.reco-tarjeta:focus-within .reco-portada img { transform: scale(1.08); filter: saturate(1.25) brightness(1.08); }
+
+.reco-portada::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  z-index: 1;
+  background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--color-text) 28%, transparent), transparent);
+  transform: skewX(-20deg);
+  opacity: 0;
+  pointer-events: none;
+}
+.reco-tarjeta:hover .reco-portada::after,
+.reco-tarjeta:focus-within .reco-portada::after { animation: reco-destello 0.9s ease-out; }
+
+.reco-posicion { z-index: 2; }
+
+/* ---------- 10. Animaciones ---------- */
+@keyframes reco-barrido {
+  0%, 100% { transform: translateX(70%); }
+  50% { transform: translateX(-70%); }
+}
+@keyframes reco-titulo-enfoque {
+  0% { letter-spacing: -0.5em; filter: blur(12px); opacity: 0; }
+  100% { filter: blur(0); opacity: 1; }
+}
+@keyframes reco-posicion-entra {
+  from { opacity: 0; transform: scale(0.3) translateY(-8px); }
+}
+@keyframes reco-borde {
+  to { background-position: 300% 0; }
+}
+@keyframes reco-destello {
+  0% { transform: skewX(-20deg) translateX(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: skewX(-20deg) translateX(520%); opacity: 0; }
+}
+
+@media print {
+  .revelar { opacity: 1; transform: none; }
+}
+
+/* ---------- 11. Movimiento reducido ---------- */
+/* base.css ya anula animaciones y transiciones; aquí se quitan los desplazamientos */
+@media (prefers-reduced-motion: reduce) {
+  .reco-hero::after { display: none; }
+  .revelar { opacity: 1; transform: none; }
+  .reco-tarjeta:hover,
+  .reco-tarjeta:focus-within,
+  .reco-tarjeta:hover .reco-portada img,
+  .reco-tarjeta:focus-within .reco-portada img { transform: none; }
+}

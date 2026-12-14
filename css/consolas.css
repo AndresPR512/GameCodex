@@ -415,12 +415,6 @@
 }
 .plataforma-card:hover .plataforma-visual img { filter: saturate(1.25) brightness(1.08); }
 
-/* Foto propia de la plataforma (no es portada de juego): siempre visible */
-.plataforma-visual img.plataforma-foto { opacity: 1; transform: none; }
-
-/* Si hay foto, el título de la tarjeta basta: no se repite el nombre sobre la imagen */
-.plataforma-visual:has(img.plataforma-foto) .plataforma-visual-nombre { display: none; }
-
 /* Nombre del videojuego que se muestra y cantidad de juegos, sobre la portada */
 .plataforma-juego,
 .plataforma-contador {

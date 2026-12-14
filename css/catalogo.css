@@ -5,7 +5,7 @@
    ========================================================================== */
 
 /* ---------- 1. Encabezado ---------- */
-.catalogo-hero { border-bottom: var(--borde); }
+.catalogo-hero { border-bottom: var(--borde); --anim-color: var(--epic-2); }
 
 /* Etiqueta de la épica "Explorar videojuegos" */
 .catalogo-epica {
@@ -117,9 +117,9 @@
   transform: translateY(-50%);
   color: var(--color-text-muted);
   pointer-events: none;
-  transition: color var(--transition);
+  transition: color var(--transition), transform var(--transition);
 }
-.buscador-campo:focus-within .buscador-icono { color: var(--color-secondary); }
+.buscador-campo:focus-within .buscador-icono { color: var(--color-secondary); transform: translateY(-50%) scale(1.15); }
 
 /* Deja espacio a la izquierda para la lupa */
 .buscador-campo .buscador { padding-left: calc(var(--espacio-4) + 1.1rem + var(--espacio-3)); }
@@ -135,14 +135,16 @@
 .filtro-campo {
   display: flex;
   flex-direction: column;
-  flex: 1 1 190px;
-  max-width: 240px;
+  flex: 1 1 200px;
+  max-width: 260px;
 }
 .filtro-campo label { margin-bottom: var(--espacio-1); color: var(--color-text-muted); }
+/* «Todas las plataformas» y la flecha del selector no caben en menos */
+#catalogo-filtro-plataforma { min-width: 230px; }
 
 /* Opciones legibles en el tema oscuro */
-.filtro-campo select { cursor: pointer; }
-.filtro-campo select:hover { background: var(--color-surface-2); }
+.filtro-campo select { cursor: pointer; padding-inline: var(--espacio-3); }
+.filtro-campo select:hover { background: var(--color-surface-2); border-color: var(--color-secondary); }
 .filtro-campo option { background: var(--color-surface); color: var(--color-text); }
 /* HU-08: opciones que dejarían la lista vacía con los filtros actuales */
 .filtro-campo option:disabled { color: var(--color-text-muted); }
@@ -150,11 +152,11 @@
 /* Filtros activos (usan .chip.activo de base.css) */
 .catalogo-filtros-activos { margin-bottom: var(--espacio-5); }
 .catalogo-filtros-activos .chip { cursor: pointer; }
-.catalogo-filtros-activos .chip:hover { filter: brightness(1.15); }
+.catalogo-filtros-activos .chip:hover { filter: brightness(1.15); transform: translateY(-2px); }
 
 /* En móvil cada control ocupa su propia fila (el buscador, el ancho completo) */
 @media (max-width: 600px) {
   .buscador-campo { flex-basis: 100%; max-width: none; }
-  .filtro-campo { flex: 1 1 140px; max-width: none; }
+  .filtro-campo { max-width: none; }
   .catalogo-herramientas > .btn { flex-basis: 100%; }
 }
