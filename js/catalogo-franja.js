@@ -4,7 +4,8 @@
 //
 // Uso: en catalogo.html, después de js/juegos.js, agregar una sola línea:
 //   <script src="js/catalogo-franja.js" defer></script>
-// No hace falta tocar nada más: este archivo crea la franja y carga su CSS.
+// Sus estilos están en css/catalogo-franja.css, enlazado en el <head> para que la
+// franja no aparezca nunca sin estilos.
 
 (function () {
   "use strict";
@@ -12,14 +13,6 @@
   const principal = document.querySelector("main");
   if (!principal || typeof juegos === "undefined" || !Array.isArray(juegos)) return;
   if (document.getElementById("catalogo-franja")) return;
-
-  // Carga su propia hoja de estilos (css/catalogo-franja.css): así catalogo.html
-  // solo necesita la etiqueta <script> de este archivo.
-  const propio = document.currentScript ? document.currentScript.getAttribute("src") : "js/catalogo-franja.js";
-  const estilos = document.createElement("link");
-  estilos.rel = "stylesheet";
-  estilos.href = propio.replace(/js\/catalogo-franja\.js.*$/, "css/catalogo-franja.css");
-  document.head.appendChild(estilos);
 
   // Crea la franja y la coloca al principio del <main>, encima del encabezado
   const franja = document.createElement("section");
@@ -71,8 +64,9 @@
     propias.concat(propias).forEach(function (juego) {
       const portada = document.createElement("div");
       portada.className = "pp-portada";
-      portada.appendChild(crearImagen("pp-brillo", juego.imagen));
-      portada.appendChild(crearImagen("pp-imagen", juego.imagen));
+      const miniatura = juego.imagen.replace("img/juegos/", "img/juegos/mini/");
+      portada.appendChild(crearImagen("pp-brillo", miniatura));
+      portada.appendChild(crearImagen("pp-imagen", miniatura));
       fila.appendChild(portada);
     });
     inclinado.appendChild(fila);

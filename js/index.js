@@ -102,7 +102,7 @@
     img.loading = "lazy";
     img.decoding = "async";
     img.addEventListener("error", sinImagen);
-    img.src = juego.imagen;
+    img.src = juego.imagen.replace("img/juegos/", "img/juegos/mini/");
     marco.appendChild(img);
     return marco;
   }
@@ -146,7 +146,7 @@
   function precargar(seleccion) {
     const cargas = seleccion.map(function (juego) {
       const img = new Image();
-      img.src = juego.imagen || "";
+      img.src = (juego.imagen || "").replace("img/juegos/", "img/juegos/mini/");
       return img.decode ? img.decode().catch(function () {}) : Promise.resolve();
     });
     return Promise.race([Promise.all(cargas), esperar(ESPERA_IMAGENES)]);
@@ -382,6 +382,7 @@
 
     marco.classList.add("inicio-rejilla-viva");
     marco.appendChild(lienzo);
+    marco.replaceWith(marco); // se reinserta: cambiar de forma no cuenta como salto de la página
     medir();
     actualizar();
 

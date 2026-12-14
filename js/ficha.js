@@ -110,7 +110,8 @@
     const tarjeta = crear("article", "tarjeta similar-tarjeta anim-tarjeta");
 
     const img = crear("img", "tarjeta-imagen");
-    img.src = juego.imagen;
+    // Miniatura de 640 px: la tarjeta nunca se muestra mucho más ancha
+    img.src = juego.imagen.replace("img/juegos/", "img/juegos/mini/");
     img.alt = "Portada de " + juego.nombre;
     img.width = 640;
     img.height = 360;
@@ -183,6 +184,9 @@
     // Portada
     const portada = crear("div", "ficha-portada");
     const img = document.createElement("img");
+    img.width = 1280;
+    img.height = 720;
+    img.fetchPriority = "high"; // es la imagen principal de la página
     img.src = juego.imagen;
     img.alt = "Portada de " + juego.nombre;
     img.addEventListener("error", function () {
