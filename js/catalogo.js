@@ -72,7 +72,8 @@
 
     // Portada 16:9 (la proporción la fija .tarjeta-imagen en base.css)
     const imagen = crear("img", "tarjeta-imagen");
-    imagen.src = juego.imagen;
+    // Miniatura de 640 px: la tarjeta nunca se muestra mucho más ancha
+    imagen.src = juego.imagen.replace("img/juegos/", "img/juegos/mini/");
     imagen.alt = "Portada de " + juego.nombre;
     imagen.width = 640;
     imagen.height = 360;

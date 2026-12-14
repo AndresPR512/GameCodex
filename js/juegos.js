@@ -8,7 +8,7 @@ const juegos = [
     plataformas: ["PC", "Switch", "PlayStation", "Xbox"],
     descripcion: "Construye, explora y sobrevive en un mundo de bloques generado sin límites.",
     valoracion: 4.7,
-    imagen: "img/juegos/minecraft.jpg"
+    imagen: "img/juegos/minecraft.webp"
   },
   {
     id: 2,
@@ -19,7 +19,7 @@ const juegos = [
     plataformas: ["PC", "Switch", "PlayStation", "Xbox"],
     descripcion: "Explora un vasto reino de insectos en ruinas, lleno de secretos y jefes memorables.",
     valoracion: 4.8,
-    imagen: "img/juegos/hollow-knight.jpg"
+    imagen: "img/juegos/hollow-knight.webp"
   },
   {
     id: 3,
@@ -30,7 +30,7 @@ const juegos = [
     plataformas: ["PC","Switch","Switch 2","PlayStation","Xbox"],
     descripcion: "Controla a Hornet en una aventura por el reino de Pharloom, enfrentándote a peligrosos enemigos, explorando escenarios y descubriendo sus secretos.",
     valoracion: 4.9,
-    imagen: "img/juegos/hollow-knight-silksong.jpg"
+    imagen: "img/juegos/hollow-knight-silksong.webp"
   },
   {
     id: 4,
@@ -41,7 +41,7 @@ const juegos = [
     plataformas: ["PC","Switch","PlayStation","Xbox"],
     descripcion: "Hereda una granja, cultiva la tierra, haz amistades en el pueblo y explora las cuevas cercanas.",
     valoracion: 4.9,
-    imagen: "img/juegos/stardew-valley.jpg"
+    imagen: "img/juegos/stardew-valley.webp"
   },
   {
     id: 5,
@@ -52,7 +52,7 @@ const juegos = [
     plataformas: ["PC"],
     descripcion: "Desarrolla tu propia chocolatería en un mundo fantástico, reúne ingredientes, fabrica dulces, conoce personajes y explora lugares misteriosos.",
     valoracion: -1,
-    imagen: "img/juegos/haunted-chocolatier.jpg"
+    imagen: "img/juegos/haunted-chocolatier.webp"
   },
   {
     id: 6,
@@ -63,7 +63,7 @@ const juegos = [
     plataformas: ["PC","Android","iOS","PlayStation","Xbox","Switch"],
     descripcion: "Excava, construye y explora un mundo bidimensional lleno de criaturas, tesoros, materiales y jefes.",
     valoracion: 4.8,
-    imagen: "img/juegos/terraria.jpg"
+    imagen: "img/juegos/terraria.webp"
   },
   {
     id: 7,
@@ -74,7 +74,7 @@ const juegos = [
     plataformas: ["PC","Switch","PlayStation","Xbox"],
     descripcion: "Controla a Cuphead o Mugman en desafiantes combates contra jefes con una estética inspirada en los dibujos animados de los años treinta.",
     valoracion: 4.8,
-    imagen: "img/juegos/cuphead.jpg"
+    imagen: "img/juegos/cuphead.webp"
   },
   {
     id: 8,
@@ -85,7 +85,7 @@ const juegos = [
     plataformas: ["PC","Switch","PlayStation","Xbox","Android","iOS"],
     descripcion: "Construye poderosas combinaciones de cartas inspiradas en el póker, utiliza comodines con habilidades especiales y supera rondas cada vez más exigentes en este juego de estrategia roguelike.",
     valoracion: 4.9,
-    imagen: "img/juegos/balatro.jpg"
+    imagen: "img/juegos/balatro.webp"
   },
   {
     id: 9,
@@ -96,7 +96,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox"],
     descripcion: "Acompaña a la Expedición 33 en su misión para detener a la Pintora, una misteriosa figura que borra a las personas según su edad.",
     valoracion: 4.9,
-    imagen: "img/juegos/clair-obscur-expedition-33.jpg"
+    imagen: "img/juegos/clair-obscur-expedition-33.webp"
   },
   {
     id: 10,
@@ -107,7 +107,7 @@ const juegos = [
     plataformas: ["PC","Android","iOS","Switch","PlayStation","Xbox"],
     descripcion: "Completa tareas en una nave espacial mientras descubres quiénes son los impostores que intentan sabotear la misión.",
     valoracion: 4.5,
-    imagen: "img/juegos/among-us.jpg"
+    imagen: "img/juegos/among-us.webp"
   },
   {
     id: 11,
@@ -118,7 +118,7 @@ const juegos = [
     plataformas: ["PC","Switch","PlayStation","Xbox"],
     descripcion: "Encarna a Zagreus, hijo de Hades, e intenta escapar del inframundo griego enfrentando enemigos y recibiendo bendiciones de los dioses del Olimpo.",
     valoracion: 4.9,
-    imagen: "img/juegos/hades.jpg"
+    imagen: "img/juegos/hades.webp"
   },
   {
     id: 12,
@@ -129,7 +129,7 @@ const juegos = [
     plataformas: ["PC","Switch","Switch 2","PlayStation","Xbox"],
     descripcion: "Acompaña a Melínoe, princesa del inframundo, en una aventura donde utiliza magia y armas legendarias para enfrentarse al titán del tiempo.",
     valoracion: 4.9,
-    imagen: "img/juegos/hades-2.jpg"
+    imagen: "img/juegos/hades-2.webp"
   },
   {
     id: 13,
@@ -140,7 +140,7 @@ const juegos = [
     plataformas: ["PC","Switch","PlayStation","Xbox"],
     descripcion: "Ayuda a Madeline a escalar la montaña Celeste mientras supera difíciles desafíos de plataformas y enfrenta sus propios miedos e inseguridades.",
     valoracion: 4.9,
-    imagen: "img/juegos/celeste.jpg"
+    imagen: "img/juegos/celeste.webp"
   },
   {
     id: 14,
@@ -151,7 +151,7 @@ const juegos = [
     plataformas: ["PC","Switch","PlayStation","Xbox"],
     descripcion: "Explora un mundo subterráneo habitado por monstruos y toma decisiones que determinarán el destino de sus habitantes, incluso sin necesidad de combatir.",
     valoracion: 4.9,
-    imagen: "img/juegos/undertale.jpg"
+    imagen: "img/juegos/undertale.webp"
   },
   {
     id: 15,
@@ -162,7 +162,7 @@ const juegos = [
     plataformas: ["PC","Switch","Switch 2","PlayStation"],
     descripcion: "Acompaña a Kris, Susie y Ralsei en una aventura por misteriosos mundos oscuros, con combates estratégicos, personajes peculiares y una historia publicada por capítulos.",
     valoracion: 4.9,
-    imagen: "img/juegos/deltarune.jpg"
+    imagen: "img/juegos/deltarune.webp"
   },
   {
     id: 16,
@@ -173,7 +173,7 @@ const juegos = [
     plataformas: ["PC","Switch","PlayStation","Xbox"],
     descripcion: "Controla a un caballero equipado con una pala, derrota poderosos enemigos y explora niveles inspirados en los videojuegos clásicos de ocho bits.",
     valoracion: 4.8,
-    imagen: "img/juegos/shovel-knight.jpg"
+    imagen: "img/juegos/shovel-knight.webp"
   },
   {
     id: 17,
@@ -184,7 +184,7 @@ const juegos = [
     plataformas: ["PC","Switch","PlayStation","Xbox"],
     descripcion: "Supera niveles extremadamente difíciles controlando a Meat Boy, esquivando sierras, trampas y obstáculos para rescatar a Bandage Girl.",
     valoracion: 4.8,
-    imagen: "img/juegos/super-meat-boy.jpg"
+    imagen: "img/juegos/super-meat-boy.webp"
   },
   {
     id: 18,
@@ -195,7 +195,7 @@ const juegos = [
     plataformas: ["PC","Switch","PlayStation","Xbox","iOS"],
     descripcion: "Acompaña a Isaac a través de mazmorras generadas aleatoriamente, enfrentando criaturas y descubriendo cientos de objetos y combinaciones de habilidades en esta versión ampliada del juego original.",
     valoracion: 4.9,
-    imagen: "img/juegos/the-binding-of-isaac-rebirth.jpg"
+    imagen: "img/juegos/the-binding-of-isaac-rebirth.webp"
   },
   {
     id: 19,
@@ -206,7 +206,7 @@ const juegos = [
     plataformas: ["PC","Android","iOS","PlayStation","Xbox","Switch"],
     descripcion: "Sobrevive cinco noches trabajando como guardia de seguridad en una pizzería donde los animatrónicos cobran vida durante la noche.",
     valoracion: 4.7,
-    imagen: "img/juegos/five-nights-at-freddys.jpg"
+    imagen: "img/juegos/five-nights-at-freddys.webp"
   },
   {
     id: 20,
@@ -217,7 +217,7 @@ const juegos = [
     plataformas: ["PC","Android","iOS","PlayStation","Xbox","Switch"],
     descripcion: "Sobrevive en una nueva pizzería utilizando cámaras, una máscara de Freddy y otros recursos para evitar los ataques de los animatrónicos.",
     valoracion: 4.7,
-    imagen: "img/juegos/five-nights-at-freddys-2.jpg"
+    imagen: "img/juegos/five-nights-at-freddys-2.webp"
   },
   {
     id: 21,
@@ -228,7 +228,7 @@ const juegos = [
     plataformas: ["PC","Android","iOS","Switch","PlayStation","Xbox"],
     descripcion: "Sobrevive como guardia nocturno en Fazbear's Fright, una atracción de terror inspirada en las antiguas pizzerías, mientras vigilas las cámaras, reparas sistemas y evitas los ataques de Springtrap.",
     valoracion: 4.7,
-    imagen: "img/juegos/five-nights-at-freddys-3.jpg"
+    imagen: "img/juegos/five-nights-at-freddys-3.webp"
   },
   {
     id: 22,
@@ -239,7 +239,7 @@ const juegos = [
     plataformas: ["PC","Android","iOS"],
     descripcion: "Sobrevive a las pesadillas de un niño dentro de su habitación, escuchando atentamente los sonidos que anuncian la llegada de criaturas aterradoras.",
     valoracion: 4.8,
-    imagen: "img/juegos/five-nights-at-freddys-4.jpg"
+    imagen: "img/juegos/five-nights-at-freddys-4.webp"
   },
   {
     id: 23,
@@ -250,7 +250,7 @@ const juegos = [
     plataformas: ["PC","Android","iOS","Switch","PlayStation","Xbox"],
     descripcion: "Trabaja como técnico nocturno en Circus Baby's Entertainment and Rental, realiza tareas de mantenimiento y descubre los misterios de una instalación subterránea habitada por animatrónicos avanzados.",
     valoracion: 4.8,
-    imagen: "img/juegos/five-nights-at-freddys-sister-location.jpg"
+    imagen: "img/juegos/five-nights-at-freddys-sister-location.webp"
   },
   {
     id: 24,
@@ -261,7 +261,7 @@ const juegos = [
     plataformas: ["PC","Android","iOS","Switch","PlayStation","Xbox"],
     descripcion: "Administra tu propia pizzería de Freddy Fazbear, compra atracciones y organiza el restaurante mientras descubres que las tareas nocturnas esconden peligrosos secretos relacionados con los animatrónicos.",
     valoracion: 4.8,
-    imagen: "img/juegos/five-nights-at-freddys-pizzeria-simulator.jpg"
+    imagen: "img/juegos/five-nights-at-freddys-pizzeria-simulator.webp"
   },
   {
     id: 25,
@@ -272,7 +272,7 @@ const juegos = [
     plataformas: ["PC","Android","iOS","Switch","PlayStation","Xbox"],
     descripcion: "Personaliza tu propia noche de terror seleccionando hasta 50 animatrónicos de la saga Five Nights at Freddy's, ajusta sus dificultades y utiliza diferentes sistemas de seguridad para sobrevivir.",
     valoracion: 4.8,
-    imagen: "img/juegos/five-nights-at-freddys-ultimate-custom-night.jpg"
+    imagen: "img/juegos/five-nights-at-freddys-ultimate-custom-night.webp"
   },
   {
     id: 26,
@@ -283,7 +283,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox","Switch"],
     descripcion: "Acompaña a Gregory mientras intenta sobrevivir durante una noche en el enorme Freddy Fazbear's Mega Pizzaplex, explorando sus instalaciones y evitando animatrónicos peligrosos con la ayuda de Glamrock Freddy.",
     valoracion: 4.6,
-    imagen: "img/juegos/five-nights-at-freddys-security-breach.jpg"
+    imagen: "img/juegos/five-nights-at-freddys-security-breach.webp"
   },
   {
     id: 27,
@@ -294,7 +294,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox","Switch"],
     descripcion: "Explora el misterioso taller abandonado de Murray's Costume Manor, descubre los secretos de Edwin Murray y escapa del Mimic, un animatrónico capaz de adoptar diferentes apariencias.",
     valoracion: 4.8,
-    imagen: "img/juegos/five-nights-at-freddys-secret-of-the-mimic.jpg"
+    imagen: "img/juegos/five-nights-at-freddys-secret-of-the-mimic.webp"
   },
   {
     id: 28,
@@ -305,7 +305,7 @@ const juegos = [
     plataformas: ["PC","Android","iOS"],
     descripcion: "Supera niveles de plataformas al ritmo de la música, esquivando obstáculos y trampas con movimientos precisos.",
     valoracion: 4.8,
-    imagen: "img/juegos/geometry-dash.jpg"
+    imagen: "img/juegos/geometry-dash.webp"
   },
   {
     id: 29,
@@ -316,7 +316,7 @@ const juegos = [
     plataformas: ["PC","Switch","PlayStation","Xbox"],
     descripcion: "Recorre el sombrío reino de Cvstodia en una aventura de acción brutal, cargada de fe, penitencia y jefes inolvidables.",
     valoracion: 4.5,
-    imagen: "img/juegos/blasphemous.jpg"
+    imagen: "img/juegos/blasphemous.webp"
   },
   {
     id: 30,
@@ -327,7 +327,7 @@ const juegos = [
     plataformas: ["PC","Switch","PlayStation","Xbox","Android","iOS"],
     descripcion: "Sobrevive a enormes oleadas de enemigos mientras mejoras tus armas, combinas habilidades y desbloqueas personajes en partidas de acción cada vez más intensas.",
     valoracion: 4.8,
-    imagen: "img/juegos/vampire-survivors.jpg"
+    imagen: "img/juegos/vampire-survivors.webp"
   },
   {
     id: 31,
@@ -338,7 +338,7 @@ const juegos = [
     plataformas: ["PC","Switch","PlayStation","Xbox","iOS"],
     descripcion: "Controla a un niño que intenta escapar de una sociedad inquietante, resolviendo acertijos y superando obstáculos en una aventura atmosférica.",
     valoracion: 4.8,
-    imagen: "img/juegos/inside.jpg"
+    imagen: "img/juegos/inside.webp"
   },
   {
     id: 32,
@@ -349,7 +349,7 @@ const juegos = [
     plataformas: ["PC","Switch","PlayStation","Xbox"],
     descripcion: "Participa en un misterioso juego de cartas dentro de una cabaña, resolviendo acertijos y descubriendo secretos que transforman constantemente la experiencia.",
     valoracion: 4.9,
-    imagen: "img/juegos/inscryption.jpg"
+    imagen: "img/juegos/inscryption.webp"
   },
   {
     id: 33,
@@ -360,7 +360,7 @@ const juegos = [
     plataformas: ["PC","Switch","PlayStation","Xbox"],
     descripcion: "Investiga un asesinato como un detective con amnesia en la ciudad de Revachol. Esta edición definitiva incluye doblaje completo, nuevas misiones políticas y contenido adicional que amplía la experiencia narrativa.",
     valoracion: 4.9,
-    imagen: "img/juegos/disco-elysium-the-final-cut.jpg"
+    imagen: "img/juegos/disco-elysium-the-final-cut.webp"
   },
   {
     id: 34,
@@ -371,7 +371,7 @@ const juegos = [
     plataformas: ["PC","Switch","PlayStation","Xbox"],
     descripcion: "Disfruta de Hotline Miami y Hotline Miami 2: Wrong Number en una colección de acción intensa, combates rápidos y estética retro, acompañada de una banda sonora electrónica.",
     valoracion: 4.8,
-    imagen: "img/juegos/hotline-miami-collection.jpg"
+    imagen: "img/juegos/hotline-miami-collection.webp"
   },
   {
     id: 35,
@@ -382,7 +382,7 @@ const juegos = [
     plataformas: ["PC","Switch","PlayStation","Xbox"],
     descripcion: "Investiga la desaparición de la tripulación de un barco mercante utilizando un reloj especial que permite observar los últimos momentos de sus ocupantes.",
     valoracion: 4.9,
-    imagen: "img/juegos/return-of-the-obra-dinn.jpg"
+    imagen: "img/juegos/return-of-the-obra-dinn.webp"
   },
   {
     id: 36,
@@ -393,7 +393,7 @@ const juegos = [
     plataformas: ["PC","Switch","PlayStation","Xbox"],
     descripcion: "Explora una oficina aparentemente abandonada mientras un narrador comenta tus decisiones. Esta edición ampliada incorpora nuevas rutas, situaciones inesperadas, secretos y múltiples finales.",
     valoracion: 4.9,
-    imagen: "img/juegos/the-stanley-parable-ultra-deluxe.jpg"
+    imagen: "img/juegos/the-stanley-parable-ultra-deluxe.webp"
   },
   {
     id: 37,
@@ -404,7 +404,7 @@ const juegos = [
     plataformas: ["PC","Android","iOS"],
     descripcion: "Trabaja como inspector de inmigración en Arstotzka, revisando documentos y tomando decisiones que afectan tanto a los viajeros como a tu familia.",
     valoracion: 4.9,
-    imagen: "img/juegos/papers-please.jpg"
+    imagen: "img/juegos/papers-please.webp"
   },
   {
     id: 38,
@@ -415,7 +415,7 @@ const juegos = [
     plataformas: ["PC","Switch","PlayStation","Xbox"],
     descripcion: "Cuida y cría slimes de colores en un planeta lejano mientras exploras y amplías tu rancho.",
     valoracion: 4.6,
-    imagen: "img/juegos/slime-rancher.jpg"
+    imagen: "img/juegos/slime-rancher.webp"
   },
   {
     id: 39,
@@ -426,7 +426,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox"],
     descripcion: "Acompaña a Beatrix LeBeau en una aventura por Rainbow Island, donde descubrirás nuevos slimes, recursos y secretos.",
     valoracion: 4.7,
-    imagen: "img/juegos/slime-rancher-2.jpg"
+    imagen: "img/juegos/slime-rancher-2.webp"
   },
   {
     id: 40,
@@ -437,7 +437,7 @@ const juegos = [
     plataformas: ["PC","Switch","PlayStation","Xbox"],
     descripcion: "Acompaña a Cody y May en una aventura cooperativa donde dos jugadores deben trabajar juntos para superar desafíos y acertijos.",
     valoracion: 4.9,
-    imagen: "img/juegos/it-takes-two.jpg"
+    imagen: "img/juegos/it-takes-two.webp"
   },
   {
     id: 41,
@@ -448,7 +448,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox","Switch 2"],
     descripcion: "Acompaña a Mio y Zoe en una aventura cooperativa que alterna entre mundos de ciencia ficción y fantasía, utilizando habilidades diferentes para superar desafíos.",
     valoracion: 4.9,
-    imagen: "img/juegos/split-fiction.jpg"
+    imagen: "img/juegos/split-fiction.webp"
   },
   {
     id: 42,
@@ -459,7 +459,7 @@ const juegos = [
     plataformas: ["PC"],
     descripcion: "Escala una montaña generada de forma procedural junto a tus amigos. Administra tu resistencia, encuentra suministros y supera obstáculos para llegar a la cima.",
     valoracion: 4.8,
-    imagen: "img/juegos/peak.jpg"
+    imagen: "img/juegos/peak.webp"
   },
   {
     id: 43,
@@ -470,7 +470,7 @@ const juegos = [
     plataformas: ["PC"],
     descripcion: "Forma un equipo de hasta seis jugadores para explorar lugares abandonados, recolectar objetos valiosos y escapar de criaturas peligrosas mientras cumples misiones de extracción.",
     valoracion: 4.8,
-    imagen: "img/juegos/repo.jpg"
+    imagen: "img/juegos/repo.webp"
   },
   {
     id: 44,
@@ -481,7 +481,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox","Switch"],
     descripcion: "Compite contra decenas de jugadores en carreras de obstáculos y desafíos hasta convertirte en el último superviviente.",
     valoracion: 4.6,
-    imagen: "img/juegos/fall-guys.jpg"
+    imagen: "img/juegos/fall-guys.webp"
   },
   {
     id: 45,
@@ -492,7 +492,7 @@ const juegos = [
     plataformas: ["PC","Switch","PlayStation","Xbox"],
     descripcion: "Coloca torres de monos y combina mejoras para detener oleadas de globos cada vez más resistentes.",
     valoracion: 4.5,
-    imagen: "img/juegos/bloons-td-6.jpg"
+    imagen: "img/juegos/bloons-td-6.webp"
   },
   {
     id: 46,
@@ -503,7 +503,7 @@ const juegos = [
     plataformas: ["Nintendo 64","Switch"],
     descripcion: "Acompaña a Mario por los cuadros del castillo de Peach para reunir estrellas y detener a Bowser.",
     valoracion: 4.8,
-    imagen: "img/juegos/super-mario-64.jpg"
+    imagen: "img/juegos/super-mario-64.webp"
   },
   {
     id: 47,
@@ -514,7 +514,7 @@ const juegos = [
     plataformas: ["GameCube","Switch"],
     descripcion: "Acompaña a Mario en Isla Delfino, usa el dispositivo acuático F.L.U.D.D. para limpiar la contaminación, recuperar los Soles y descubrir quién está detrás de los problemas de la isla.",
     valoracion: 4.7,
-    imagen: "img/juegos/super-mario-sunshine.jpg"
+    imagen: "img/juegos/super-mario-sunshine.webp"
   },
   {
     id: 48,
@@ -525,7 +525,7 @@ const juegos = [
     plataformas: ["Wii","Switch","Switch 2"],
     descripcion: "Viaja con Mario por galaxias y pequeños planetas con gravedad propia, reúne Superestrellas y recibe la ayuda de Rosalina para rescatar a Peach.",
     valoracion: 4.9,
-    imagen: "img/juegos/super-mario-galaxy.jpg"
+    imagen: "img/juegos/super-mario-galaxy.webp"
   },
   {
     id: 49,
@@ -536,7 +536,7 @@ const juegos = [
     plataformas: ["Wii","Switch","Switch 2"],
     descripcion: "Explora nuevas galaxias junto a Yoshi, utiliza diferentes transformaciones y supera desafíos de gravedad mientras recuperas estrellas y enfrentas a Bowser.",
     valoracion: 4.9,
-    imagen: "img/juegos/super-mario-galaxy-2.jpg"
+    imagen: "img/juegos/super-mario-galaxy-2.webp"
   },
   {
     id: 50,
@@ -547,7 +547,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Recorre reinos llenos de desafíos junto a Cappy y utiliza sus capturas para descubrir nuevas habilidades.",
     valoracion: 4.9,
-    imagen: "img/juegos/super-mario-odyssey.jpg"
+    imagen: "img/juegos/super-mario-odyssey.webp"
   },
   {
     id: 51,
@@ -558,7 +558,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Disfruta de la aventura multijugador de Super Mario 3D World y explora el Lago Felino con Bowser Jr. para detener a un gigantesco Bowser furioso.",
     valoracion: 4.9,
-    imagen: "img/juegos/super-mario-3d-world-bowsers-fury.jpg"
+    imagen: "img/juegos/super-mario-3d-world-bowsers-fury.webp"
   },
   {
     id: 52,
@@ -569,7 +569,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Descubre transformaciones sorprendentes y niveles que cambian al recoger Flores Maravilla.",
     valoracion: 4.8,
-    imagen: "img/juegos/super-mario-bros-wonder.jpg"
+    imagen: "img/juegos/super-mario-bros-wonder.webp"
   },
   {
     id: 53,
@@ -580,7 +580,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Diseña y comparte niveles de Super Mario o supera las creaciones de otros jugadores.",
     valoracion: 4.7,
-    imagen: "img/juegos/super-mario-maker-2.jpg"
+    imagen: "img/juegos/super-mario-maker-2.webp"
   },
   {
     id: 54,
@@ -591,7 +591,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Compite con Mario y sus amigos en circuitos llenos de objetos, derrapes y carreras trepidantes.",
     valoracion: 4.9,
-    imagen: "img/juegos/mario-kart-8-deluxe.jpg"
+    imagen: "img/juegos/mario-kart-8-deluxe.webp"
   },
   {
     id: 55,
@@ -602,7 +602,7 @@ const juegos = [
     plataformas: ["Switch 2"],
     descripcion: "Compite en carreras conectadas por grandes recorridos y explora un mundo interconectado al volante.",
     valoracion: 4.8,
-    imagen: "img/juegos/mario-kart-world.jpg"
+    imagen: "img/juegos/mario-kart-world.webp"
   },
   {
     id: 56,
@@ -613,7 +613,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Reúnete con amigos para competir en tableros y decenas de minijuegos protagonizados por Mario y compañía.",
     valoracion: 4.6,
-    imagen: "img/juegos/super-mario-party-jamboree.jpg"
+    imagen: "img/juegos/super-mario-party-jamboree.webp"
   },
   {
     id: 57,
@@ -624,7 +624,7 @@ const juegos = [
     plataformas: ["Wii U","Nintendo 3DS","Switch"],
     descripcion: "Guía al Capitán Toad a través de pequeños escenarios tridimensionales para conseguir estrellas y tesoros mientras resuelves acertijos.",
     valoracion: 4.7,
-    imagen: "img/juegos/captain-toad-treasure-tracker.jpg"
+    imagen: "img/juegos/captain-toad-treasure-tracker.webp"
   },
   {
     id: 58,
@@ -635,7 +635,7 @@ const juegos = [
     plataformas: ["GameCube","Nintendo 3DS"],
     descripcion: "Explora una mansión embrujada con Luigi, utiliza la aspiradora Poltergust 3000 para atrapar fantasmas y rescata a Mario en su primera aventura como protagonista.",
     valoracion: 4.7,
-    imagen: "img/juegos/luigis-mansion.jpg"
+    imagen: "img/juegos/luigis-mansion.webp"
   },
   {
     id: 59,
@@ -646,7 +646,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Ayuda a Luigi a recorrer varias mansiones encantadas, capturar fantasmas con la Succionaentes y recuperar los fragmentos de la Luna Oscura en esta remasterización HD.",
     valoracion: 4.7,
-    imagen: "img/juegos/luigis-mansion-2-hd.jpg"
+    imagen: "img/juegos/luigis-mansion-2-hd.webp"
   },
   {
     id: 60,
@@ -657,7 +657,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Investiga un hotel embrujado piso por piso con Luigi y Gomiluigi, resuelve acertijos y captura fantasmas para rescatar a sus amigos.",
     valoracion: 4.9,
-    imagen: "img/juegos/luigis-mansion-3.jpg"
+    imagen: "img/juegos/luigis-mansion-3.webp"
   },
   {
     id: 61,
@@ -668,7 +668,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Ayuda a Mario y Olivia a liberar el Reino Champiñón de las cintas del rey Olly, resolver acertijos y superar batallas con anillos giratorios.",
     valoracion: 4.7,
-    imagen: "img/juegos/paper-mario-the-origami-king.jpg"
+    imagen: "img/juegos/paper-mario-the-origami-king.webp"
   },
   {
     id: 62,
@@ -679,7 +679,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Acompaña a Mario y sus aliados en una aventura de papel por Villa Viciosa para reunir las Gemas Estelares y descubrir el misterio de la Puerta Milenaria en su nueva versión para Switch.",
     valoracion: 4.9,
-    imagen: "img/juegos/paper-mario-the-thousand-year-door.jpg"
+    imagen: "img/juegos/paper-mario-the-thousand-year-door.webp"
   },
   {
     id: 63,
@@ -690,7 +690,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Viaja con Mario y Luigi por las islas de Concordia a bordo de la isla Navegante, combina ataques de los hermanos y restablece las conexiones del archipiélago.",
     valoracion: 4.7,
-    imagen: "img/juegos/mario-&-luigi-brothership.jpg"
+    imagen: "img/juegos/mario-&-luigi-brothership.webp"
   },
   {
     id: 64,
@@ -701,7 +701,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Recorre junglas, cuevas y templos con Donkey Kong y Diddy Kong para recuperar sus plátanos robados, con gráficos HD y niveles adicionales.",
     valoracion: 4.7,
-    imagen: "img/juegos/donkey-kong-country-returns-hd.jpg"
+    imagen: "img/juegos/donkey-kong-country-returns-hd.webp"
   },
   {
     id: 65,
@@ -712,7 +712,7 @@ const juegos = [
     plataformas: ["Wii U","Switch"],
     descripcion: "Recupera la isla de Donkey Kong de los invasores vikingos con la ayuda de Diddy, Dixie y Cranky a través de niveles llenos de obstáculos y secretos.",
     valoracion: 4.9,
-    imagen: "img/juegos/donkey-kong-country-tropical-freeze.jpg"
+    imagen: "img/juegos/donkey-kong-country-tropical-freeze.webp"
   },
   {
     id: 66,
@@ -723,7 +723,7 @@ const juegos = [
     plataformas: ["Switch 2"],
     descripcion: "Explora un mundo subterráneo destructible con Donkey Kong y Pauline, rompe el terreno, reúne gemas y transforma tus habilidades para superar obstáculos.",
     valoracion: 4.9,
-    imagen: "img/juegos/donkey-kong-bananza.jpg"
+    imagen: "img/juegos/donkey-kong-bananza.webp"
   },
   {
     id: 67,
@@ -734,7 +734,7 @@ const juegos = [
     plataformas: ["Nintendo 64","GameCube","Nintendo 3DS","Switch"],
     descripcion: "Acompaña a Link a través del tiempo en Hyrule, resuelve templos, aprende melodías con la ocarina y enfrenta a Ganondorf en el clásico de Nintendo 64.",
     valoracion: 4.9,
-    imagen: "img/juegos/the-legend-of-zelda-ocarina-of-time.jpg"
+    imagen: "img/juegos/the-legend-of-zelda-ocarina-of-time.webp"
   },
   {
     id: 68,
@@ -745,7 +745,7 @@ const juegos = [
     plataformas: ["Nintendo 64","GameCube","Nintendo 3DS","Switch"],
     descripcion: "Vive un ciclo de tres días en Términa, usa máscaras con poderes especiales y evita que la Luna caiga sobre el mundo.",
     valoracion: 4.9,
-    imagen: "img/juegos/the-legend-of-zelda-majoras-mask.jpg"
+    imagen: "img/juegos/the-legend-of-zelda-majoras-mask.webp"
   },
   {
     id: 69,
@@ -756,7 +756,7 @@ const juegos = [
     plataformas: ["GameCube","Wii U"],
     descripcion: "Navega por el Gran Mar con Link, explora islas y resuelve templos para salvar a su hermana.",
     valoracion: 4.8,
-    imagen: "img/juegos/the-legend-of-zelda-wind-waker.jpg"
+    imagen: "img/juegos/the-legend-of-zelda-wind-waker.webp"
   },
   {
     id: 70,
@@ -767,7 +767,7 @@ const juegos = [
     plataformas: ["GameCube","Wii","Wii U"],
     descripcion: "Ayuda a Link a liberar Hyrule del reino del crepúsculo y alterna entre su forma humana y la de lobo.",
     valoracion: 4.9,
-    imagen: "img/juegos/the-legend-of-zelda-twilight-princess.jpg"
+    imagen: "img/juegos/the-legend-of-zelda-twilight-princess.webp"
   },
   {
     id: 71,
@@ -778,7 +778,7 @@ const juegos = [
     plataformas: ["Wii","Switch"],
     descripcion: "Explora los cielos y la superficie en la historia de Link y Zelda que narra el origen de la Espada Maestra.",
     valoracion: 4.6,
-    imagen: "img/juegos/the-legend-of-zelda-skyward-sword.jpg"
+    imagen: "img/juegos/the-legend-of-zelda-skyward-sword.webp"
   },
   {
     id: 72,
@@ -789,7 +789,7 @@ const juegos = [
     plataformas: ["Wii U","Switch","Switch 2"],
     descripcion: "Explora libremente un Hyrule inmenso, supera santuarios y recupera tus recuerdos para enfrentar a Ganon.",
     valoracion: 4.9,
-    imagen: "img/juegos/the-legend-of-zelda-breath-of-the-wild.jpg"
+    imagen: "img/juegos/the-legend-of-zelda-breath-of-the-wild.webp"
   },
   {
     id: 73,
@@ -800,7 +800,7 @@ const juegos = [
     plataformas: ["Switch","Switch 2"],
     descripcion: "Surca el cielo y explora Hyrule y sus profundidades mientras construyes vehículos y resuelves nuevos enigmas.",
     valoracion: 4.9,
-    imagen: "img/juegos/the-legend-of-zelda-tears-of-the-kingdom.jpg"
+    imagen: "img/juegos/the-legend-of-zelda-tears-of-the-kingdom.webp"
   },
   {
     id: 74,
@@ -811,7 +811,7 @@ const juegos = [
     plataformas: ["Switch 2"],
     descripcion: "Revive la aventura de Link en Hyrule en una nueva versión de Ocarina of Time creada para Nintendo Switch 2.",
     valoracion: 4.9,
-    imagen: "img/juegos/the-legend-of-zelda-ocarina-of-time-2026.jpg"
+    imagen: "img/juegos/the-legend-of-zelda-ocarina-of-time-2026.webp"
   },
   {
     id: 75,
@@ -822,7 +822,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Recorre la región de Galar, captura y entrena Pokémon, desafía gimnasios en grandes estadios y descubre el fenómeno Dinamax para convertirte en campeón.",
     valoracion: 4.6,
-    imagen: "img/juegos/pokemon-sword-shield.jpg"
+    imagen: "img/juegos/pokemon-sword-shield.webp"
   },
   {
     id: 76,
@@ -833,7 +833,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Explora libremente la región de Paldea, participa en distintas historias, conoce Pokémon con teracristalización y descubre los secretos del Área Cero.",
     valoracion: 4.6,
-    imagen: "img/juegos/pokemon-scarlet-violet.jpg"
+    imagen: "img/juegos/pokemon-scarlet-violet.webp"
   },
   {
     id: 77,
@@ -844,7 +844,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Explora la antigua región de Hisui, investiga Pokémon en su hábitat, completa la primera Pokédex de la región y desentraña los misterios del Monte Corona.",
     valoracion: 4.9,
-    imagen: "img/juegos/pokemon-legends-arceus.jpg"
+    imagen: "img/juegos/pokemon-legends-arceus.webp"
   },
   {
     id: 78,
@@ -855,7 +855,7 @@ const juegos = [
     plataformas: ["Switch","Switch 2"],
     descripcion: "Explora Ciudad Luminalia durante su transformación urbana, descubre las batallas Pokémon en tiempo real y participa en combates con megaevoluciones.",
     valoracion: 4.8,
-    imagen: "img/juegos/pokemon-legends-z-a.jpg"
+    imagen: "img/juegos/pokemon-legends-z-a.webp"
   },
   {
     id: 79,
@@ -866,7 +866,7 @@ const juegos = [
     plataformas: ["Switch 2"],
     descripcion: "Controla a un Ditto con apariencia humana, construye hábitats, cultiva recursos y transforma el entorno para crear un hogar acogedor junto a diversos Pokémon.",
     valoracion: 4.8,
-    imagen: "img/juegos/pokemon-pokopia.jpg"
+    imagen: "img/juegos/pokemon-pokopia.webp"
   },
   {
     id: 80,
@@ -877,7 +877,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Explora el planeta Tallon IV como Samus Aran, investiga los experimentos de los Piratas Espaciales, descubre nuevas habilidades y enfrenta criaturas peligrosas en esta versión remasterizada del clásico Metroid Prime.",
     valoracion: 4.9,
-    imagen: "img/juegos/metroid-prime-remastered.jpg"
+    imagen: "img/juegos/metroid-prime-remastered.webp"
   },
   {
     id: 81,
@@ -888,7 +888,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Investiga el planeta ZDR con Samus Aran y escapa de los implacables robots E.M.M.I.",
     valoracion: 4.7,
-    imagen: "img/juegos/metroid-dread.jpg"
+    imagen: "img/juegos/metroid-dread.webp"
   },
   {
     id: 82,
@@ -899,7 +899,7 @@ const juegos = [
     plataformas: ["Switch 2"],
     descripcion: "La siguiente aventura 2D de Samus Aran promete nuevos desafíos y exploración en Nintendo Switch 2.",
     valoracion: 0,
-    imagen: "img/juegos/metroid-ravenous.jpg"
+    imagen: "img/juegos/metroid-ravenous.webp"
   },
   {
     id: 83,
@@ -910,7 +910,7 @@ const juegos = [
     plataformas: ["Switch 2"],
     descripcion: "Pilota el Arwing de Fox McCloud y combate por el sistema Lylat junto al equipo Star Fox en una reinterpretación cinematográfica de la aventura de Star Fox 64.",
     valoracion: 4.7,
-    imagen: "img/juegos/star-fox.jpg"
+    imagen: "img/juegos/star-fox.webp"
   },
   {
     id: 84,
@@ -921,7 +921,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Enfrenta a un enorme elenco de personajes de videojuegos en combates y escenarios repletos de sorpresas.",
     valoracion: 4.9,
-    imagen: "img/juegos/super-smash-bros-ultimate.jpg"
+    imagen: "img/juegos/super-smash-bros-ultimate.webp"
   },
   {
     id: 85,
@@ -932,7 +932,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Dirige a una de las tres casas de la Academia de Oficiales y decide el destino de Fódlan en batallas tácticas.",
     valoracion: 4.8,
-    imagen: "img/juegos/fire-emblem-three-houses.jpg"
+    imagen: "img/juegos/fire-emblem-three-houses.webp"
   },
   {
     id: 86,
@@ -943,7 +943,7 @@ const juegos = [
     plataformas: ["Switch 2"],
     descripcion: "Lidera a cuatro héroes en una aventura táctica donde las decisiones y los combates pueden cambiar el pasado.",
     valoracion: 4.7,
-    imagen: "img/juegos/fire-emblem-fortunes-weave.jpg"
+    imagen: "img/juegos/fire-emblem-fortunes-weave.webp"
   },
   {
     id: 87,
@@ -954,7 +954,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Viaja con Shulk y sus compañeros por los titanes Bionis y Mechonis en una epopeya de ciencia ficción.",
     valoracion: 4.9,
-    imagen: "img/juegos/xenoblade-chronicles-definitive-edition.jpg"
+    imagen: "img/juegos/xenoblade-chronicles-definitive-edition.webp"
   },
   {
     id: 88,
@@ -965,7 +965,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Acompaña a Rex y Pyra en la búsqueda de Elysium entre titanes y océanos de nubes.",
     valoracion: 4.8,
-    imagen: "img/juegos/xenoblade-chronicles-2.jpg"
+    imagen: "img/juegos/xenoblade-chronicles-2.webp"
   },
   {
     id: 89,
@@ -976,7 +976,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Sigue a Noah, Mio y sus aliados en una historia sobre el conflicto entre Keves y Agnus.",
     valoracion: 4.9,
-    imagen: "img/juegos/xenoblade-chronicles-3.jpg"
+    imagen: "img/juegos/xenoblade-chronicles-3.webp"
   },
   {
     id: 90,
@@ -987,7 +987,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Explora el planeta Mira, personaliza tu personaje y participa en combates con enormes robots Skell.",
     valoracion: 4.7,
-    imagen: "img/juegos/xenoblade-chronicles-x-definitive-edition.jpg"
+    imagen: "img/juegos/xenoblade-chronicles-x-definitive-edition.webp"
   },
   {
     id: 91,
@@ -998,7 +998,7 @@ const juegos = [
     plataformas: ["Switch 2"],
     descripcion: "Nueva entrega anunciada de la serie Xenoblade, prevista para Nintendo Switch 2 en 2027.",
     valoracion: 0,
-    imagen: "img/juegos/xenoblade-genesis.jpg"
+    imagen: "img/juegos/xenoblade-genesis.webp"
   },
   {
     id: 92,
@@ -1009,7 +1009,7 @@ const juegos = [
     plataformas: ["Wii U"],
     descripcion: "Enfréntate en guerras territoriales con los inkling, cubre escenarios con tinta de tu equipo y alterna entre forma humana y de calamar.",
     valoracion: 4.7,
-    imagen: "img/juegos/splatoon.jpg"
+    imagen: "img/juegos/splatoon.webp"
   },
   {
     id: 93,
@@ -1020,7 +1020,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Participa en batallas territoriales, domina nuevas armas, colabora en Salmon Run y rescata a los grandes ídolos en el modo historia.",
     valoracion: 4.8,
-    imagen: "img/juegos/splatoon-2.jpg"
+    imagen: "img/juegos/splatoon-2.webp"
   },
   {
     id: 94,
@@ -1031,7 +1031,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Participa en combates de tinta en Tintelia, utiliza nuevas armas y movimientos y explora una campaña contra los octarianos en Alterna.",
     valoracion: 4.8,
-    imagen: "img/juegos/splatoon-3.jpg"
+    imagen: "img/juegos/splatoon-3.webp"
   },
   {
     id: 95,
@@ -1042,7 +1042,7 @@ const juegos = [
     plataformas: ["Switch 2"],
     descripcion: "Embárcate en una aventura centrada en un jugador por las islas Espiral, usa artilugios y armas de tinta, enfrenta hordas de enemigos y busca tesoros.",
     valoracion: 4.7,
-    imagen: "img/juegos/splatoon-raiders.jpg"
+    imagen: "img/juegos/splatoon-raiders.webp"
   },
   {
     id: 96,
@@ -1053,7 +1053,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Disfruta de las dos primeras aventuras de Olimar, organiza pequeños Pikmin para transportar objetos, combatir criaturas y superar obstáculos mientras exploras planetas desconocidos.",
     valoracion: 4.8,
-    imagen: "img/juegos/pikmin_1_2.jpg"
+    imagen: "img/juegos/pikmin_1_2.webp"
   },
   {
     id: 97,
@@ -1064,7 +1064,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Dirige a tres exploradores y a grupos de Pikmin con distintas habilidades para recolectar alimentos, luchar contra criaturas y completar misiones cooperativas.",
     valoracion: 4.8,
-    imagen: "img/juegos/pikmin_3_deluxe.jpg"
+    imagen: "img/juegos/pikmin_3_deluxe.webp"
   },
   {
     id: 98,
@@ -1075,7 +1075,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Personaliza a un miembro del Cuerpo de Rescate, lidera Pikmin y trabaja con el perro Ochin para encontrar náufragos y explorar nuevas zonas.",
     valoracion: 4.9,
-    imagen: "img/juegos/pikmin_4.jpg"
+    imagen: "img/juegos/pikmin_4.webp"
   },
   {
     id: 99,
@@ -1086,7 +1086,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Explora un mundo tridimensional abandonado con Kirby, rescata a los Waddle Dees y utiliza habilidades de copia y la transformación transmórfica.",
     valoracion: 4.9,
-    imagen: "img/juegos/kirby-and-the-forgotten-land.jpg"
+    imagen: "img/juegos/kirby-and-the-forgotten-land.webp"
   },
   {
     id: 100,
@@ -1097,7 +1097,7 @@ const juegos = [
     plataformas: ["Switch 2"],
     descripcion: "Acompaña a Kirby y a su nueva aliada Thelecia en una aventura de mundo abierto más allá de una misteriosa muralla que rodea Dream Land.",
     valoracion: -1,
-    imagen: "img/juegos/kirby-and-the-world-beyond.jpg"
+    imagen: "img/juegos/kirby-and-the-world-beyond.webp"
   },
   {
     id: 101,
@@ -1108,7 +1108,7 @@ const juegos = [
     plataformas: ["Switch","Switch 2"],
     descripcion: "Transforma una isla desierta en tu propio hogar y convive con vecinos animales a tu ritmo.",
     valoracion: 4.8,
-    imagen: "img/juegos/animal-crossing-new-horizons.jpg"
+    imagen: "img/juegos/animal-crossing-new-horizons.webp"
   },
   {
     id: 102,
@@ -1119,7 +1119,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Crea personajes Mii y observa sus amistades, romances y situaciones inesperadas en una isla llena de vida.",
     valoracion: 4.6,
-    imagen: "img/juegos/tomodachi-life-living-the-dream.jpg"
+    imagen: "img/juegos/tomodachi-life-living-the-dream.webp"
   },
   {
     id: 103,
@@ -1130,7 +1130,7 @@ const juegos = [
     plataformas: ["PlayStation","Xbox","PC"],
     descripcion: "Viaja al Nuevo Mundo como cazador, rastrea monstruos gigantes en ecosistemas vivos y recolecta materiales para mejorar equipo y armas.",
     valoracion: 4.9,
-    imagen: "img/juegos/monster-hunter-world.jpg"
+    imagen: "img/juegos/monster-hunter-world.webp"
   },
   {
     id: 104,
@@ -1141,7 +1141,7 @@ const juegos = [
     plataformas: ["Switch","PC","PlayStation","Xbox"],
     descripcion: "Caza monstruos alrededor de la aldea Kamura, desplázate con cordópteros y lucha en equipo para fabricar nuevas armas y armaduras.",
     valoracion: 4.8,
-    imagen: "img/juegos/monster-hunter-rise.jpg"
+    imagen: "img/juegos/monster-hunter-rise.webp"
   },
   {
     id: 105,
@@ -1152,7 +1152,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox","Switch 2"],
     descripcion: "Explora las Tierras Prohibidas, sigue el rastro de criaturas en ecosistemas cambiantes y participa en cacerías con armas, monturas y aliados.",
     valoracion: 4.8,
-    imagen: "img/juegos/monster-hunter-wilds.jpg"
+    imagen: "img/juegos/monster-hunter-wilds.webp"
   },
   {
     id: 106,
@@ -1163,7 +1163,7 @@ const juegos = [
     plataformas: ["PlayStation","Xbox","PC","Wii U","Switch"],
     descripcion: "Controla a la bruja de Umbra Bayonetta, combina ataques espectaculares y poderes mágicos para luchar contra ángeles mientras recupera sus recuerdos.",
     valoracion: 4.8,
-    imagen: "img/juegos/bayonetta.jpg"
+    imagen: "img/juegos/bayonetta.webp"
   },
   {
     id: 107,
@@ -1174,7 +1174,7 @@ const juegos = [
     plataformas: ["Wii U","Switch"],
     descripcion: "Acompaña a Bayonetta en un viaje al infierno para rescatar a Jeanne y enfrenta enemigos sobrenaturales con nuevas armas y combos.",
     valoracion: 4.9,
-    imagen: "img/juegos/bayonetta-2.jpg"
+    imagen: "img/juegos/bayonetta-2.webp"
   },
   {
     id: 108,
@@ -1185,7 +1185,7 @@ const juegos = [
     plataformas: ["Switch"],
     descripcion: "Combate amenazas que ponen en peligro diferentes universos junto a Bayonetta, usa invocaciones demoníacas y descubre nuevas versiones de la bruja.",
     valoracion: 4.8,
-    imagen: "img/juegos/bayonetta-3.jpg"
+    imagen: "img/juegos/bayonetta-3.webp"
   },
   {
     id: 109,
@@ -1196,7 +1196,7 @@ const juegos = [
     plataformas: ["PlayStation","Xbox","PC","Switch"],
     descripcion: "Acompaña a Sora, Donald y Goofy por mundos de Disney, combate a los sincorazón y usa la Llave Espada para buscar a sus amigos.",
     valoracion: 4.9,
-    imagen: "img/juegos/kingdom-hearts.jpg"
+    imagen: "img/juegos/kingdom-hearts.webp"
   },
   {
     id: 110,
@@ -1207,7 +1207,7 @@ const juegos = [
     plataformas: ["PlayStation","Xbox","PC","Switch"],
     descripcion: "Continúa la aventura de Sora, Donald y Goofy por mundos de Disney mientras enfrentas a la Organización XIII y descubres el poder de la Llave Espada.",
     valoracion: 4.9,
-    imagen: "img/juegos/kingdom-hearts-2.jpg"
+    imagen: "img/juegos/kingdom-hearts-2.webp"
   },
   {
     id: 111,
@@ -1218,7 +1218,7 @@ const juegos = [
     plataformas: ["PlayStation","Xbox","PC","Switch"],
     descripcion: "Viaja con Sora, Donald y Goofy por nuevos mundos de Disney y Pixar para enfrentar al maestro Xehanort y cerrar la saga del Buscador de la Oscuridad.",
     valoracion: 4.8,
-    imagen: "img/juegos/kingdom-hearts-3.jpg"
+    imagen: "img/juegos/kingdom-hearts-3.webp"
   },
   {
     id: 112,
@@ -1229,7 +1229,7 @@ const juegos = [
     plataformas: ["PlayStation","Xbox","PC","Switch"],
     descripcion: "Revive seis experiencias de la saga Kingdom Hearts en una colección remasterizada que reúne entregas principales, precuelas y escenas cinematográficas.",
     valoracion: 4.9,
-    imagen: "img/juegos/kingdom-hearts-hd-1.5+2.5-remix.jpg"
+    imagen: "img/juegos/kingdom-hearts-hd-1.5+2.5-remix.webp"
   },
   {
     id: 113,
@@ -1240,7 +1240,7 @@ const juegos = [
     plataformas: ["PSP","PlayStation","Xbox","PC","Switch"],
     descripcion: "Conoce las historias entrelazadas de Terra, Aqua y Ventus antes de los acontecimientos del primer Kingdom Hearts, con estilos de combate diferentes.",
     valoracion: 4.8,
-    imagen: "img/juegos/kingdom-hearts-birth-by-sleep.jpg"
+    imagen: "img/juegos/kingdom-hearts-birth-by-sleep.webp"
   },
   {
     id: 114,
@@ -1251,7 +1251,7 @@ const juegos = [
     plataformas: ["Nintendo 3DS","PlayStation","Xbox","PC","Switch"],
     descripcion: "Acompaña a Sora y Riku durante su examen de Maestría de la Llave Espada, explora mundos dormidos y combate junto a los Atrapasueños.",
     valoracion: 4.7,
-    imagen: "img/juegos/kingdom-hearts-dream-drop-distance.jpg"
+    imagen: "img/juegos/kingdom-hearts-dream-drop-distance.webp"
   },
   {
     id: 115,
@@ -1262,7 +1262,7 @@ const juegos = [
     plataformas: ["PlayStation"],
     descripcion: "Acompaña a Kratos en su enfrentamiento final contra los dioses del Olimpo en combates espectaculares.",
     valoracion: 4.7,
-    imagen: "img/juegos/god-of-war-3.jpg"
+    imagen: "img/juegos/god-of-war-3.webp"
   },
   {
     id: 116,
@@ -1273,7 +1273,7 @@ const juegos = [
     plataformas: ["PlayStation","PC"],
     descripcion: "Viaja con Kratos y Atreus por los reinos nórdicos mientras afrontan criaturas y secretos del pasado.",
     valoracion: 4.9,
-    imagen: "img/juegos/god-of-war-4.jpg"
+    imagen: "img/juegos/god-of-war-4.webp"
   },
   {
     id: 117,
@@ -1284,7 +1284,7 @@ const juegos = [
     plataformas: ["PlayStation","PC"],
     descripcion: "Kratos y Atreus enfrentan las consecuencias de sus decisiones durante el inminente Ragnarök.",
     valoracion: 4.9,
-    imagen: "img/juegos/god-of-war-ragnarok.jpg"
+    imagen: "img/juegos/god-of-war-ragnarok.webp"
   },
   {
     id: 118,
@@ -1295,7 +1295,7 @@ const juegos = [
     plataformas: ["PlayStation"],
     descripcion: "Descubre una nueva historia del universo de God of War centrada en Laufey, también conocida como Faye.",
     valoracion: 0,
-    imagen: "img/juegos/god-of-war-laufey.jpg"
+    imagen: "img/juegos/god-of-war-laufey.webp"
   },
   {
     id: 119,
@@ -1306,7 +1306,7 @@ const juegos = [
     plataformas: ["PlayStation","PC"],
     descripcion: "Acompaña a Joel y Ellie en un viaje peligroso por un mundo devastado por una pandemia.",
     valoracion: 4.9,
-    imagen: "img/juegos/the-last-of-us-part-i.jpg"
+    imagen: "img/juegos/the-last-of-us-part-i.webp"
   },
   {
     id: 120,
@@ -1317,7 +1317,7 @@ const juegos = [
     plataformas: ["PlayStation","PC"],
     descripcion: "Sigue las historias entrelazadas de Ellie y Abby en una aventura marcada por la violencia y sus consecuencias.",
     valoracion: 4.8,
-    imagen: "img/juegos/the-last-of-us-part-ii.jpg"
+    imagen: "img/juegos/the-last-of-us-part-ii.webp"
   },
   {
     id: 121,
@@ -1328,7 +1328,7 @@ const juegos = [
     plataformas: ["PlayStation"],
     descripcion: "Rescata a la tripulación de Astro en niveles creativos llenos de secretos, gadgets y homenajes a PlayStation.",
     valoracion: 4.9,
-    imagen: "img/juegos/astrobot.jpg"
+    imagen: "img/juegos/astrobot.webp"
   },
   {
     id: 122,
@@ -1339,7 +1339,7 @@ const juegos = [
     plataformas: ["PlayStation","PC"],
     descripcion: "Balancea por Nueva York como Peter Parker y enfrenta a villanos mientras proteges la ciudad.",
     valoracion: 4.8,
-    imagen: "img/juegos/marvel-spider-man.jpg"
+    imagen: "img/juegos/marvel-spider-man.webp"
   },
   {
     id: 123,
@@ -1350,7 +1350,7 @@ const juegos = [
     plataformas: ["PlayStation","PC"],
     descripcion: "Conviértete en Miles Morales y aprende a dominar sus poderes mientras proteges Harlem.",
     valoracion: 4.7,
-    imagen: "img/juegos/marvel-spider-man-miles-morales.jpg"
+    imagen: "img/juegos/marvel-spider-man-miles-morales.webp"
   },
   {
     id: 124,
@@ -1361,7 +1361,7 @@ const juegos = [
     plataformas: ["PlayStation","PC"],
     descripcion: "Controla a Peter Parker y Miles Morales en una aventura donde surgen nuevas amenazas como Venom.",
     valoracion: 4.8,
-    imagen: "img/juegos/marvel-spider-man-2.jpg"
+    imagen: "img/juegos/marvel-spider-man-2.webp"
   },
   {
     id: 125,
@@ -1372,7 +1372,7 @@ const juegos = [
     plataformas: ["PlayStation"],
     descripcion: "Encarna a Logan en una aventura centrada en su pasado, sus garras y enfrentamientos intensos.",
     valoracion: 4.7,
-    imagen: "img/juegos/marvel-wolverine.jpg"
+    imagen: "img/juegos/marvel-wolverine.webp"
   },
   {
     id: 126,
@@ -1383,7 +1383,7 @@ const juegos = [
     plataformas: ["PlayStation","PC"],
     descripcion: "Explora nuevas tierras con Aloy para detener una amenaza que pone en peligro la vida del planeta.",
     valoracion: 4.8,
-    imagen: "img/juegos/horizon-forbidden-west.jpg"
+    imagen: "img/juegos/horizon-forbidden-west.webp"
   },
   {
     id: 127,
@@ -1394,7 +1394,7 @@ const juegos = [
     plataformas: ["PlayStation","PC"],
     descripcion: "Defiende la isla de Tsushima como Jin Sakai y adapta tus técnicas a la invasión mongola.",
     valoracion: 4.8,
-    imagen: "img/juegos/ghost-of-tsushima.jpg"
+    imagen: "img/juegos/ghost-of-tsushima.webp"
   },
   {
     id: 128,
@@ -1405,7 +1405,7 @@ const juegos = [
     plataformas: ["PlayStation"],
     descripcion: "Acompaña a Atsu en una aventura de venganza ambientada en las tierras próximas al monte Yōtei.",
     valoracion: 4.8,
-    imagen: "img/juegos/ghost-of-yotei.jpg"
+    imagen: "img/juegos/ghost-of-yotei.webp"
   },
   {
     id: 129,
@@ -1416,7 +1416,7 @@ const juegos = [
     plataformas: ["PlayStation","PC","Switch 2"],
     descripcion: "Acompaña a EVE en una Tierra posapocalíptica, enfrenta a los Naytibos y descubre los secretos de la humanidad mediante combates ágiles y exploración.",
     valoracion: 4.8,
-    imagen: "img/juegos/stellar-blade.jpg"
+    imagen: "img/juegos/stellar-blade.webp"
   },
   {
     id: 130,
@@ -1427,7 +1427,7 @@ const juegos = [
     plataformas: ["PlayStation","PC","Switch","Xbox"],
     descripcion: "Infiltra la base de Shadow Moses como Solid Snake para detener una amenaza nuclear, evitando a los guardias y descubriendo conspiraciones militares.",
     valoracion: 4.9,
-    imagen: "img/juegos/metal-gear-solid.jpg"
+    imagen: "img/juegos/metal-gear-solid.webp"
   },
   {
     id: 131,
@@ -1438,7 +1438,7 @@ const juegos = [
     plataformas: ["PlayStation","Xbox","PC","Switch"],
     descripcion: "Investiga un incidente en un petrolero y una instalación marítima mientras controlas a Snake y Raiden en una historia de espionaje y manipulación de la información.",
     valoracion: 4.9,
-    imagen: "img/juegos/metal-gear-solid-2.jpg"
+    imagen: "img/juegos/metal-gear-solid-2.webp"
   },
   {
     id: 132,
@@ -1449,7 +1449,7 @@ const juegos = [
     plataformas: ["PlayStation","Xbox","PC","Switch"],
     descripcion: "Viaja a una selva soviética durante la Guerra Fría como Naked Snake, camúflate, consigue provisiones y enfrenta a la unidad Cobra para cumplir una misión crucial.",
     valoracion: 4.9,
-    imagen: "img/juegos/metal-gear-solid-3.jpg"
+    imagen: "img/juegos/metal-gear-solid-3.webp"
   },
   {
     id: 133,
@@ -1460,7 +1460,7 @@ const juegos = [
     plataformas: ["PlayStation","Xbox","PC","Switch","Switch 2"],
     descripcion: "Acompaña a un envejecido Solid Snake en un mundo dominado por compañías militares privadas y tecnología de control del campo de batalla.",
     valoracion: 4.9,
-    imagen: "img/juegos/metal-gear-solid-4.jpg"
+    imagen: "img/juegos/metal-gear-solid-4.webp"
   },
   {
     id: 134,
@@ -1471,7 +1471,7 @@ const juegos = [
     plataformas: ["PlayStation","Xbox","PC"],
     descripcion: "Dirige a Venom Snake en misiones de infiltración abiertas durante los años ochenta, administra Mother Base y desarrolla nuevas tácticas y equipo.",
     valoracion: 4.9,
-    imagen: "img/juegos/metal-gear-solid-5.jpg"
+    imagen: "img/juegos/metal-gear-solid-5.webp"
   },
   {
     id: 135,
@@ -1482,7 +1482,7 @@ const juegos = [
     plataformas: ["PlayStation","Xbox","PC"],
     descripcion: "Controla al cíborg Raiden y usa su espada de alta frecuencia para enfrentarte a poderosos enemigos en combates veloces y espectaculares.",
     valoracion: 4.8,
-    imagen: "img/juegos/metal-gear-rising-revengeance.jpg"
+    imagen: "img/juegos/metal-gear-rising-revengeance.webp"
   },
   {
     id: 136,
@@ -1493,7 +1493,7 @@ const juegos = [
     plataformas: ["PlayStation","Xbox","PC"],
     descripcion: "Revive la misión de Naked Snake durante la Guerra Fría en una nueva versión de Snake Eater con gráficos modernos y mecánicas de infiltración actualizadas.",
     valoracion: 4.8,
-    imagen: "img/juegos/metal-gear-solid-delta.jpg"
+    imagen: "img/juegos/metal-gear-solid-delta.webp"
   },
   {
     id: 137,
@@ -1504,7 +1504,7 @@ const juegos = [
     plataformas: ["PlayStation","PC","Xbox"],
     descripcion: "Controla a Sam Porter Bridges y conecta asentamientos de una Norteamérica fragmentada mientras transportas suministros y evitas amenazas sobrenaturales.",
     valoracion: 4.8,
-    imagen: "img/juegos/death-stranding.jpg"
+    imagen: "img/juegos/death-stranding.webp"
   },
   {
     id: 138,
@@ -1515,7 +1515,7 @@ const juegos = [
     plataformas: ["PlayStation","PC"],
     descripcion: "Acompaña a Sam en un nuevo viaje para conectar comunidades más allá de las Ciudades Unidas de América, recorriendo paisajes cambiantes y enfrentando nuevos peligros.",
     valoracion: 4.9,
-    imagen: "img/juegos/death-stranding-2-on-the-beach.jpg"
+    imagen: "img/juegos/death-stranding-2-on-the-beach.webp"
   },
   {
     id: 139,
@@ -1526,7 +1526,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox"],
     descripcion: "Investiga crímenes sobrenaturales como Saga Anderson y acompaña al escritor Alan Wake mientras intenta escapar de un lugar dominado por la oscuridad.",
     valoracion: 4.9,
-    imagen: "img/juegos/alan-wake-2.jpg"
+    imagen: "img/juegos/alan-wake-2.webp"
   },
   {
     id: 140,
@@ -1537,7 +1537,7 @@ const juegos = [
     plataformas: ["PlayStation","PC"],
     descripcion: "Salta entre dimensiones con Ratchet, Clank y Rivet para impedir los planes de un emperador robótico.",
     valoracion: 4.7,
-    imagen: "img/juegos/ratchet-&-clank-rift-apart.jpg"
+    imagen: "img/juegos/ratchet-&-clank-rift-apart.webp"
   },
   {
     id: 141,
@@ -1548,7 +1548,7 @@ const juegos = [
     plataformas: ["PlayStation"],
     descripcion: "Colecciona automóviles y compite en circuitos de todo el mundo con conducción realista.",
     valoracion: 4.7,
-    imagen: "img/juegos/gran-turismo-7.jpg"
+    imagen: "img/juegos/gran-turismo-7.webp"
   },
   {
     id: 142,
@@ -1559,7 +1559,7 @@ const juegos = [
     plataformas: ["Xbox","PC"],
     descripcion: "Explora paisajes de Japón en un festival automovilístico de mundo abierto, colecciona vehículos y participa en carreras y desafíos por diferentes regiones.",
     valoracion: 4.8,
-    imagen: "img/juegos/forza-horizon-6.jpg"
+    imagen: "img/juegos/forza-horizon-6.webp"
   },
   {
     id: 143,
@@ -1570,7 +1570,7 @@ const juegos = [
     plataformas: ["PlayStation"],
     descripcion: "Enfrenta criaturas de pesadilla y descubre los secretos de Yharnam en un desafiante RPG de acción.",
     valoracion: 4.9,
-    imagen: "img/juegos/bloodborne.jpg"
+    imagen: "img/juegos/bloodborne.webp"
   },
   {
     id: 144,
@@ -1581,7 +1581,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox"],
     descripcion: "Explora el reino de Lothric, enfrenta enemigos formidables y decide el destino de la Primera Llama en un desafiante juego de rol y acción.",
     valoracion: 4.9,
-    imagen: "img/juegos/dark-souls-3.jpg"
+    imagen: "img/juegos/dark-souls-3.webp"
   },
   {
     id: 145,
@@ -1592,7 +1592,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox","Switch 2"],
     descripcion: "Recorre las Tierras Intermedias como un Sinluz, derrota semidioses y descubre secretos para convertirte en señor del Círculo de Elden.",
     valoracion: 4.9,
-    imagen: "img/juegos/elden-ring.jpg"
+    imagen: "img/juegos/elden-ring.webp"
   },
   {
     id: 146,
@@ -1603,7 +1603,7 @@ const juegos = [
     plataformas: ["PC","PlayStation"],
     descripcion: "Acompaña a Sackboy en una aventura de plataformas por mundos coloridos, supera obstáculos, resuelve desafíos y juega con amigos en modo cooperativo.",
     valoracion: 4.8,
-    imagen: "img/juegos/sackboy-a-big-adventure.jpg"
+    imagen: "img/juegos/sackboy-a-big-adventure.webp"
   },
   {
     id: 147,
@@ -1614,7 +1614,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox"],
     descripcion: "Crea a tu aventurero, viaja por los Reinos Olvidados y toma decisiones que transforman una historia de magia, parásitos y poder basada en Dungeons & Dragons.",
     valoracion: 4.9,
-    imagen: "img/juegos/baldurs-gate-3.jpg"
+    imagen: "img/juegos/baldurs-gate-3.webp"
   },
   {
     id: 148,
@@ -1625,7 +1625,7 @@ const juegos = [
     plataformas: ["PC","PlayStation"],
     descripcion: "Toma decisiones que determinan el destino de tres androides en una sociedad futurista donde las máquinas comienzan a desarrollar conciencia.",
     valoracion: 4.8,
-    imagen: "img/juegos/detroit-become-human.jpg"
+    imagen: "img/juegos/detroit-become-human.webp"
   },
   {
     id: 149,
@@ -1636,7 +1636,7 @@ const juegos = [
     plataformas: ["PlayStation","PC","Switch 2","Xbox"],
     descripcion: "Vuelve a Midgar con Cloud y Avalanche en una reinterpretación moderna del clásico RPG.",
     valoracion: 4.8,
-    imagen: "img/juegos/final-fantasy-vii-remake.jpg"
+    imagen: "img/juegos/final-fantasy-vii-remake.webp"
   },
   {
     id: 150,
@@ -1647,7 +1647,7 @@ const juegos = [
     plataformas: ["PlayStation","PC"],
     descripcion: "Explora un mundo más amplio con Cloud y sus compañeros mientras persiguen a Sefirot.",
     valoracion: 4.9,
-    imagen: "img/juegos/final-fantasy-vii-rebirth.jpg"
+    imagen: "img/juegos/final-fantasy-vii-rebirth.webp"
   },
   {
     id: 151,
@@ -1658,7 +1658,7 @@ const juegos = [
     plataformas: ["PlayStation","PC","Xbox","Switch 2"],
     descripcion: "La tercera y última entrega de la trilogía remake de Final Fantasy VII continuará el viaje de Cloud y sus aliados.",
     valoracion: 0,
-    imagen: "img/juegos/final-fantasy-vii-revelation.jpg"
+    imagen: "img/juegos/final-fantasy-vii-revelation.webp"
   },
   {
     id: 152,
@@ -1669,7 +1669,7 @@ const juegos = [
     plataformas: ["PlayStation","PC","Xbox"],
     descripcion: "Sigue a Clive Rosfield en un conflicto entre reinos, cristales y poderosos eikons.",
     valoracion: 4.7,
-    imagen: "img/juegos/final-fantasy-xvi.jpg"
+    imagen: "img/juegos/final-fantasy-xvi.webp"
   },
   {
     id: 153,
@@ -1680,7 +1680,7 @@ const juegos = [
     plataformas: ["PlayStation","PC","Switch","Xbox"],
     descripcion: "Vive la doble vida de un estudiante en Tokio y un Ladrón Fantasma, fortalece vínculos y cambia los corazones de adultos corruptos.",
     valoracion: 4.9,
-    imagen: "img/juegos/persona-5-royal.jpg"
+    imagen: "img/juegos/persona-5-royal.webp"
   },
   {
     id: 154,
@@ -1691,7 +1691,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox","Switch 2"],
     descripcion: "Únete al grupo SEES, investiga la Hora Oscura y combate sombras en el Tártaro mientras desarrollas amistades y equilibras tu vida escolar.",
     valoracion: 4.9,
-    imagen: "img/juegos/persona-3-reload.jpg"
+    imagen: "img/juegos/persona-3-reload.webp"
   },
   {
     id: 155,
@@ -1702,7 +1702,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox"],
     descripcion: "Asciende en el mundo criminal de Vice City con Tommy Vercetti en una ciudad inspirada en los años ochenta.",
     valoracion: 4.7,
-    imagen: "img/juegos/grand-theft-auto-vice-city.jpg"
+    imagen: "img/juegos/grand-theft-auto-vice-city.webp"
   },
   {
     id: 156,
@@ -1713,7 +1713,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox"],
     descripcion: "Regresa a Los Santos con Carl Johnson y recorre San Andreas entre bandas, misiones y grandes ciudades.",
     valoracion: 4.9,
-    imagen: "img/juegos/grand-theft-auto-san-andreas.jpg"
+    imagen: "img/juegos/grand-theft-auto-san-andreas.webp"
   },
   {
     id: 157,
@@ -1724,7 +1724,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox"],
     descripcion: "Acompaña a Niko Bellic por Liberty City en una historia criminal sobre sueños y decisiones difíciles.",
     valoracion: 4.7,
-    imagen: "img/juegos/grand-theft-auto-iv.jpg"
+    imagen: "img/juegos/grand-theft-auto-iv.webp"
   },
   {
     id: 158,
@@ -1735,7 +1735,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox"],
     descripcion: "Alterna entre Michael, Franklin y Trevor para realizar atracos y explorar Los Santos y sus alrededores.",
     valoracion: 4.8,
-    imagen: "img/juegos/grand-theft-auto-v.jpg"
+    imagen: "img/juegos/grand-theft-auto-v.webp"
   },
   {
     id: 159,
@@ -1746,7 +1746,7 @@ const juegos = [
     plataformas: ["PlayStation","Xbox"],
     descripcion: "Explora el estado de Leonida y Vice City en una nueva historia criminal protagonizada por Jason y Lucia.",
     valoracion: 4.8,
-    imagen: "img/juegos/grand-theft-auto-vi.jpg"
+    imagen: "img/juegos/grand-theft-auto-vi.webp"
   },
   {
     id: 160,
@@ -1757,7 +1757,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox"],
     descripcion: "Acompaña a Arthur Morgan y la banda de Van der Linde en una historia ambientada en el salvaje oeste estadounidense.",
     valoracion: 4.9,
-    imagen: "img/juegos/red-dead-redemption-2.jpg"
+    imagen: "img/juegos/red-dead-redemption-2.webp"
   },
   {
     id: 161,
@@ -1768,7 +1768,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox"],
     descripcion: "Sobrevive al brote zombi en Raccoon City siguiendo las historias de Leon S. Kennedy y Claire Redfield.",
     valoracion: 4.9,
-    imagen: "img/juegos/resident-evil-2-remake.jpg"
+    imagen: "img/juegos/resident-evil-2-remake.webp"
   },
   {
     id: 162,
@@ -1779,7 +1779,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox"],
     descripcion: "Ayuda a Jill Valentine a escapar de Raccoon City durante un brote zombi mientras el implacable Némesis la persigue.",
     valoracion: 4.6,
-    imagen: "img/juegos/resident-evil-3-remake.jpg"
+    imagen: "img/juegos/resident-evil-3-remake.webp"
   },
   {
     id: 163,
@@ -1790,7 +1790,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox"],
     descripcion: "Acompaña a Leon S. Kennedy en una misión para rescatar a la hija del presidente, enfrentándote a peligrosos enemigos en una aldea aislada.",
     valoracion: 4.9,
-    imagen: "img/juegos/resident-evil-4-remake.jpg"
+    imagen: "img/juegos/resident-evil-4-remake.webp"
   },
   {
     id: 164,
@@ -1801,7 +1801,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox","Switch","Switch 2"],
     descripcion: "Acompaña a Ethan Winters en una aldea europea llena de criaturas y misterios mientras busca a su hija y enfrenta a poderosos enemigos.",
     valoracion: 4.8,
-    imagen: "img/juegos/resident-evil-village.jpg"
+    imagen: "img/juegos/resident-evil-village.webp"
   },
   {
     id: 165,
@@ -1812,7 +1812,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox","Switch 2"],
     descripcion: "Alterna entre la analista del FBI Grace Ashcroft y Leon S. Kennedy en una nueva pesadilla de supervivencia vinculada con los secretos de Raccoon City.",
     valoracion: 4.9,
-    imagen: "img/juegos/resident-evil-requiem.jpg"
+    imagen: "img/juegos/resident-evil-requiem.webp"
   },
   {
     id: 166,
@@ -1823,7 +1823,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox","Switch 2"],
     descripcion: "Domina técnicas de combate y enfréntate a rivales en modos competitivos y aventuras urbanas.",
     valoracion: 4.8,
-    imagen: "img/juegos/street-fighter-6.jpg"
+    imagen: "img/juegos/street-fighter-6.webp"
   },
   {
     id: 167,
@@ -1834,7 +1834,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox","Switch"],
     descripcion: "Descubre un universo reinventado por Liu Kang y participa en combates brutales utilizando luchadores clásicos y aliados de apoyo Kameo.",
     valoracion: 4.7,
-    imagen: "img/juegos/mortal-kombat-1.jpg"
+    imagen: "img/juegos/mortal-kombat-1.webp"
   },
   {
     id: 168,
@@ -1845,7 +1845,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox"],
     descripcion: "Participa en una campaña militar moderna con soldados de élite en misiones internacionales y enfréntate a otros jugadores en combates competitivos.",
     valoracion: 4.8,
-    imagen: "img/juegos/cod-modern-warfare-4.jpg"
+    imagen: "img/juegos/cod-modern-warfare-4.webp"
   },
   {
     id: 169,
@@ -1856,7 +1856,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox","Wii U"],
     descripcion: "Alterna entre conflictos de la Guerra Fría y el futuro cercano en una campaña con decisiones, además de modos multijugador y Zombis.",
     valoracion: 4.8,
-    imagen: "img/juegos/cod-black-ops-2.jpg"
+    imagen: "img/juegos/cod-black-ops-2.webp"
   },
   {
     id: 170,
@@ -1867,7 +1867,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox"],
     descripcion: "Compite en un campo de batalla gratuito a gran escala, consigue armamento y sobrevive a otros escuadrones mientras el mapa reduce su zona segura.",
     valoracion: 4.7,
-    imagen: "img/juegos/cod-warzone.jpg"
+    imagen: "img/juegos/cod-warzone.webp"
   },
   {
     id: 171,
@@ -1878,7 +1878,7 @@ const juegos = [
     plataformas: ["Xbox","PC"],
     descripcion: "Acompaña a Marcus Fenix y Dominic Santiago durante el Día de la Emergencia, cuando los Locust atacan por primera vez la superficie de Sera.",
     valoracion: 4.8,
-    imagen: "img/juegos/gears-of-war-e-day.jpg"
+    imagen: "img/juegos/gears-of-war-e-day.webp"
   },
   {
     id: 172,
@@ -1889,7 +1889,7 @@ const juegos = [
     plataformas: ["PC","Xbox"],
     descripcion: "Controla al Jefe Maestro en una aventura de ciencia ficción donde deberá enfrentarse a los Desterrados en el anillo Zeta Halo.",
     valoracion: 4.7,
-    imagen: "img/juegos/halo-infinite.jpg"
+    imagen: "img/juegos/halo-infinite.webp"
   },
   {
     id: 173,
@@ -1900,7 +1900,7 @@ const juegos = [
     plataformas: ["Xbox","PC"],
     descripcion: "Revive varias campañas de la saga Halo protagonizadas por el Jefe Maestro y disfruta de sus mapas y modos multijugador en una sola colección.",
     valoracion: 4.9,
-    imagen: "img/juegos/halo-the-master-chief-collection.jpg"
+    imagen: "img/juegos/halo-the-master-chief-collection.webp"
   },
   {
     id: 174,
@@ -1911,7 +1911,7 @@ const juegos = [
     plataformas: ["Xbox","PC"],
     descripcion: "Controla al Jefe Maestro durante una guerra contra el Covenant, explora un misterioso mundo artificial con forma de anillo y descubre los secretos de Halo mientras luchas por salvar a la humanidad.",
     valoracion: 4.9,
-    imagen: "img/juegos/halo-combat-evolved.jpg"
+    imagen: "img/juegos/halo-combat-evolved.webp"
   },
   {
     id: 175,
@@ -1922,7 +1922,7 @@ const juegos = [
     plataformas: ["PC","Xbox","PlayStation"],
     descripcion: "Explora planetas y sistemas estelares como integrante de Constelación, construye naves espaciales y desentraña el misterio de los artefactos antiguos.",
     valoracion: 4.5,
-    imagen: "img/juegos/starfield.jpg"
+    imagen: "img/juegos/starfield.webp"
   },
   {
     id: 176,
@@ -1933,7 +1933,7 @@ const juegos = [
     plataformas: ["PC","Xbox"],
     descripcion: "Pilota aeronaves por una recreación a gran escala del planeta, sigue rutas de vuelo y experimenta condiciones meteorológicas dinámicas y aeropuertos reales.",
     valoracion: 4.8,
-    imagen: "img/juegos/microsoft-flight-simulator.jpg"
+    imagen: "img/juegos/microsoft-flight-simulator.webp"
   },
   {
     id: 177,
@@ -1944,7 +1944,7 @@ const juegos = [
     plataformas: ["PC"],
     descripcion: "Desarrolla civilizaciones medievales, reúne recursos, construye ejércitos y conquista a tus rivales en campañas históricas y partidas estratégicas.",
     valoracion: 4.9,
-    imagen: "img/juegos/age-of-empires-2.jpg"
+    imagen: "img/juegos/age-of-empires-2.webp"
   },
   {
     id: 178,
@@ -1955,7 +1955,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox","Switch"],
     descripcion: "Explora libremente la provincia de Skyrim como el Sangre de Dragón, completa misiones, aprende gritos y enfrenta dragones en un enorme mundo de fantasía.",
     valoracion: 4.9,
-    imagen: "img/juegos/the-elder-scrolls-5-skyrim.jpg"
+    imagen: "img/juegos/the-elder-scrolls-5-skyrim.webp"
   },
   {
     id: 179,
@@ -1966,7 +1966,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox"],
     descripcion: "Sobrevive en la Commonwealth después de una guerra nuclear, crea asentamientos, personaliza equipo y busca a tu hijo desaparecido.",
     valoracion: 4.8,
-    imagen: "img/juegos/fallout-4.jpg"
+    imagen: "img/juegos/fallout-4.webp"
   },
   {
     id: 180,
@@ -1977,7 +1977,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox"],
     descripcion: "Recorre el desierto de Mojave como el Mensajero, decide el futuro de New Vegas y toma partido entre facciones enfrentadas.",
     valoracion: 4.9,
-    imagen: "img/juegos/fallout-new-vegas.jpg"
+    imagen: "img/juegos/fallout-new-vegas.webp"
   },
   {
     id: 181,
@@ -1988,7 +1988,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox"],
     descripcion: "Abandona el Refugio 76 y reconstruye los Apalaches en una experiencia multijugador con exploración, misiones, construcción y criaturas mutantes.",
     valoracion: 4.4,
-    imagen: "img/juegos/fallout-76.jpg"
+    imagen: "img/juegos/fallout-76.webp"
   },
   {
     id: 182,
@@ -1999,7 +1999,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox","Switch"],
     descripcion: "Controla al Doom Slayer y enfrenta hordas demoníacas con un arsenal devastador, movilidad extrema y combates rápidos a lo largo de diferentes mundos.",
     valoracion: 4.9,
-    imagen: "img/juegos/doom-eternal.jpg"
+    imagen: "img/juegos/doom-eternal.webp"
   },
   {
     id: 183,
@@ -2010,7 +2010,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox","Switch 2"],
     descripcion: "Recorre Santuario, personaliza a tu héroe y enfréntate a demonios en mazmorras y eventos de mundo compartido mientras combates la amenaza de Lilith.",
     valoracion: 4.8,
-    imagen: "img/juegos/diablo-4.jpg"
+    imagen: "img/juegos/diablo-4.webp"
   },
   {
     id: 184,
@@ -2021,7 +2021,7 @@ const juegos = [
     plataformas: ["PlayStation","Xbox","PC","Switch"],
     descripcion: "Disfruta de versiones renovadas de las tres primeras aventuras de Crash, supera niveles de plataformas y enfrenta a los villanos de la serie.",
     valoracion: 4.8,
-    imagen: "img/juegos/crash-bandicoot-n-sane-trilogy.jpg"
+    imagen: "img/juegos/crash-bandicoot-n-sane-trilogy.webp"
   },
   {
     id: 185,
@@ -2032,7 +2032,7 @@ const juegos = [
     plataformas: ["PlayStation","Xbox","PC","Switch"],
     descripcion: "Viaja entre dimensiones con Crash y Coco, domina las máscaras cuánticas y evita los planes de Neo Cortex y N. Tropy.",
     valoracion: 4.8,
-    imagen: "img/juegos/crash-bandicoot-4.jpg"
+    imagen: "img/juegos/crash-bandicoot-4.webp"
   },
   {
     id: 186,
@@ -2043,7 +2043,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox"],
     descripcion: "Adéntrate en Night City como V, un mercenario que busca sobrevivir en una ciudad dominada por la tecnología y las corporaciones.",
     valoracion: 4.8,
-    imagen: "img/juegos/cyberpunk-2077.jpg"
+    imagen: "img/juegos/cyberpunk-2077.webp"
   },
   {
     id: 187,
@@ -2054,7 +2054,7 @@ const juegos = [
     plataformas: ["PC","Switch","PlayStation","Xbox","Android"],
     descripcion: "Compite contra otros jugadores en una isla, consigue recursos y lucha por ser el último superviviente.",
     valoracion: 4.7,
-    imagen: "img/juegos/fortnite.jpg"
+    imagen: "img/juegos/fortnite.webp"
   },
   {
     id: 188,
@@ -2065,7 +2065,7 @@ const juegos = [
     plataformas: ["PC"],
     descripcion: "Forma un equipo de cinco campeones con habilidades únicas y compite en partidas estratégicas para destruir el nexo enemigo.",
     valoracion: 4.5,
-    imagen: "img/juegos/league-of-legends.jpg"
+    imagen: "img/juegos/league-of-legends.webp"
   },
   {
     id: 189,
@@ -2076,7 +2076,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox"],
     descripcion: "Participa en enfrentamientos tácticos de cinco contra cinco con agentes que poseen habilidades especiales, combina estrategia y puntería para ganar rondas.",
     valoracion: 4.7,
-    imagen: "img/juegos/valorant.jpg"
+    imagen: "img/juegos/valorant.webp"
   },
   {
     id: 190,
@@ -2087,7 +2087,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox","Switch"],
     descripcion: "Compite en partidas por equipos utilizando héroes con habilidades únicas, coordinando ataques, defensas y objetivos en diferentes mapas.",
     valoracion: 4.5,
-    imagen: "img/juegos/overwatch-2.jpg"
+    imagen: "img/juegos/overwatch-2.webp"
   },
   {
     id: 191,
@@ -2098,7 +2098,7 @@ const juegos = [
     plataformas: ["PC","Android","iOS","Xbox","PlayStation"],
     descripcion: "Explora miles de experiencias creadas por otros usuarios, juega con amigos y desarrolla tus propios mundos virtuales.",
     valoracion: 4.6,
-    imagen: "img/juegos/roblox.jpg"
+    imagen: "img/juegos/roblox.webp"
   },
   {
     id: 192,
@@ -2109,7 +2109,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox","Switch"],
     descripcion: "Disfruta de partidos de fútbol con equipos y jugadores de distintas ligas, compite en torneos y construye tu propio equipo.",
     valoracion: 4.5,
-    imagen: "img/juegos/fifa-23.jpg"
+    imagen: "img/juegos/fifa-23.webp"
   },
   {
     id: 193,
@@ -2120,7 +2120,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox","Switch"],
     descripcion: "Compite en partidos de fútbol con clubes y selecciones, desarrolla tu equipo en Ultimate Team y disfruta de diferentes modos de juego.",
     valoracion: 4.6,
-    imagen: "img/juegos/ea-sports-fc-24.jpg"
+    imagen: "img/juegos/ea-sports-fc-24.webp"
   },
   {
     id: 194,
@@ -2131,7 +2131,7 @@ const juegos = [
     plataformas: ["PC","Android","iOS","PlayStation","Xbox"],
     descripcion: "Defiende tu hogar de hordas de zombis colocando diferentes plantas con habilidades especiales en tu jardín.",
     valoracion: 4.9,
-    imagen: "img/juegos/plants-vs-zombies.jpg"
+    imagen: "img/juegos/plants-vs-zombies.webp"
   },
   {
     id: 195,
@@ -2142,7 +2142,7 @@ const juegos = [
     plataformas: ["Android","iOS"],
     descripcion: "Viaja a través de diferentes épocas históricas y utiliza plantas con habilidades únicas para detener nuevas oleadas de zombis.",
     valoracion: 4.8,
-    imagen: "img/juegos/plants-vs-zombies-2.jpg"
+    imagen: "img/juegos/plants-vs-zombies-2.webp"
   },
   {
     id: 196,
@@ -2153,7 +2153,7 @@ const juegos = [
     plataformas: ["Android","iOS"],
     descripcion: "Participa en combates multijugador utilizando personajes con habilidades únicas en diferentes modos de juego.",
     valoracion: 4.6,
-    imagen: "img/juegos/brawl-stars.jpg"
+    imagen: "img/juegos/brawl-stars.webp"
   },
   {
     id: 197,
@@ -2164,7 +2164,7 @@ const juegos = [
     plataformas: ["Android","iOS"],
     descripcion: "Enfréntate a otros jugadores en duelos estratégicos utilizando cartas, tropas y hechizos para destruir sus torres.",
     valoracion: 4.5,
-    imagen: "img/juegos/clash-royale.jpg"
+    imagen: "img/juegos/clash-royale.webp"
   },
   {
     id: 198,
@@ -2175,7 +2175,7 @@ const juegos = [
     plataformas: ["Android","iOS"],
     descripcion: "Construye y mejora tu aldea, entrena tropas, forma clanes y participa en batallas contra otros jugadores.",
     valoracion: 4.7,
-    imagen: "img/juegos/clash-of-clans.jpg"
+    imagen: "img/juegos/clash-of-clans.webp"
   },
   {
     id: 199,
@@ -2186,7 +2186,7 @@ const juegos = [
     plataformas: ["Android","iOS"],
     descripcion: "Participa en partidas de supervivencia donde debes conseguir armas y recursos para enfrentarte a otros jugadores.",
     valoracion: 4.5,
-    imagen: "img/juegos/free-fire.jpg"
+    imagen: "img/juegos/free-fire.webp"
   },
   {
     id: 200,
@@ -2197,7 +2197,7 @@ const juegos = [
     plataformas: ["PC","Android","iOS","PlayStation","Xbox"],
     descripcion: "Compite en circuitos de obstáculos contra otros jugadores e intenta llegar a la meta sin quedar eliminado.",
     valoracion: 4.3,
-    imagen: "img/juegos/stumble-guys.jpg"
+    imagen: "img/juegos/stumble-guys.webp"
   },
   {
     id: 201,
@@ -2208,7 +2208,7 @@ const juegos = [
     plataformas: ["Android","iOS","PC"],
     descripcion: "Conduce vehículos por terrenos irregulares, supera colinas y obstáculos, recoge monedas y mejora tus automóviles.",
     valoracion: 4.6,
-    imagen: "img/juegos/hill-climb-racing.jpg"
+    imagen: "img/juegos/hill-climb-racing.webp"
   },
   {
     id: 202,
@@ -2219,7 +2219,7 @@ const juegos = [
     plataformas: ["PC","Android","iOS"],
     descripcion: "Explora ubicaciones aleatorias mediante Google Street View e intenta adivinar en qué lugar del mundo te encuentras utilizando pistas del entorno.",
     valoracion: 4.6,
-    imagen: "img/juegos/geoguessr.jpg"
+    imagen: "img/juegos/geoguessr.webp"
   },
   {
     id: 203,
@@ -2230,7 +2230,7 @@ const juegos = [
     plataformas: ["PC","Meta Quest"],
     descripcion: "Controla un gorila mediante movimientos de manos para correr, trepar y escapar de otros jugadores.",
     valoracion: 4.4,
-    imagen: "img/juegos/gorilla-tag.jpg"
+    imagen: "img/juegos/gorilla-tag.webp"
   },
   {
     id: 204,
@@ -2241,7 +2241,7 @@ const juegos = [
     plataformas: ["PC","PlayStation","Xbox"],
     descripcion: "Resuelve acertijos junto a otro jugador utilizando la comunicación por radio para escapar de un misterioso castillo y sus alrededores.",
     valoracion: 4.7,
-    imagen: "img/juegos/we-were-here-together.jpg"
+    imagen: "img/juegos/we-were-here-together.webp"
   },
   {
     id: 205,
@@ -2252,7 +2252,7 @@ const juegos = [
     plataformas: ["PC","Android","iOS"],
     descripcion: "Resuelve misterios junto a otra persona desde dos perspectivas diferentes, una en el pasado y otra en el futuro.",
     valoracion: 4.7,
-    imagen: "img/juegos/the-past-within.jpg"
+    imagen: "img/juegos/the-past-within.webp"
   },
   {
     id: 206,
@@ -2263,7 +2263,7 @@ const juegos = [
     plataformas: ["PC","Switch","PlayStation"],
     descripcion: "Observa a diferentes personas mediante cámaras de vigilancia, descubre sus secretos y decide si intervenir en sus vidas.",
     valoracion: 4.5,
-    imagen: "img/juegos/do-not-feed-the-monkeys.jpg"
+    imagen: "img/juegos/do-not-feed-the-monkeys.webp"
   },
   {
     id: 207,
@@ -2274,7 +2274,7 @@ const juegos = [
     plataformas: ["PC","PlayStation"],
     descripcion: "Sobrevive en una isla boscosa tras un accidente aéreo, construye refugios, fabrica herramientas y enfréntate a mutantes caníbales mientras buscas a tu hijo.",
     valoracion: 4.7,
-    imagen: "img/juegos/the-forest.jpg"
+    imagen: "img/juegos/the-forest.webp"
   },
   {
     id: 208,
@@ -2285,7 +2285,7 @@ const juegos = [
     plataformas: ["PC"],
     descripcion: "Viaja a una isla remota en una misión de rescate, sobrevive a sus peligrosos habitantes, construye refugios y explora cuevas, solo o con amigos.",
     valoracion: 4.7,
-    imagen: "img/juegos/sons-of-the-forest.jpg"
+    imagen: "img/juegos/sons-of-the-forest.webp"
   },
   {
     id: 209,
@@ -2296,7 +2296,7 @@ const juegos = [
     plataformas: ["Android","iOS"],
     descripcion: "Monta animales salvajes, esquiva obstáculos y captura nuevas especies para ampliar tu zoológico.",
     valoracion: 4.5,
-    imagen: "img/juegos/rodeo-stampede.jpg"
+    imagen: "img/juegos/rodeo-stampede.webp"
   },
   {
     id: 210,
@@ -2307,7 +2307,7 @@ const juegos = [
     plataformas: ["Android","iOS"],
     descripcion: "Corre por las vías del tren, esquiva obstáculos y trenes en movimiento, recoge monedas y desbloquea nuevos personajes y tablas.",
     valoracion: 4.6,
-    imagen: "img/juegos/subway-surfers.jpg"
+    imagen: "img/juegos/subway-surfers.webp"
   },
   {
     id: 211,
@@ -2318,7 +2318,7 @@ const juegos = [
     plataformas: ["Android","iOS"],
     descripcion: "Desliza el dedo por la pantalla para cortar frutas voladoras, evita las bombas y consigue combos para lograr la mayor puntuación posible.",
     valoracion: 4.5,
-    imagen: "img/juegos/fruit-ninja.jpg"
+    imagen: "img/juegos/fruit-ninja.webp"
   },
   {
     id: 212,
@@ -2329,7 +2329,7 @@ const juegos = [
     plataformas: ["Android","iOS"],
     descripcion: "Adopta una mascota virtual, aliméntala, báñala, juega con ella y personaliza su apariencia.",
     valoracion: 4.4,
-    imagen: "img/juegos/pou.jpg"
+    imagen: "img/juegos/pou.webp"
   },
   {
     id: 213,
@@ -2340,7 +2340,7 @@ const juegos = [
     plataformas: ["Android","iOS"],
     descripcion: "Escapa de un templo antiguo con un ídolo robado, salta, desliza y gira para esquivar trampas mientras algo te persigue sin descanso.",
     valoracion: 4.5,
-    imagen: "img/juegos/temple-run.jpg"
+    imagen: "img/juegos/temple-run.webp"
   },
   {
     id: 214,
@@ -2351,7 +2351,7 @@ const juegos = [
     plataformas: ["Android","iOS"],
     descripcion: "Cría y alimenta dragones de distintos elementos, construye tu propia ciudad y enfréntate a otros jugadores en combates por turnos.",
     valoracion: 4.4,
-    imagen: "img/juegos/dragon-city.jpg"
+    imagen: "img/juegos/dragon-city.webp"
   },
   {
     id: 215,
@@ -2362,7 +2362,7 @@ const juegos = [
     plataformas: ["PC","Roblox"],
     descripcion: "Trabaja en equipo con otros jugadores para desactivar bombas. Cada participante tiene habilidades y limitaciones diferentes, por lo que deberán comunicarse y resolver acertijos antes de que termine el tiempo.",
     valoracion: 4.8,
-    imagen: "img/juegos/bombanana.jpg"
+    imagen: "img/juegos/bombanana.webp"
   },
   {
     id: 216,
@@ -2373,7 +2373,7 @@ const juegos = [
     plataformas: ["PC","Switch","PlayStation","Xbox"],
     descripcion: "Explora Rapture, una ciudad submarina en ruinas, sobrevive a sus habitantes usando armas y plásmidos y descubre los secretos de su creador.",
     valoracion: 4.8,
-    imagen: "img/juegos/bioshock.jpg"
+    imagen: "img/juegos/bioshock.webp"
   },
   {
     id: 217,
@@ -2384,7 +2384,7 @@ const juegos = [
     plataformas: ["PC","Switch","PlayStation","Xbox"],
     descripcion: "Regresa a Rapture años después como un Big Daddy, enfréntate a nuevas amenazas y descubre qué ocurrió con la ciudad submarina.",
     valoracion: 4.5,
-    imagen: "img/juegos/bioshock-2.jpg"
+    imagen: "img/juegos/bioshock-2.webp"
   },
   {
     id: 218,
@@ -2395,7 +2395,7 @@ const juegos = [
     plataformas: ["PC"],
     descripcion: "Crea tu héroe en el mundo de Azeroth, completa misiones, explora vastos territorios y une fuerzas con otros jugadores para enfrentar mazmorras y bandas.",
     valoracion: 4.6,
-    imagen: "img/juegos/world-of-warcraft.jpg"
+    imagen: "img/juegos/world-of-warcraft.webp"
   },
   {
     id: 219,
@@ -2406,7 +2406,7 @@ const juegos = [
     plataformas: ["PC","Android","iOS"],
     descripcion: "Explora un mundo medieval donde tú decides tu camino: recolecta, fabrica, comercia y combate en un mercado impulsado por los propios jugadores.",
     valoracion: 4.4,
-    imagen: "img/juegos/albion-online.jpg"
+    imagen: "img/juegos/albion-online.webp"
   },
   {
     id: 220,
@@ -2417,6 +2417,6 @@ const juegos = [
     plataformas: ["PC","Xbox","PlayStation"],
     descripcion: "Acompaña al científico Gordon Freeman en su lucha contra el imperio Combine en Ciudad 17, utilizando armas, vehículos y la pistola de gravedad para resolver desafíos y enfrentar enemigos.",
     valoracion: 4.9,
-    imagen: "img/juegos/half-life-2.jpg"
+    imagen: "img/juegos/half-life-2.webp"
   }
 ];

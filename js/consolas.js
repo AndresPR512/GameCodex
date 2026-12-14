@@ -129,7 +129,8 @@ function mostrarPortada(estado, juego) {
     }
   });
 
-  imagen.src = juego.imagen;
+  // Miniatura de 640 px: la tarjeta nunca se muestra mucho más ancha
+  imagen.src = juego.imagen.replace("img/juegos/", "img/juegos/mini/");
   estado.visual.appendChild(imagen);
 }
 
