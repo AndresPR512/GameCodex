@@ -1,4 +1,8 @@
 {
+  "name": "gamecodex",
+  "version": "1.0.0",
+  "description": "GameCodex, tu enciclopedia gamer: catálogo de videojuegos, géneros, consolas, recomendaciones y trivia.",
+  "private": true,
   "type": "module",
   "devDependencies": {
     "@electric-sql/pglite": "^0.3.16",
