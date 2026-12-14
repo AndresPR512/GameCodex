@@ -34,7 +34,7 @@
 .btn-favorito-caja.activo svg { fill: currentColor; }   /* corazón lleno y rojo */
 
 /* ---------- 2. Página de favoritos ---------- */
-.favoritos-hero { border-bottom: var(--borde); }
+.favoritos-hero { border-bottom: var(--borde); --anim-color: var(--epic-3); }
 
 /* Etiqueta de la épica "Consultar videojuegos" */
 .favoritos-epica {
@@ -119,6 +119,10 @@
   background: var(--color-surface);
   border: var(--borde);
   border-radius: var(--radius);
+  animation: favoritos-vacio-entra 0.5s ease 0.15s backwards;
+}
+@keyframes favoritos-vacio-entra {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
 }
 .favoritos-vacio h3 { color: var(--color-text); margin-bottom: var(--espacio-3); }
 .favoritos-vacio p { margin-bottom: var(--espacio-5); }

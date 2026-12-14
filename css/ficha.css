@@ -42,13 +42,6 @@
   border-radius: var(--radius);
   padding: var(--espacio-5);
 }
-.ficha-seccion {
-  display: block;
-  margin-bottom: var(--espacio-2);
-  color: var(--epic-3);            /* color de la épica "Consultar videojuegos" */
-  font-size: var(--text-sm);
-  font-weight: var(--peso-semibold);
-}
 .ficha-info h1 { margin: 0; min-width: 0; }
 
 /* Título y botón de favorito (HU-12) */
@@ -148,6 +141,39 @@
   padding: var(--espacio-6);
   text-align: center;
   color: var(--color-text-muted);
+}
+
+/* ---------- Animaciones de entrada ---------- */
+/* Todas usan "backwards": al terminar no queda nada aplicado y el hover funciona */
+.ficha-portada img { animation: ficha-portada-entra 0.7s ease backwards; transition: transform 0.6s ease; }
+.ficha-portada:hover img { transform: scale(1.04); }
+.ficha-info { animation: ficha-subir 0.5s ease 0.1s backwards; }
+.ficha-info h1 { animation: ficha-titulo-entra 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s backwards; }
+.ficha-valoracion { animation: ficha-subir 0.5s ease 0.25s backwards; }
+.ficha-descripcion { animation: ficha-subir 0.5s ease 0.35s backwards; }
+.ficha-vacia { animation: ficha-subir 0.5s ease backwards; }
+
+/* Etiquetas de géneros y plataformas, una tras otra cuando aparece su dato */
+.ficha-dato.anim-visto .etiqueta { animation: ficha-etiqueta-entra 0.4s ease calc(var(--retraso, 0ms) + 120ms) backwards; }
+.ficha-dato.anim-visto .etiqueta:nth-child(2) { animation-delay: calc(var(--retraso, 0ms) + 180ms); }
+.ficha-dato.anim-visto .etiqueta:nth-child(3) { animation-delay: calc(var(--retraso, 0ms) + 240ms); }
+.ficha-dato.anim-visto .etiqueta:nth-child(n+4) { animation-delay: calc(var(--retraso, 0ms) + 300ms); }
+
+@keyframes ficha-portada-entra {
+  from { opacity: 0; transform: scale(1.06); }
+}
+@keyframes ficha-subir {
+  from { opacity: 0; transform: translateY(18px); }
+}
+@keyframes ficha-titulo-entra {
+  from { opacity: 0; transform: translateX(-18px); filter: blur(8px); }
+}
+@keyframes ficha-etiqueta-entra {
+  from { opacity: 0; transform: translateY(8px) scale(0.9); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ficha-portada:hover img { transform: none; }
 }
 
 /* ---------- Responsivo ---------- */

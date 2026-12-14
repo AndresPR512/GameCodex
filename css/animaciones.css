@@ -1,0 +1,121 @@
+/* ==========================================================================
+   GameCodex — animaciones.css
+   Animaciones compartidas por el Catálogo, Favoritos y las fichas
+   (mismo lenguaje visual que Géneros). Va con js/animaciones.js.
+   ========================================================================== */
+
+/* ---------- 1. Encabezado: franja de luz y título ---------- */
+.anim-hero { position: relative; overflow: hidden; }
+
+.anim-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, color-mix(in srgb, var(--anim-color, var(--color-secondary)) 18%, transparent) 50%, transparent 70%);
+  transform: translateX(70%);
+  animation: anim-barrido 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.anim-hero .contenedor { position: relative; z-index: 1; }
+.anim-hero h1 { animation: anim-titulo 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+
+/* ---------- 2. Aparición al desplazarse (clases que pone animaciones.js) ---------- */
+.anim-espera { opacity: 0; }
+.anim-espera:focus-within { opacity: 1; }
+.anim-entra { animation: anim-entrar 0.5s ease var(--retraso, 0ms) backwards; }
+
+/* Copia que se desvanece al eliminar una tarjeta */
+.tarjeta.anim-fantasma {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+  pointer-events: none;
+}
+
+/* ---------- 3. Tarjetas: elevación y borde superior ---------- */
+.anim-tarjeta:hover,
+.anim-tarjeta:focus-within { transform: translateY(-6px); }
+
+/* El degradado solo se mueve en la tarjeta con el cursor o el foco */
+.anim-tarjeta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 2;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--epic-4), var(--color-primary));
+  background-size: 300% 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+.anim-tarjeta:hover::before,
+.anim-tarjeta:focus-within::before { opacity: 1; animation: anim-borde 6s linear infinite; }
+
+/* ---------- 4. Portadas: zoom y destello diagonal ---------- */
+.anim-portada { position: relative; overflow: hidden; }
+.anim-portada img { transition: transform 0.6s ease, filter var(--transition); }
+
+.anim-tarjeta:hover .anim-portada img,
+.anim-tarjeta:focus-within .anim-portada img { transform: scale(1.08); filter: saturate(1.25) brightness(1.08); }
+
+.anim-portada::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--color-text) 28%, transparent), transparent);
+  transform: skewX(-20deg);
+  opacity: 0;
+  pointer-events: none;
+}
+.anim-tarjeta:hover .anim-portada::after { animation: anim-destello 0.9s ease-out; }
+
+/* ---------- 5. Botones ---------- */
+.contenido-principal .btn:hover:not(:disabled) { transform: translateY(-2px); }
+.contenido-principal .btn:active:not(:disabled) { transform: scale(0.97); }
+.contenido-principal .btn-favorito:active { transform: scale(0.9); }
+
+/* ---------- 6. Animaciones ---------- */
+@keyframes anim-barrido {
+  0%, 100% { transform: translateX(70%); }
+  50% { transform: translateX(-70%); }
+}
+@keyframes anim-titulo {
+  from { letter-spacing: -0.5em; filter: blur(12px); opacity: 0; }
+  to { filter: blur(0); opacity: 1; }
+}
+@keyframes anim-entrar {
+  from { opacity: 0; transform: translateY(24px); }
+}
+@keyframes anim-borde {
+  to { background-position: 300% 0; }
+}
+@keyframes anim-destello {
+  0% { transform: skewX(-20deg) translateX(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: skewX(-20deg) translateX(520%); opacity: 0; }
+}
+
+/* ---------- 7. Impresión y movimiento reducido ---------- */
+@media print {
+  .anim-espera { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-hero::after { display: none; }
+  .anim-hero h1,
+  .anim-entra { animation: none; }
+  .anim-espera { opacity: 1; }
+  .anim-tarjeta:hover,
+  .anim-tarjeta:focus-within,
+  .anim-tarjeta:hover .anim-portada img,
+  .anim-tarjeta:focus-within .anim-portada img,
+  .contenido-principal .btn:hover:not(:disabled),
+  .contenido-principal .btn:active:not(:disabled) { transform: none; }
+}
