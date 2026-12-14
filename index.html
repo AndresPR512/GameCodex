@@ -10,146 +10,233 @@
     <link rel="stylesheet" href="css/menu.css">
     <link rel="stylesheet" href="css/index.css">
     <script src="js/menu.js" defer></script>
+    <script src="js/juegos.js" defer></script>
+    <script src="js/index.js" defer></script>
 </head>
 <body data-pagina="index">
     <!-- HU-02: aquí se insertará el menú lateral compartido mediante menu.js. -->
     <nav id="menu-lateral" aria-label="Navegación principal"></nav>
 
+    <!-- Iconos reutilizados en la página -->
+    <svg class="inicio-sprite" aria-hidden="true" focusable="false">
+        <symbol id="ico-mando" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><path d="M16 11.5h.01M18.5 14h.01"/></symbol>
+        <symbol id="ico-trofeo" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4"/><path d="M12 14v4M8 20h8M10 18h4"/></symbol>
+        <symbol id="ico-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+        <symbol id="ico-libro" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2V5Z"/><path d="M8 7h8"/></symbol>
+        <symbol id="ico-catalogo" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+        <symbol id="ico-capas" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
+        <symbol id="ico-pantalla" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+        <symbol id="ico-estrella" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></symbol>
+        <symbol id="ico-corazon" viewBox="0 0 24 24"><path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 6.6a4.5 4.5 0 0 1 8 2.9C20 15.4 12 20 12 20Z"/></symbol>
+        <symbol id="ico-rayo" viewBox="0 0 24 24"><path d="M13 3 5 13h6l-1 8 8-10h-6l1-8Z"/></symbol>
+        <symbol id="ico-globo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+        <symbol id="ico-dado" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/></symbol>
+    </svg>
+
     <main id="contenido-principal">
 
-        <!-- Bienvenida -->
-        <section class="hero inicio-hero" aria-labelledby="inicio-titulo">
+        <!-- Portada de presentación -->
+        <section class="inicio-hero" aria-labelledby="inicio-titulo">
+            <div class="inicio-fondo" aria-hidden="true">
+                <span class="inicio-halo inicio-halo-morado"></span>
+                <span class="inicio-halo inicio-halo-cian"></span>
+                <span class="inicio-rejilla"></span>
+            </div>
+
             <div class="contenedor inicio-hero-contenido">
-                <div>
-                    <span class="inicio-marca">Game<span>Codex</span></span>
-                    <h1 id="inicio-titulo">Tu enciclopedia <span class="texto-degradado">gamer</span></h1>
-                    <p class="inicio-descripcion">Descubre videojuegos, aprende sobre géneros y consolas y encuentra tu próxima partida. Todo lo que quieres saber de gaming, en un solo lugar.</p>
+                <div class="inicio-hero-texto">
+                    <h1 id="inicio-titulo">
+                        <span class="inicio-nombre">Game<span class="texto-degradado">Codex</span></span>
+                        <span class="inicio-eslogan">Tu enciclopedia gamer</span>
+                    </h1>
+                    <p class="inicio-descripcion">Descubre videojuegos, aprende sobre géneros y consolas y encuentra tu próxima partida. Todo el universo gaming, en un solo lugar.</p>
                     <div class="grupo-botones">
-                        <a class="btn btn-primario" href="catalogo.html">Explorar el catálogo</a>
-                        <a class="btn btn-secundario" href="generos.html">Descubrir géneros</a>
+                        <a class="btn btn-primario inicio-btn" href="catalogo.html">Explorar el catálogo</a>
+                        <a class="btn btn-secundario inicio-btn" href="trivia.html">Jugar la trivia</a>
                     </div>
                 </div>
 
-                <!-- Portadas decorativas -->
-                <div class="inicio-collage" aria-hidden="true">
-                    <img class="inicio-portada inicio-portada-1" src="img/juegos/grand-theft-auto-vi.jpg" alt="" width="1280" height="720" decoding="async">
-                    <img class="inicio-portada inicio-portada-2" src="img/juegos/minecraft.jpg" alt="" width="1280" height="720" decoding="async">
-                    <img class="inicio-portada inicio-portada-3" src="img/juegos/the-legend-of-zelda-ocarina-of-time-2026.jpg" alt="" width="1280" height="720" decoding="async">
+                <!-- Portadas decorativas. data-profundidad: cuánto se mueve cada capa con el cursor. -->
+                <div class="inicio-escena" aria-hidden="true">
+                    <div class="inicio-capa inicio-capa-1" data-profundidad="10">
+                        <img class="inicio-portada" src="img/juegos/baldurs-gate-3.jpg" alt="" width="1280" height="720" decoding="async">
+                    </div>
+                    <div class="inicio-capa inicio-capa-2" data-profundidad="18">
+                        <img class="inicio-portada" src="img/juegos/god-of-war-ragnarok.jpg" alt="" width="1280" height="720" decoding="async">
+                    </div>
+                    <div class="inicio-capa inicio-capa-3" data-profundidad="28">
+                        <img class="inicio-portada" src="img/juegos/the-legend-of-zelda-breath-of-the-wild.jpg" alt="" width="1280" height="720" decoding="async" fetchpriority="high">
+                    </div>
+                    <div class="inicio-capa inicio-ficha-flotante inicio-ficha-mando" data-profundidad="44">
+                        <span><svg class="inicio-svg"><use href="#ico-mando"/></svg></span>
+                    </div>
+                    <div class="inicio-capa inicio-ficha-flotante inicio-ficha-trofeo" data-profundidad="36">
+                        <span><svg class="inicio-svg"><use href="#ico-trofeo"/></svg></span>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Qué es GameCodex -->
-        <section class="seccion seccion-alterna" id="que-es" aria-labelledby="inicio-que-es">
-            <div class="contenedor inicio-presentacion">
-                <div>
-                    <h2 id="inicio-que-es">Una enciclopedia pensada para jugadores</h2>
-                    <p>GameCodex reúne en un solo sitio lo que buscas sobre videojuegos: qué títulos existen, de qué trata cada uno, en qué consolas se juega y cuáles vale la pena probar.</p>
-                    <p>Sin registros ni complicaciones: entras y empiezas a explorar.</p>
+        <!-- Estadísticas del catálogo (las calcula js/index.js) -->
+        <div class="contenedor">
+            <dl class="inicio-cifras" id="inicio-cifras" hidden>
+                <div class="inicio-cifra">
+                    <dt>Videojuegos</dt>
+                    <dd data-cifra="juegos"></dd>
                 </div>
+                <div class="inicio-cifra">
+                    <dt>Géneros</dt>
+                    <dd data-cifra="generos"></dd>
+                </div>
+                <div class="inicio-cifra">
+                    <dt>Plataformas</dt>
+                    <dd data-cifra="plataformas"></dd>
+                </div>
+            </dl>
+        </div>
 
+        <!-- Qué es GameCodex -->
+        <section class="inicio-que-es" id="que-es" aria-labelledby="inicio-que-es-titulo">
+            <div class="contenedor inicio-presentacion" data-revelar>
+                <div>
+                    <h2 id="inicio-que-es-titulo">Una enciclopedia pensada para jugadores</h2>
+                    <p>GameCodex reúne qué títulos existen, de qué trata cada uno, en qué consolas se juegan y cuáles vale la pena probar. Sin registros ni complicaciones.</p>
+                </div>
                 <ul class="inicio-pilares">
                     <li class="inicio-pilar">
-                        <span class="inicio-icono" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                        </span>
-                        <div>
-                            <h3>Descubre</h3>
-                            <p>Un catálogo de videojuegos con la ficha detallada de cada título.</p>
-                        </div>
+                        <span class="inicio-icono" aria-hidden="true"><svg class="inicio-svg"><use href="#ico-lupa"/></svg></span>
+                        <div><h3>Descubre</h3><p>La ficha detallada de cada título.</p></div>
                     </li>
                     <li class="inicio-pilar">
-                        <span class="inicio-icono" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2V5Z"/><path d="M8 7h8"/></svg>
-                        </span>
-                        <div>
-                            <h3>Aprende</h3>
-                            <p>Géneros, consolas y plataformas explicados de forma clara.</p>
-                        </div>
+                        <span class="inicio-icono" aria-hidden="true"><svg class="inicio-svg"><use href="#ico-libro"/></svg></span>
+                        <div><h3>Aprende</h3><p>Géneros y consolas explicados.</p></div>
                     </li>
                     <li class="inicio-pilar">
-                        <span class="inicio-icono" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><path d="M16 11.5h.01M18.5 14h.01"/></svg>
-                        </span>
-                        <div>
-                            <h3>Juega</h3>
-                            <p>Recomendaciones y una trivia para poner a prueba lo que sabes.</p>
-                        </div>
+                        <span class="inicio-icono" aria-hidden="true"><svg class="inicio-svg"><use href="#ico-mando"/></svg></span>
+                        <div><h3>Juega</h3><p>Recomendaciones y trivia.</p></div>
                     </li>
                 </ul>
             </div>
         </section>
 
-        <!-- HU-03: aquí puede añadirse la sección de videojuegos destacados
-             (un <section class="seccion"> nuevo, sin modificar el resto de la página). -->
-
-        <!-- Secciones principales -->
-        <section class="seccion" id="explorar" aria-labelledby="inicio-explorar">
+        <!-- HU-03: videojuegos destacados -->
+        <section class="seccion inicio-destacados" id="destacados" aria-labelledby="inicio-destacados-titulo">
             <div class="contenedor">
-                <div class="encabezado-seccion">
-                    <h2 id="inicio-explorar">Explora GameCodex</h2>
-                    <p>Elige por dónde empezar: cinco secciones para descubrir, aprender y jugar.</p>
+                <div class="inicio-destacados-cabecera" data-revelar>
+                    <div>
+                        <p class="inicio-antetitulo">Del catálogo</p>
+                        <h2 id="inicio-destacados-titulo">Videojuegos destacados</h2>
+                        <p class="texto-secundario">Seis mundos para empezar. Abre cualquiera para ver su ficha completa.</p>
+                    </div>
+                    <button type="button" class="btn btn-secundario inicio-btn" id="inicio-renovar" aria-controls="inicio-lista" hidden>Descubrir más juegos</button>
                 </div>
 
-                <div class="inicio-secciones">
-                    <article class="tarjeta inicio-seccion inicio-seccion-principal inicio-seccion-catalogo">
-                        <span class="inicio-icono" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-                        </span>
+                <ul class="inicio-lista" id="inicio-lista">
+                    <li class="inicio-lista-aviso">Explora todos los títulos en el <a href="catalogo.html">catálogo de videojuegos</a>.</li>
+                </ul>
+                <p class="sr-only" id="inicio-anuncio" role="status"></p>
+            </div>
+        </section>
+
+        <!-- Secciones principales -->
+        <section class="seccion inicio-explorar" id="explorar" aria-labelledby="inicio-explorar-titulo">
+            <div class="contenedor">
+                <div class="encabezado-seccion" data-revelar>
+                    <p class="inicio-antetitulo">Mapa del sitio</p>
+                    <h2 id="inicio-explorar-titulo">Explora GameCodex</h2>
+                    <p>Elige por dónde empezar.</p>
+                </div>
+
+                <div class="inicio-mosaico">
+                    <article class="inicio-destino inicio-destino-principal" data-revelar>
+                        <svg class="inicio-svg inicio-marca-agua" aria-hidden="true"><use href="#ico-catalogo"/></svg>
+                        <span class="inicio-icono" aria-hidden="true"><svg class="inicio-svg"><use href="#ico-catalogo"/></svg></span>
                         <h3><a href="catalogo.html">Catálogo de videojuegos</a></h3>
                         <p>Recorre todos los títulos, busca por nombre y filtra por género o plataforma hasta encontrar el que buscas.</p>
-                        <span class="inicio-seccion-guia" aria-hidden="true">Ver el catálogo</span>
+                        <span class="inicio-guia" aria-hidden="true">Ver el catálogo</span>
                     </article>
 
-                    <article class="tarjeta inicio-seccion inicio-seccion-generos">
-                        <span class="inicio-icono" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg>
-                        </span>
-                        <h3><a href="generos.html">Géneros</a></h3>
-                        <p>Acción, aventura, rol y más: descubre qué estilo de juego va contigo.</p>
-                        <span class="inicio-seccion-guia" aria-hidden="true">Ver géneros</span>
+                    <article class="inicio-destino inicio-destino-generos" data-revelar>
+                        <span class="inicio-icono" aria-hidden="true"><svg class="inicio-svg"><use href="#ico-capas"/></svg></span>
+                        <div>
+                            <h3><a href="generos.html">Géneros</a></h3>
+                            <p>Acción, aventura, rol y más: descubre tu estilo.</p>
+                        </div>
                     </article>
 
-                    <article class="tarjeta inicio-seccion inicio-seccion-consolas">
-                        <span class="inicio-icono" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-                        </span>
-                        <h3><a href="consolas.html">Consolas y plataformas</a></h3>
-                        <p>Conoce dónde puedes jugar tus títulos favoritos.</p>
-                        <span class="inicio-seccion-guia" aria-hidden="true">Ver plataformas</span>
+                    <article class="inicio-destino inicio-destino-consolas" data-revelar>
+                        <span class="inicio-icono" aria-hidden="true"><svg class="inicio-svg"><use href="#ico-pantalla"/></svg></span>
+                        <div>
+                            <h3><a href="consolas.html">Consolas y plataformas</a></h3>
+                            <p>Conoce dónde puedes jugar tus títulos favoritos.</p>
+                        </div>
                     </article>
 
-                    <article class="tarjeta inicio-seccion inicio-seccion-recomendaciones">
-                        <span class="inicio-icono" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>
-                        </span>
-                        <h3><a href="recomendaciones.html">Tops y recomendaciones</a></h3>
-                        <p>Encuentra qué jugar después, para cada gusto.</p>
-                        <span class="inicio-seccion-guia" aria-hidden="true">Ver recomendaciones</span>
+                    <article class="inicio-destino inicio-destino-recomendaciones" data-revelar>
+                        <span class="inicio-icono" aria-hidden="true"><svg class="inicio-svg"><use href="#ico-estrella"/></svg></span>
+                        <div>
+                            <h3><a href="recomendaciones.html">Tops y recomendaciones</a></h3>
+                            <p>Encuentra qué jugar después, para cada gusto.</p>
+                        </div>
                     </article>
 
-                    <article class="tarjeta inicio-seccion inicio-seccion-zona">
-                        <span class="inicio-icono" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8"/><path d="M12 17h.01"/></svg>
-                        </span>
-                        <h3><a href="trivia.html">Zona Gamer</a></h3>
-                        <p>Demuestra cuánto sabes en la trivia gamer.</p>
-                        <span class="inicio-seccion-guia" aria-hidden="true">Jugar la trivia</span>
+                    <article class="inicio-destino inicio-destino-favoritos" data-revelar>
+                        <span class="inicio-icono" aria-hidden="true"><svg class="inicio-svg"><use href="#ico-corazon"/></svg></span>
+                        <div>
+                            <h3><a href="favoritos.html">Favoritos</a></h3>
+                            <p>Tu colección personal de juegos guardados.</p>
+                        </div>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- Invitación final -->
-        <section class="seccion" id="comenzar" aria-labelledby="inicio-comenzar">
-            <div class="contenedor">
-                <div class="inicio-cierre">
-                    <h2 id="inicio-comenzar">Tu próximo juego favorito te está esperando</h2>
-                    <p>Entra al catálogo y empieza a explorar, o pon a prueba tus conocimientos en la Zona Gamer.</p>
-                    <div class="grupo-botones">
-                        <a class="btn btn-primario" href="catalogo.html">Abrir el catálogo</a>
-                        <a class="btn btn-secundario" href="trivia.html">Jugar la trivia</a>
+        <!-- Zona Gamer -->
+        <section class="inicio-zona" id="zona-gamer" aria-labelledby="inicio-zona-titulo">
+            <div class="contenedor inicio-zona-contenido">
+                <div data-revelar>
+                    <p class="inicio-antetitulo">Zona Gamer</p>
+                    <h2 id="inicio-zona-titulo">¿Cuánto sabes <span>de videojuegos?</span></h2>
+                    <p class="inicio-zona-texto">Ponte a prueba con la trivia de GameCodex: entrena a tu ritmo o compite por un lugar en la tabla.</p>
+
+                    <ul class="inicio-modos">
+                        <li class="inicio-modo">
+                            <span class="inicio-icono" aria-hidden="true"><svg class="inicio-svg"><use href="#ico-mando"/></svg></span>
+                            <div><h3>Modo práctica</h3><p>Elige 10, 20 o 30 preguntas y repasa las respuestas.</p></div>
+                        </li>
+                        <li class="inicio-modo">
+                            <span class="inicio-icono" aria-hidden="true"><svg class="inicio-svg"><use href="#ico-rayo"/></svg></span>
+                            <div><h3>Modo competitivo</h3><p>20 preguntas con tiempo oficial.</p></div>
+                        </li>
+                        <li class="inicio-modo">
+                            <span class="inicio-icono" aria-hidden="true"><svg class="inicio-svg"><use href="#ico-globo"/></svg></span>
+                            <div><h3>Clasificación global</h3><p>Compara tu récord con otros jugadores.</p></div>
+                        </li>
+                    </ul>
+
+                    <a class="btn inicio-btn inicio-btn-zona" href="trivia.html">Entrar a la trivia</a>
+                </div>
+
+                <div class="inicio-podio" data-revelar>
+                    <div class="inicio-trofeo" aria-hidden="true">
+                        <svg class="inicio-svg"><use href="#ico-trofeo"/></svg>
                     </div>
+                    <p class="inicio-total"><strong>120</strong> preguntas para demostrarlo</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Descubrimiento aleatorio -->
+        <section class="seccion inicio-azar" id="descubrir" aria-labelledby="inicio-azar-titulo">
+            <div class="contenedor">
+                <div class="inicio-portal" data-revelar>
+                    <span class="inicio-dado" aria-hidden="true"><svg class="inicio-svg"><use href="#ico-dado"/></svg></span>
+                    <div>
+                        <h2 id="inicio-azar-titulo">¿No sabes qué jugar?</h2>
+                        <p>Deja que el azar elija un título del catálogo y abre su ficha.</p>
+                    </div>
+                    <button type="button" class="btn btn-primario inicio-btn" id="inicio-sorpresa" hidden>Sorpréndeme</button>
+                    <a class="btn btn-primario inicio-btn" id="inicio-sorpresa-alterna" href="catalogo.html">Abrir el catálogo</a>
                 </div>
             </div>
         </section>

@@ -1,245 +1,636 @@
 /* ==========================================================================
-   GameCodex, index.css (HU-01)
+   GameCodex, index.css (HU-01, HU-03)
    Estilos de la página de inicio. Cargar después de base.css y menu.css.
-   Todas las clases llevan prefijo inicio- para no afectar a otras páginas.
+   Todo usa el prefijo inicio- o body[data-pagina="index"] para no afectar
+   a otras páginas.
    ========================================================================== */
 
-/* ---------- 1. Hero ---------- */
-.inicio-hero {
-  position: relative;
-  overflow: hidden;   /* el resplandor del collage no debe generar scroll horizontal */
-}
+/* ---------- 1. Comunes ---------- */
+.inicio-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 
-/* Cuadrícula tenue de fondo, solo decorativa */
-.inicio-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--color-border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
-  background-size: 48px 48px;
-  opacity: 0.3;
-  -webkit-mask-image: radial-gradient(ellipse at 70% 40%, var(--color-bg), transparent 70%);
-  mask-image: radial-gradient(ellipse at 70% 40%, var(--color-bg), transparent 70%);
-  pointer-events: none;
-}
+/* display: none de [hidden] frente a las clases que definen display */
+body[data-pagina="index"] [hidden] { display: none !important; }
 
-.inicio-hero-contenido {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: var(--espacio-7);
-  align-items: center;
+.inicio-svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-
-/* Etiqueta con el nombre del sitio sobre el título */
-.inicio-marca {
-  display: inline-flex;
-  align-items: center;
-  padding: var(--espacio-1) var(--espacio-4);
-  border: var(--borde);
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--color-surface) 80%, transparent);
-  font-family: var(--font-title);
-  font-size: var(--text-sm);
-  font-weight: var(--peso-semibold);
-  letter-spacing: 0.04em;
-}
-.inicio-marca::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  margin-right: var(--espacio-2);
-  border-radius: 50%;
-  background: var(--color-secondary);
-  box-shadow: 0 0 10px var(--color-secondary);
-}
-.inicio-marca span { color: var(--color-secondary); }
-
-.inicio-hero h1 {
-  margin-top: var(--espacio-4);
-  font-size: clamp(1.8rem, 6.4vw, 3.4rem);
-  line-height: 1.1;
-  overflow-wrap: break-word;
-}
-
-.inicio-hero .inicio-descripcion {
-  max-width: 520px;
-  font-size: 1.05rem;
-}
-
-/* Collage de portadas: tres imágenes superpuestas y ligeramente inclinadas */
-.inicio-collage {
-  position: relative;
-  width: 100%;
-  max-width: 520px;
-  margin-inline: auto;
-  aspect-ratio: 1 / 0.92;
-}
-.inicio-collage::before {
-  content: "";
-  position: absolute;
-  inset: 10% 5%;
-  border-radius: 50%;
-  background: var(--gradiente);
-  filter: blur(70px);
-  opacity: 0.35;
-}
-
-.inicio-portada {
-  position: absolute;
-  width: 64%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border: var(--borde);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-}
-.inicio-portada-1 { top: 2%; left: 0; transform: rotate(-6deg); }
-.inicio-portada-2 { top: 30%; right: 0; z-index: 1; transform: rotate(5deg); }
-.inicio-portada-3 { bottom: 2%; left: 14%; z-index: 2; width: 70%; transform: rotate(-2deg); }
-
-/* ---------- 2. Qué es GameCodex ---------- */
-.inicio-presentacion {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--espacio-7);
-  align-items: center;
-}
-.inicio-presentacion p { color: var(--color-text-muted); margin-top: var(--espacio-4); }
-
-.inicio-pilares { display: grid; gap: var(--espacio-4); }
-.inicio-pilar {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--espacio-4);
-  padding: var(--espacio-4);
-  background: var(--color-bg);
-  border: var(--borde);
-  border-radius: var(--radius);
-}
-.inicio-pilar h3 { margin-bottom: var(--espacio-1); }
-.inicio-pilar p { margin: 0; font-size: var(--text-sm); }
 
 /* Icono dentro de un recuadro con el color de la épica (--epica) */
 .inicio-icono {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--epica, var(--color-secondary)) 18%, transparent);
+  width: 48px;
+  height: 48px;
+  border: 1px solid color-mix(in srgb, var(--epica, var(--color-secondary)) 45%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--epica, var(--color-secondary)) 16%, transparent);
   color: var(--epica, var(--color-secondary));
 }
-.inicio-icono svg {
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+
+.inicio-antetitulo {
+  margin-bottom: var(--espacio-2);
+  color: var(--color-secondary);
+  font-family: var(--font-title);
+  font-size: var(--text-xs);
+  font-weight: var(--peso-semibold);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
 }
 
-/* ---------- 3. Secciones del sitio (cuadrícula tipo bento) ---------- */
-.inicio-secciones {
+.inicio-btn { padding: var(--espacio-3) var(--espacio-6); }
+.inicio-btn:hover { transform: translateY(-2px); }
+
+/* ---------- 2. Hero ---------- */
+.inicio-hero {
+  position: relative;
+  isolation: isolate;   /* sus capas no compiten con el menú */
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: min(720px, 92vh);
+  padding: var(--espacio-8) 0 calc(var(--espacio-8) + var(--espacio-6));
+}
+
+.inicio-fondo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+
+/* El fondo se funde con la página para que el hero no termine de golpe */
+.inicio-fondo::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 180px;
+  background: linear-gradient(transparent, var(--color-bg));
+}
+
+.inicio-halo {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  animation: inicio-derivar 16s ease-in-out infinite alternate;
+}
+.inicio-halo-morado {
+  top: -35vmax;
+  right: -20vmax;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-primary) 55%, transparent), transparent);
+}
+.inicio-halo-cian {
+  bottom: -45vmax;
+  left: -25vmax;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-secondary) 30%, transparent), transparent);
+  animation-delay: -8s;
+}
+
+/* Suelo en perspectiva. Esta versión estática queda como respaldo: js/index.js
+   la sustituye por una animada en <canvas> */
+.inicio-rejilla {
+  position: absolute;
+  right: -50%;
+  bottom: 0;
+  left: -50%;
+  height: 55%;
+  overflow: hidden;
+  transform: perspective(420px) rotateX(58deg);
+  transform-origin: bottom;
+  -webkit-mask-image: linear-gradient(transparent, #000 70%);
+  mask-image: linear-gradient(transparent, #000 70%);
+}
+.inicio-rejilla::before {
+  content: "";
+  position: absolute;
+  inset: -56px 0 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-secondary) 38%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 55%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+/* El canvas ya se dibuja en perspectiva y con su propio desvanecido */
+.inicio-rejilla-viva {
+  right: 0;
+  left: 0;
+  height: auto;
+  transform: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.inicio-rejilla-viva::before { content: none; }
+.inicio-rejilla-viva canvas { display: block; width: 100%; }
+
+.inicio-hero-contenido {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: var(--espacio-6);
+  align-items: center;
+}
+
+.inicio-hero-texto > * , .inicio-nombre, .inicio-eslogan { animation: inicio-entrar 0.8s ease both; }
+.inicio-hero-texto > h1 { animation: none; }
+
+.inicio-nombre {
+  display: block;
+  font-size: clamp(2.4rem, 5.6vw, 4.6rem);
+  font-weight: var(--peso-black);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.inicio-eslogan {
+  display: block;
+  margin-top: var(--espacio-3);
+  font-size: clamp(1rem, 2.4vw, 1.5rem);
+  font-weight: var(--peso-semibold);
+  animation-delay: 0.15s !important;
+}
+.inicio-descripcion {
+  max-width: 480px;
+  margin: var(--espacio-4) 0 var(--espacio-6);
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  animation-delay: 0.3s !important;
+}
+.inicio-hero-texto .grupo-botones { animation-delay: 0.45s; }
+
+/* Escena de portadas a distintas profundidades */
+.inicio-escena {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
+  aspect-ratio: 1 / 0.9;
+  animation: inicio-entrar 1s 0.2s ease both;
+}
+.inicio-capa {
+  position: absolute;
+  transition: translate 0.35s ease-out;
+}
+.inicio-capa > * { animation: inicio-flotar 7s ease-in-out infinite; }
+
+.inicio-capa-1 { top: 0; left: 0; width: 62%; opacity: 0.85; }
+.inicio-capa-2 { top: 25%; right: 0; z-index: 1; width: 60%; }
+.inicio-capa-3 { bottom: 0; left: 6%; z-index: 2; width: 74%; }
+.inicio-capa-2 > * { animation-delay: -2.4s; }
+.inicio-capa-3 > * { animation-delay: -4.8s; }
+
+.inicio-portada {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 45%, transparent);
+  border-radius: var(--radius);
+  box-shadow:
+    0 24px 50px color-mix(in srgb, var(--color-bg) 80%, transparent),
+    0 0 36px color-mix(in srgb, var(--color-primary) 45%, transparent);
+}
+
+.inicio-ficha-flotante { z-index: 3; }
+.inicio-ficha-flotante span {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid currentColor;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  box-shadow: 0 0 26px color-mix(in srgb, currentColor 45%, transparent);
+}
+.inicio-ficha-flotante .inicio-svg { width: 32px; height: 32px; }
+.inicio-ficha-mando { right: 6%; bottom: 8%; color: var(--color-secondary); }
+.inicio-ficha-trofeo { top: 6%; right: 12%; color: var(--color-accent); }
+
+/* Con la página fuera de la vista no se gasta batería animando */
+.inicio-pausado *, .inicio-pausado *::before { animation-play-state: paused !important; }
+
+/* ---------- 3. Estadísticas ---------- */
+.inicio-cifras {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 900px;
+  margin: calc(-1 * var(--espacio-7)) auto 0;
+  padding: var(--espacio-5) var(--espacio-3);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 55%, var(--color-border));
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--color-surface) 94%, transparent);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+/* flex-direction: la cifra se ve arriba, pero se lee después de su nombre */
+.inicio-cifra { display: flex; flex-direction: column-reverse; min-width: 0; }
+.inicio-cifra + .inicio-cifra { border-left: var(--borde); }
+.inicio-cifra dt {
+  color: var(--color-text-muted);
+  font-size: clamp(0.72rem, 2.4vw, var(--text-sm));
+  font-weight: var(--peso-medio);
+}
+.inicio-cifra dd {
+  background: var(--gradiente);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: var(--font-title);
+  font-size: clamp(1.7rem, 6vw, 3rem);
+  font-weight: var(--peso-black);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 4. Qué es GameCodex (compacto) ---------- */
+.inicio-que-es { padding: var(--espacio-8) 0 var(--espacio-6); }
+.inicio-presentacion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: var(--espacio-7);
+  align-items: center;
+}
+.inicio-presentacion > div > p { margin-top: var(--espacio-3); color: var(--color-text-muted); }
+
+.inicio-pilares { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.inicio-pilar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-3);
+  padding: 0 var(--espacio-3);
+  text-align: center;
+}
+.inicio-pilar + .inicio-pilar { border-left: var(--borde); }
+.inicio-pilar:nth-child(2) { --epica: var(--epic-4); }
+.inicio-pilar:nth-child(3) { --epica: var(--epic-6); }
+.inicio-pilar h3 { font-size: var(--text-base); }
+.inicio-pilar p { color: var(--color-text-muted); font-size: var(--text-sm); }
+
+/* ---------- 5. Destacados (HU-03) ---------- */
+.inicio-destacados {
+  background:
+    radial-gradient(800px 500px at 100% 0, color-mix(in srgb, var(--color-primary) 18%, transparent), transparent),
+    var(--color-surface);
+  /* Corte diagonal como separador */
+  clip-path: polygon(0 36px, 100% 0, 100% calc(100% - 36px), 0 100%);
+  padding: var(--espacio-8) 0;
+}
+.inicio-destacados-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--espacio-4);
+  margin-bottom: var(--espacio-6);
+}
+
+.inicio-lista {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--espacio-5);
+  padding: 0;
+  list-style: none;
+  transition: opacity 0.26s ease, transform 0.26s ease;
 }
+.inicio-lista.inicio-saliendo { opacity: 0; transform: translateY(12px); }
+.inicio-lista-aviso { grid-column: 1 / -1; color: var(--color-text-muted); }
+.inicio-item { display: flex; min-width: 0; }
+.inicio-renovada .inicio-item { animation: inicio-entrar 0.45s calc(var(--orden) * 60ms) ease both; }
 
-.inicio-seccion {
+.inicio-juego {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--espacio-3);
-  padding: var(--espacio-5);
-  border-top: 3px solid var(--epica);
+  width: 100%;
+  background: var(--color-bg);
 }
-.inicio-seccion h3 { font-size: 1.05rem; }
-.inicio-seccion p { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+.inicio-juego:hover,
+.inicio-juego:focus-within {
+  border-color: var(--color-secondary);
+  box-shadow: 0 10px 34px color-mix(in srgb, var(--color-secondary) 25%, transparent);
+  transform: translateY(-6px);
+}
+.inicio-juego-marco {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--color-surface-2);
+}
+.inicio-juego-marco img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.inicio-juego:hover img,
+.inicio-juego:focus-within img { transform: scale(1.08); }
+.inicio-juego-sin-imagen { color: var(--color-text-muted); font-size: var(--text-sm); }
 
+.inicio-juego-cuerpo { display: flex; flex: 1; flex-direction: column; align-items: flex-start; }
+.inicio-juego h3 { margin-bottom: var(--espacio-3); font-size: 1.02rem; overflow-wrap: anywhere; }
 /* El enlace del título se extiende a toda la tarjeta */
-.inicio-seccion h3 a { color: var(--color-text); text-decoration: none; }
-.inicio-seccion h3 a::after { content: ""; position: absolute; inset: 0; }
-.inicio-seccion h3 a:focus-visible { outline: none; }
-.inicio-seccion h3 a:focus-visible::after {
+.inicio-juego h3 a { color: var(--color-text); text-decoration: none; }
+.inicio-juego h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.inicio-juego h3 a:focus-visible { outline: none; }
+.inicio-juego h3 a:focus-visible::after {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: -3px;
+  border-radius: var(--radius);
+}
+.inicio-juego .inicio-juego-datos { margin: 0 0 var(--espacio-3); }
+.inicio-juego .inicio-juego-nota {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  margin: auto 0 0;
+  color: var(--color-text);
+}
+.inicio-pronto {
+  padding: 2px 10px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  color: var(--color-accent);
+  font-size: var(--text-xs);
+  font-weight: var(--peso-semibold);
+}
+
+/* ---------- 6. Explorar: un panel grande y una columna de accesos ---------- */
+.inicio-explorar { padding: var(--espacio-8) 0; }
+.inicio-mosaico {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-rows: repeat(4, auto);
+  gap: var(--espacio-4);
+}
+
+.inicio-destino {
+  --epica: var(--epic-2);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-4);
+  padding: var(--espacio-4) var(--espacio-7) var(--espacio-4) var(--espacio-5);
+  border: var(--borde);
+  border-left: 4px solid var(--epica);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(100deg, color-mix(in srgb, var(--epica) 14%, transparent), transparent 60%),
+    var(--color-surface);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+.inicio-destino:hover,
+.inicio-destino:focus-within {
+  border-color: var(--epica);
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--epica) 35%, transparent);
+  transform: translateX(6px);
+}
+/* Flecha a la derecha de cada acceso */
+.inicio-destino:not(.inicio-destino-principal)::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 5px);
+  right: var(--espacio-5);
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid var(--epica);
+  border-right: 2px solid var(--epica);
+  transform: rotate(45deg);
+}
+.inicio-destino h3 { font-size: 1rem; }
+.inicio-destino p { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+.inicio-destino h3 a { color: var(--color-text); text-decoration: none; }
+.inicio-destino h3 a::before { content: ""; position: absolute; inset: 0; z-index: 1; }
+.inicio-destino h3 a:focus-visible { outline: none; }
+.inicio-destino h3 a:focus-visible::before {
   outline: 2px solid var(--color-secondary);
   outline-offset: -4px;
   border-radius: var(--radius);
 }
 
-/* Texto guía al final de la tarjeta, con flecha dibujada en CSS */
-.inicio-seccion-guia {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--espacio-2);
-  margin-top: auto;
-  padding-top: var(--espacio-2);
-  color: var(--color-secondary);
-  font-size: var(--text-sm);
-  font-weight: var(--peso-semibold);
-}
-.inicio-seccion-guia::after {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-top: 2px solid currentColor;
-  border-right: 2px solid currentColor;
-  transform: rotate(45deg);
-  transition: transform var(--transition);
-}
-.inicio-seccion:hover .inicio-seccion-guia::after { transform: translateX(4px) rotate(45deg); }
+.inicio-destino-generos { --epica: var(--epic-4); }
+.inicio-destino-consolas { --epica: var(--epic-3); }
+.inicio-destino-recomendaciones { --epica: var(--epic-5); }
+.inicio-destino-favoritos { --epica: var(--color-danger); }
 
-/* Catálogo: tarjeta principal, ocupa 2 columnas */
-.inicio-seccion-principal {
-  grid-column: span 2;
+.inicio-destino-principal {
+  grid-row: 1 / -1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
   padding: var(--espacio-6);
+  border-left-width: 1px;
+  border-top: 4px solid var(--epica);
   background:
-    radial-gradient(420px 260px at 100% 100%, color-mix(in srgb, var(--epica) 22%, transparent), transparent),
+    radial-gradient(420px 320px at 100% 0, color-mix(in srgb, var(--epica) 35%, transparent), transparent),
     var(--color-surface);
 }
-.inicio-seccion-principal .inicio-icono { width: 56px; height: 56px; }
-.inicio-seccion-principal .inicio-icono svg { width: 30px; height: 30px; }
-.inicio-seccion-principal h3 { font-size: var(--text-h2); }
-.inicio-seccion-principal p { font-size: var(--text-base); max-width: 480px; }
-.inicio-seccion-principal:hover { background:
-    radial-gradient(420px 260px at 100% 100%, color-mix(in srgb, var(--epica) 30%, transparent), transparent),
-    var(--color-surface-2); }
+.inicio-destino-principal:hover,
+.inicio-destino-principal:focus-within { transform: translateY(-4px); }
+.inicio-destino-principal h3 { font-size: clamp(1.3rem, 3vw, var(--text-h2)); }
+.inicio-destino-principal p { max-width: 420px; font-size: var(--text-base); }
+.inicio-destino-principal .inicio-marca-agua {
+  position: absolute;
+  z-index: -1;
+  top: -20px;
+  right: -30px;
+  width: 260px;
+  height: 260px;
+  color: var(--epica);
+  stroke-width: 0.6;
+  opacity: 0.3;
+  transform: rotate(12deg);
+  transition: transform 0.6s ease;
+}
+.inicio-destino-principal:hover .inicio-marca-agua { transform: rotate(0) scale(1.08); }
+.inicio-guia { color: var(--color-secondary); font-size: var(--text-sm); font-weight: var(--peso-semibold); }
+.inicio-guia::after { content: " →"; }
 
-/* Color de cada sección (los mismos de las épicas del menú) */
-.inicio-seccion-catalogo { --epica: var(--epic-2); }
-.inicio-seccion-generos { --epica: var(--epic-4); }
-.inicio-seccion-consolas { --epica: var(--epic-4); }
-.inicio-seccion-recomendaciones { --epica: var(--epic-5); }
-.inicio-seccion-zona { --epica: var(--epic-6); }
+/* ---------- 7. Zona Gamer ---------- */
+.inicio-zona {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--espacio-8) 0;
+  background:
+    radial-gradient(700px 500px at 90% 20%, color-mix(in srgb, var(--epic-6) 45%, transparent), transparent),
+    radial-gradient(700px 500px at 0 100%, color-mix(in srgb, var(--color-secondary) 22%, transparent), transparent),
+    linear-gradient(120deg, color-mix(in srgb, var(--color-primary) 38%, var(--color-bg)), var(--color-bg) 75%);
+  border-block: 2px solid color-mix(in srgb, var(--epic-6) 60%, transparent);
+}
+/* Franjas diagonales decorativas */
+.inicio-zona::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(115deg,
+    transparent 0 46px,
+    color-mix(in srgb, var(--epic-6) 9%, transparent) 46px 48px);
+}
+.inicio-zona-contenido {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: var(--espacio-7);
+  align-items: center;
+}
+.inicio-zona .inicio-antetitulo { color: var(--color-accent); }
+.inicio-zona h2 { font-size: clamp(1.7rem, 4.6vw, 2.8rem); font-weight: var(--peso-black); }
+.inicio-zona h2 span {
+  display: block;
+  background: linear-gradient(90deg, var(--epic-6), var(--color-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.inicio-zona-texto { max-width: 520px; margin-top: var(--espacio-4); }
 
-/* ---------- 4. Cierre ---------- */
-.inicio-cierre {
-  padding: var(--espacio-7) var(--espacio-6);
+.inicio-modos { display: grid; gap: var(--espacio-3); margin: var(--espacio-5) 0 var(--espacio-6); padding: 0; }
+.inicio-modo {
+  --epica: var(--epic-6);
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-4);
+  max-width: 520px;
+  padding: var(--espacio-3) var(--espacio-4);
   border: var(--borde);
   border-radius: var(--radius);
-  text-align: center;
+  background: color-mix(in srgb, var(--color-bg) 70%, transparent);
+}
+.inicio-modo:nth-child(2) { --epica: var(--epic-5); }
+.inicio-modo:nth-child(3) { --epica: var(--color-secondary); }
+.inicio-modo h3 { font-size: 0.95rem; }
+.inicio-modo p { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+
+.inicio-btn-zona {
+  background: linear-gradient(90deg, var(--color-primary), var(--epic-6));
+  color: #fff;
+  box-shadow: 0 0 30px color-mix(in srgb, var(--epic-6) 55%, transparent);
+}
+.inicio-btn-zona:hover { color: #fff; box-shadow: 0 0 44px var(--epic-6); }
+
+.inicio-podio { text-align: center; }
+.inicio-trofeo {
+  display: grid;
+  place-items: center;
+  width: min(300px, 70vw);
+  aspect-ratio: 1;
+  margin: 0 auto var(--espacio-5);
+  border: 2px dashed color-mix(in srgb, var(--color-secondary) 50%, transparent);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--epic-6) 35%, transparent), transparent);
+}
+.inicio-trofeo .inicio-svg {
+  width: 56%;
+  height: 56%;
+  color: var(--color-accent);
+  stroke-width: 1.1;
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--color-accent) 70%, transparent));
+  animation: inicio-flotar 5s ease-in-out infinite;
+}
+.inicio-total { color: var(--color-text-muted); }
+.inicio-total strong {
+  display: block;
+  color: var(--color-text);
+  font-family: var(--font-title);
+  font-size: clamp(3rem, 9vw, 5rem);
+  font-weight: var(--peso-black);
+  line-height: 1;
+  text-shadow: 0 0 24px var(--epic-6);
+}
+
+/* ---------- 8. Descubrimiento aleatorio ---------- */
+.inicio-azar { padding: var(--espacio-8) 0; }
+.inicio-portal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-5);
+  padding: var(--espacio-6);
+  border: 2px solid transparent;
+  border-radius: 24px;
+  /* Borde con degradado */
   background:
-    radial-gradient(600px 240px at 50% 0, color-mix(in srgb, var(--color-primary) 35%, transparent), transparent),
+    linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+    var(--gradiente) border-box;
+  box-shadow: var(--shadow);
+}
+.inicio-portal > div { flex: 1 1 240px; }
+.inicio-portal p { margin-top: var(--espacio-2); color: var(--color-text-muted); }
+.inicio-dado {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+  background: var(--gradiente);
+  color: #fff;
+  transform: rotate(-10deg);
+  transition: transform 0.6s ease;
+}
+.inicio-dado .inicio-svg { width: 46px; height: 46px; }
+.inicio-portal:hover .inicio-dado { transform: rotate(350deg); }
+
+/* ---------- 9. Pie de página (solo en Inicio) ---------- */
+body[data-pagina="index"] .pie {
+  position: relative;
+  background:
+    radial-gradient(700px 260px at 50% 0, color-mix(in srgb, var(--color-primary) 20%, transparent), transparent),
     var(--color-surface);
 }
-.inicio-cierre p { max-width: 520px; margin: var(--espacio-3) auto var(--espacio-5); color: var(--color-text-muted); }
-.inicio-cierre .grupo-botones { justify-content: center; }
+body[data-pagina="index"] .pie::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--gradiente);
+}
 
-/* ---------- 5. Responsivo (900px tableta, 600px celular) ---------- */
+/* ---------- 10. Aparición al hacer scroll (la activa js/index.js) ---------- */
+/* Usa "translate" para no chocar con el transform de los efectos hover */
+.inicio-revelar { opacity: 0; translate: 0 28px; }
+.inicio-revelar.inicio-visible {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.6s ease, translate 0.6s ease,
+    transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+@keyframes inicio-entrar { from { opacity: 0; translate: 0 22px; } }
+@keyframes inicio-flotar { 50% { translate: 0 -12px; } }
+@keyframes inicio-derivar { to { transform: translate3d(-6vmax, 4vmax, 0) scale(1.12); } }
+/* ---------- 11. Responsivo (900px tableta, 600px celular) ---------- */
 @media (max-width: 900px) {
+  .inicio-hero { min-height: 0; padding-top: var(--espacio-7); }
   .inicio-hero-contenido,
-  .inicio-presentacion { grid-template-columns: minmax(0, 1fr); gap: var(--espacio-6); }
+  .inicio-presentacion,
+  .inicio-zona-contenido { grid-template-columns: minmax(0, 1fr); }
+  .inicio-hero-texto { text-align: center; }
+  .inicio-hero-texto .grupo-botones { justify-content: center; }
+  .inicio-descripcion { margin-inline: auto; }
+  .inicio-nombre { font-size: clamp(2.3rem, 11vw, 4.4rem); }
+  .inicio-escena { max-width: 520px; aspect-ratio: 1 / 0.82; }
 
-  .inicio-secciones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .inicio-seccion-principal { grid-column: 1 / -1; }
+  .inicio-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inicio-mosaico { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .inicio-destino-principal { grid-row: auto; min-height: 260px; }
 }
 
 @media (max-width: 600px) {
-  .inicio-secciones { grid-template-columns: minmax(0, 1fr); }
-  .inicio-seccion-principal { padding: var(--espacio-5); }
-  .inicio-cierre { padding: var(--espacio-6) var(--espacio-4); }
+  .inicio-ficha-flotante span { width: 48px; height: 48px; border-radius: 14px; }
+  .inicio-ficha-flotante .inicio-svg { width: 24px; height: 24px; }
+  .inicio-cifra dt { overflow-wrap: anywhere; }
+  .inicio-pilar { padding: 0 var(--espacio-2); }
+  .inicio-lista { grid-template-columns: minmax(0, 1fr); }
+  .inicio-btn { width: 100%; }
+  .inicio-destino:hover,
+  .inicio-destino:focus-within { transform: none; }
+  .inicio-portal { justify-content: center; text-align: center; }
+}
+
+/* ---------- 12. Movimiento reducido ---------- */
+/* base.css ya anula animaciones y transiciones; aquí se quitan los desplazamientos */
+@media (prefers-reduced-motion: reduce) {
+  .inicio-capa { translate: none !important; }
+  .inicio-juego:hover, .inicio-juego:focus-within,
+  .inicio-destino:hover, .inicio-destino:focus-within,
+  .inicio-btn:hover,
+  .inicio-juego:hover img, .inicio-juego:focus-within img { transform: none; }
+  .inicio-portal:hover .inicio-dado { transform: rotate(-10deg); }
 }
