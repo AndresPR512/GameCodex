@@ -103,7 +103,7 @@
 /* ---------- 4. Buscador (HU-05) ---------- */
 .buscador-campo {
   position: relative;
-  flex: 1;
+  flex: 2 1 260px;
   min-width: 200px;
   max-width: 560px;
 }
@@ -135,8 +135,8 @@
 .filtro-campo {
   display: flex;
   flex-direction: column;
-  flex: 1 1 200px;
-  max-width: 260px;
+  flex: 1 1 190px;
+  max-width: 240px;
 }
 .filtro-campo label { margin-bottom: var(--espacio-1); color: var(--color-text-muted); }
 
@@ -144,6 +144,8 @@
 .filtro-campo select { cursor: pointer; }
 .filtro-campo select:hover { background: var(--color-surface-2); }
 .filtro-campo option { background: var(--color-surface); color: var(--color-text); }
+/* HU-08: opciones que dejarían la lista vacía con los filtros actuales */
+.filtro-campo option:disabled { color: var(--color-text-muted); }
 
 /* Filtros activos (usan .chip.activo de base.css) */
 .catalogo-filtros-activos { margin-bottom: var(--espacio-5); }

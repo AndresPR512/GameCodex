@@ -92,9 +92,6 @@ a:hover { text-decoration: underline; }
 .encabezado-seccion { margin-bottom: var(--espacio-6); }
 .encabezado-seccion p { color: var(--color-text-muted); margin-top: var(--espacio-2); }
 
-/* Compensa el menú lateral fijo (280px). Se aplica al <main> de cada página. */
-.contenido-principal { margin-left: var(--sidebar-width); }
-
 /* Cuadrícula adaptable de tarjetas */
 .cuadricula {
   display: grid;
@@ -246,11 +243,6 @@ label { display: block; font-size: var(--text-sm); font-weight: var(--peso-medio
 .centrado { text-align: center; }
 
 /* ---------- 10. Responsivo ---------- */
-@media (max-width: 900px) {
-  /* El menú lateral se oculta: el contenido ocupa todo el ancho */
-  .contenido-principal { margin-left: 0; }
-}
-
 @media (max-width: 600px) {
   .contenedor { padding: 0 var(--espacio-4); }
   .seccion { padding: var(--espacio-6) 0; }

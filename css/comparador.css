@@ -1,0 +1,172 @@
+/* ==========================================================================
+   GameCodex — comparador.css (HU-15)
+   Estilos propios del comparador de plataformas de consolas.html.
+   Lo común está en base.css. Todos los valores salen de variables.css.
+   ========================================================================== */
+
+/* ---------- 1. Controles ---------- */
+.comparador-controles {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--espacio-4);
+  align-items: end;
+  margin-bottom: var(--espacio-4);
+}
+
+.comparador-campo label { display: block; margin-bottom: var(--espacio-1); }
+.comparador-campo select { width: 100%; cursor: pointer; }
+.comparador-campo option:disabled { color: var(--color-text-muted); }
+
+.comparador-cambiar { white-space: nowrap; cursor: pointer; }
+
+/* Casilla "solo diferencias" y resumen */
+.comparador-opciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  margin-bottom: var(--espacio-4);
+}
+.comparador-diferencias {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  margin: 0;
+  cursor: pointer;
+}
+.comparador-diferencias input { width: 1.1rem; height: 1.1rem; accent-color: var(--color-primary); cursor: pointer; }
+.comparador-resumen { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+
+/* ---------- 2. Tabla de comparación ---------- */
+.comparador-resultado.actualizado { animation: comparador-aparece 0.5s ease both; }
+
+.comparador-tabla {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: var(--borde);
+  border-radius: var(--radius);
+}
+
+.comparador-tabla th,
+.comparador-tabla td {
+  padding: var(--espacio-3) var(--espacio-4);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: var(--borde);
+}
+.comparador-tabla tbody tr:last-child th,
+.comparador-tabla tbody tr:last-child td { border-bottom: 0; }
+
+/* Encabezado: cada columna lleva el color de su plataforma */
+.comparador-tabla thead th {
+  background: var(--color-surface-2);
+  border-top: 3px solid transparent;
+}
+.comparador-columna { border-top-color: var(--acento); }
+.comparador-icono { margin-right: var(--espacio-2); }
+.comparador-nombre {
+  color: var(--acento);
+  font-family: var(--font-title);
+  font-size: var(--text-h3);
+  font-weight: var(--peso-bold);
+}
+.comparador-esquina { color: var(--color-text-muted); font-size: var(--text-sm); font-weight: var(--peso-medio); }
+
+/* Primera columna: nombre de la característica */
+.comparador-etiqueta {
+  width: 24%;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--peso-semibold);
+}
+.comparador-tabla td { width: 38%; font-size: var(--text-sm); }
+
+.comparador-tabla tbody tr { transition: background var(--transition); }
+.comparador-tabla tbody tr:hover { background: var(--color-surface-2); }
+
+/* Filas donde las dos plataformas coinciden */
+.comparador-tabla tr.igual td { color: var(--color-text-muted); }
+.comparador-igual {
+  display: inline-block;
+  margin-left: var(--espacio-2);
+  padding: 0 var(--espacio-2);
+  border: 1px solid var(--color-success);
+  border-radius: var(--radius-pill);
+  color: var(--color-success);
+  font-size: var(--text-xs);
+  font-weight: var(--peso-semibold);
+}
+
+/* Ver solo diferencias */
+.comparador-resultado.solo-diferencias tr.igual { display: none; }
+
+/* ---------- 3. Fuentes y aviso ---------- */
+.comparador-nota { margin-top: var(--espacio-4); color: var(--color-text-muted); font-size: var(--text-sm); }
+.comparador-fuentes { margin-top: var(--espacio-3); color: var(--color-text-muted); font-size: var(--text-sm); }
+.comparador-fuentes summary { cursor: pointer; color: var(--color-secondary); }
+.comparador-fuentes ul { margin: var(--espacio-2) 0 0; padding-left: var(--espacio-5); display: grid; gap: var(--espacio-1); }
+
+/* ---------- 4. Botón en cada tarjeta de plataforma ---------- */
+.plataforma-comparar {
+  align-self: flex-start;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--peso-medio);
+}
+.plataforma-comparar:hover { text-decoration: underline; }
+
+/* ---------- 5. Animación ---------- */
+@keyframes comparador-aparece {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 6. Responsivo ---------- */
+@media (max-width: 600px) {
+  .comparador-controles { grid-template-columns: 1fr; }
+  .comparador-cambiar { width: 100%; }
+
+  /* La tabla pasa a tarjetas: cada característica es un bloque con las dos plataformas lado a lado */
+  .comparador-tabla,
+  .comparador-tabla tbody { display: block; }
+  .comparador-tabla thead { display: none; }
+
+  .comparador-tabla tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: var(--borde);
+  }
+  .comparador-tabla tbody tr:last-child { border-bottom: 0; }
+  .comparador-tabla tr.igual { display: grid; }
+  .comparador-resultado.solo-diferencias tr.igual { display: none; }
+
+  .comparador-tabla th,
+  .comparador-tabla td { border-bottom: 0; width: auto; }
+  .comparador-etiqueta { grid-column: 1 / -1; padding-bottom: 0; }
+  .comparador-tabla td { padding-top: var(--espacio-2); }
+
+  /* El nombre de la plataforma aparece sobre cada dato, con su color */
+  .comparador-tabla td::before {
+    content: attr(data-etiqueta);
+    display: block;
+    margin-bottom: var(--espacio-1);
+    color: var(--acento);
+    font-size: var(--text-xs);
+    font-weight: var(--peso-bold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+}
+
+/* ---------- 7. Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .comparador-resultado.actualizado { animation: none; }
+  .comparador-tabla tbody tr { transition: none; }
+}

@@ -14,8 +14,17 @@
     <!-- Fondo decorativo: necesita js/juegos.js antes de js/trivia-fondo.js. -->
     <script src="js/juegos.js" defer></script>
     <script src="js/trivia-fondo.js" defer></script>
-    <!-- El banco de preguntas debe cargarse antes que la lógica. -->
+    <!-- Configuración, banco de preguntas y modo práctica (local, sin red): antes que la lógica. -->
+    <script src="js/trivia-config.js" defer></script>
     <script src="js/trivia-preguntas.js" defer></script>
+    <script src="js/trivia-practica.js" defer></script>
+    <!-- Modo competitivo: cliente de Supabase y proveedor. Sin configuración quedan inactivos y no usan la red. -->
+    <script src="js/trivia-api.js" defer></script>
+    <script src="js/trivia-competitivo.js" defer></script>
+    <!-- Cronómetro, resultados (HU-20) y clasificación global; antes que la lógica. -->
+    <script src="js/trivia-cronometro.js" defer></script>
+    <script src="js/trivia-resultados.js" defer></script>
+    <script src="js/trivia-ranking.js" defer></script>
     <script src="js/trivia.js" defer></script>
 </head>
 <body data-pagina="trivia">
@@ -38,13 +47,61 @@
                     <!-- Pantalla inicial -->
                     <div id="trivia-inicio" class="trivia-pantalla">
                         <h2 class="trivia-titulo">¿Cuánto sabes de videojuegos?</h2>
-                        <p class="trivia-texto">
+
+                        <!-- Modo de juego. El competitivo se deshabilita si Supabase no está configurado. -->
+                        <fieldset class="trivia-selector">
+                            <legend class="trivia-selector-titulo">Elige cómo jugar</legend>
+                            <div class="trivia-modos">
+                                <label class="trivia-modo">
+                                    <input class="trivia-modo-radio" type="radio" name="trivia-modo" value="practica" checked>
+                                    <span class="trivia-modo-tarjeta">
+                                        <svg class="trivia-modo-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                            <path d="M4 19.5V5a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2v.5zM4 19.5A2 2 0 0 0 6 21h12v-3M9 7h6M9 11h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        <span class="trivia-modo-nombre">Práctica</span>
+                                        <span class="trivia-modo-detalle">10, 20 o 30 preguntas. Aprende a tu ritmo, sin registro.</span>
+                                    </span>
+                                </label>
+                                <label class="trivia-modo">
+                                    <input id="trivia-modo-competitivo" class="trivia-modo-radio" type="radio" name="trivia-modo" value="competitivo" aria-describedby="trivia-competitivo-estado">
+                                    <span class="trivia-modo-tarjeta">
+                                        <svg class="trivia-modo-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                            <path d="M7 4h10v4a5 5 0 0 1-10 0V4zM7 6H4v1a4 4 0 0 0 3.5 4M17 6h3v1a4 4 0 0 1-3.5 4M12 13v4M8 21h8M9.5 17h5l.5 4h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        <span class="trivia-modo-nombre">Competitivo</span>
+                                        <span class="trivia-modo-detalle">20 preguntas, tiempo oficial y clasificación global.</span>
+                                        <span id="trivia-competitivo-estado" class="trivia-modo-estado" hidden>No disponible por ahora</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </fieldset>
+
+                        <!-- Número de preguntas (solo práctica) -->
+                        <fieldset id="trivia-cantidades" class="trivia-selector trivia-selector--cantidad">
+                            <legend class="trivia-selector-titulo">Número de preguntas</legend>
+                            <div class="trivia-cantidades">
+                                <label class="trivia-cantidad"><input type="radio" name="trivia-cantidad" value="10" checked><span>10</span></label>
+                                <label class="trivia-cantidad"><input type="radio" name="trivia-cantidad" value="20"><span>20</span></label>
+                                <label class="trivia-cantidad"><input type="radio" name="trivia-cantidad" value="30"><span>30</span></label>
+                            </div>
+                        </fieldset>
+
+                        <p id="trivia-descripcion" class="trivia-texto">
                             Cada partida tiene <strong><span data-trivia-total>10</span> preguntas</strong> al azar,
                             con 4 opciones y una sola respuesta correcta. Después de contestar verás si acertaste
                             y, cuando haya, una explicación breve.
                         </p>
+                        <p id="trivia-descripcion-competitiva" class="trivia-texto" hidden>
+                            <strong>20 preguntas</strong> elegidas por el servidor (6 fáciles, 8 medias y 6 difíciles).
+                            El servidor corrige y mide el <strong>tiempo oficial</strong>; al terminar podrás registrar
+                            tu apodo en la clasificación global.
+                        </p>
                         <div id="trivia-aviso" class="trivia-aviso" role="status" hidden></div>
-                        <button id="trivia-comenzar" class="btn btn-primario trivia-boton" type="button">Comenzar trivia</button>
+                        <div id="trivia-inicio-mensaje" class="trivia-aviso trivia-aviso--error" role="alert" hidden></div>
+                        <div class="trivia-inicio-acciones">
+                            <button id="trivia-comenzar" class="btn btn-primario trivia-boton" type="button">Comenzar trivia</button>
+                            <button id="trivia-ver-ranking" class="btn btn-secundario trivia-boton" type="button" aria-controls="trivia-ranking" hidden>Ver clasificación</button>
+                        </div>
                         <noscript><p class="trivia-texto">La trivia necesita JavaScript activado para funcionar.</p></noscript>
                     </div>
 
@@ -52,7 +109,19 @@
                     <div id="trivia-partida" class="trivia-pantalla" hidden>
                         <div class="trivia-progreso">
                             <div class="trivia-progreso-cabecera">
-                                <p id="trivia-progreso-texto" class="trivia-progreso-texto">Pregunta 1 de 10</p>
+                                <div class="trivia-progreso-info">
+                                    <p id="trivia-progreso-texto" class="trivia-progreso-texto">Pregunta 1 de 10</p>
+                                    <span id="trivia-modo-chip" class="trivia-modo-chip" hidden>Competitivo</span>
+                                    <!-- Cronómetro informativo (sin límite de tiempo). role="timer" no anuncia cada segundo. -->
+                                    <p id="trivia-reloj" class="trivia-reloj" role="timer" data-estado="pausado">
+                                        <svg class="trivia-reloj-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                            <circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+                                            <path d="M12 9v4l2.5 2.5M10 2h4M12 2v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        <span class="trivia-reloj-etiqueta">Tiempo</span>
+                                        <time id="trivia-reloj-tiempo" class="trivia-reloj-tiempo" datetime="PT0S">00:00</time>
+                                    </p>
+                                </div>
                                 <!-- Música de fondo: aria-pressed="true" significa que está activada. -->
                                 <button id="trivia-musica" class="trivia-musica" type="button" aria-pressed="true" aria-label="Música">
                                     <svg class="trivia-musica-icono trivia-musica-icono--on" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -81,20 +150,102 @@
                         <!-- Siempre presente (aunque esté vacía) para que el lector de pantalla anuncie el resultado. -->
                         <div id="trivia-retro" class="trivia-retro" role="status" aria-live="polite" aria-atomic="true"></div>
 
+                        <!-- Problemas de conexión o de la partida competitiva (sin detalles técnicos). -->
+                        <div id="trivia-incidencia" class="trivia-incidencia" role="alert" hidden>
+                            <p id="trivia-incidencia-texto" class="trivia-incidencia-texto"></p>
+                            <div class="trivia-incidencia-acciones">
+                                <button id="trivia-reintentar" class="btn btn-primario" type="button">Reintentar</button>
+                                <button id="trivia-abandonar" class="btn btn-secundario" type="button">Volver al inicio</button>
+                            </div>
+                        </div>
+
                         <div class="trivia-acciones">
                             <button id="trivia-siguiente" class="btn btn-primario trivia-boton" type="button" disabled>Siguiente pregunta</button>
                         </div>
                     </div>
 
-                    <!-- Pantalla final -->
+                    <!-- Pantalla final (HU-20): la rellena js/trivia-resultados.js -->
                     <div id="trivia-final" class="trivia-pantalla" hidden>
                         <p class="trivia-epica trivia-epica-final">Partida terminada</p>
                         <h2 id="trivia-final-titulo" class="trivia-titulo" tabindex="-1">Trivia completada</h2>
-                        <p id="trivia-final-resumen" class="trivia-resumen"></p>
-                        <button id="trivia-reiniciar" class="btn btn-primario trivia-boton" type="button">Jugar otra vez</button>
+                        <!-- Puntuación, porcentaje y valoración -->
+                        <div id="trivia-resultados" class="trivia-resultados"></div>
+                        <p id="trivia-nota-oficial" class="trivia-nota" hidden>
+                            Resultado oficial: el servidor corrigió tus respuestas y midió el tiempo. Incluye la latencia
+                            de la conexión, por eso puede diferir un poco del cronómetro de la partida.
+                        </p>
+
+                        <!-- Registro en la clasificación global (solo competitivo) -->
+                        <section id="trivia-registro" class="trivia-registro" aria-labelledby="trivia-registro-titulo" hidden>
+                            <h3 id="trivia-registro-titulo" class="trivia-registro-titulo">Entra en la clasificación global</h3>
+                            <form id="trivia-registro-form" class="trivia-registro-form" novalidate>
+                                <label for="trivia-apodo" class="trivia-registro-etiqueta">Tu apodo</label>
+                                <div class="trivia-registro-fila">
+                                    <input id="trivia-apodo" class="trivia-registro-campo" name="apodo" type="text" maxlength="12"
+                                        autocomplete="nickname" spellcheck="false" required
+                                        aria-describedby="trivia-apodo-ayuda trivia-registro-mensaje">
+                                    <button id="trivia-registrar" class="btn btn-primario" type="submit">Registrar</button>
+                                </div>
+                                <p id="trivia-apodo-ayuda" class="trivia-registro-ayuda">De 3 a 12 caracteres: letras, números, espacios, guion o guion bajo.</p>
+                                <p id="trivia-registro-mensaje" class="trivia-registro-mensaje" role="status" aria-live="polite"></p>
+                            </form>
+                            <div id="trivia-registro-exito" class="trivia-registro-exito" tabindex="-1" hidden>
+                                <p id="trivia-registro-posicion" class="trivia-registro-posicion"></p>
+                                <p id="trivia-registro-detalle" class="trivia-registro-detalle"></p>
+                            </div>
+                        </section>
+
+                        <div class="trivia-final-acciones">
+                            <button id="trivia-reiniciar" class="btn btn-primario trivia-boton" type="button">Jugar otra vez</button>
+                            <button id="trivia-cambiar-modo" class="btn btn-secundario trivia-boton" type="button">Cambiar modo</button>
+                            <button id="trivia-final-ranking" class="btn btn-secundario trivia-boton" type="button" aria-controls="trivia-ranking" hidden>Ver clasificación</button>
+                        </div>
+                        <!-- Revisar respuestas: una tarjeta desplegable por pregunta -->
+                        <section id="trivia-revision" class="trivia-revision" aria-labelledby="trivia-revision-titulo"></section>
                     </div>
 
                 </div>
+
+                <!-- Clasificación global (HU-20 ampliada). Se carga solo al abrirla o al elegir el modo competitivo. -->
+                <section id="trivia-ranking" class="tarjeta tarjeta-fija trivia-tarjeta trivia-ranking" aria-labelledby="trivia-ranking-titulo" tabindex="-1" hidden>
+                    <div class="trivia-ranking-cabecera">
+                        <div>
+                            <p class="trivia-epica">Clasificación global</p>
+                            <h2 id="trivia-ranking-titulo" class="trivia-ranking-titulo">Salón de la fama</h2>
+                        </div>
+                        <div class="trivia-ranking-vistas" role="group" aria-label="Vista de la clasificación">
+                            <button type="button" class="trivia-ranking-vista" data-vista="top" aria-pressed="true">TOP 10</button>
+                            <button type="button" class="trivia-ranking-vista" data-vista="general" aria-pressed="false">General</button>
+                        </div>
+                    </div>
+                    <p id="trivia-ranking-propio" class="trivia-ranking-propio" hidden></p>
+                    <div id="trivia-ranking-buscador" class="trivia-ranking-buscador" hidden>
+                        <label for="trivia-ranking-busqueda" class="trivia-ranking-etiqueta">Buscar apodo</label>
+                        <input id="trivia-ranking-busqueda" class="trivia-registro-campo" type="search" maxlength="30"
+                            autocomplete="off" spellcheck="false" placeholder="Escribe un apodo…">
+                    </div>
+                    <p id="trivia-ranking-estado" class="trivia-ranking-estado" role="status" aria-live="polite"></p>
+                    <button id="trivia-ranking-reintentar" class="btn btn-secundario trivia-ranking-reintentar" type="button" hidden>Reintentar</button>
+                    <div class="trivia-ranking-envoltura">
+                        <table class="trivia-ranking-tabla" aria-describedby="trivia-ranking-estado">
+                            <caption id="trivia-ranking-leyenda" class="sr-only">Clasificación global: TOP 10</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="trivia-ranking-col-pos">Puesto</th>
+                                    <th scope="col">Apodo</th>
+                                    <th scope="col" class="trivia-ranking-col-num">Aciertos</th>
+                                    <th scope="col" class="trivia-ranking-col-num">Tiempo</th>
+                                </tr>
+                            </thead>
+                            <tbody id="trivia-ranking-cuerpo"></tbody>
+                        </table>
+                    </div>
+                    <nav id="trivia-ranking-paginas" class="trivia-ranking-paginas" aria-label="Páginas de la clasificación" hidden>
+                        <button id="trivia-ranking-anterior" class="btn btn-secundario" type="button">Anterior</button>
+                        <span id="trivia-ranking-pagina" class="trivia-ranking-pagina">Página 1 de 1</span>
+                        <button id="trivia-ranking-siguiente" class="btn btn-secundario" type="button">Siguiente</button>
+                    </nav>
+                </section>
 
                 <!-- Control del fondo animado; js/trivia-fondo.js lo muestra si el fondo se crea. -->
                 <div class="trivia-fondo-control">

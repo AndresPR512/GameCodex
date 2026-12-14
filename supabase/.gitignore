@@ -1,0 +1,11 @@
+# Supabase
+.branches
+.temp
+
+# Banco competitivo y otros archivos que no deben publicarse
+privado/
+
+# dotenvx
+.env.keys
+.env.local
+.env.*.local
