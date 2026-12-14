@@ -1,2 +1,17 @@
 node_modules/
 .vscode/
+
+# Credenciales locales
+.env
+.env.*
+
+# Resultados de pruebas y mediciones
+coverage/
+*.log
+*.report.html
+*.report.json
+
+# Archivos temporales del sistema
+.DS_Store
+Thumbs.db
+*.tmp

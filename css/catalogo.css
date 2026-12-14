@@ -160,3 +160,13 @@
   .filtro-campo { max-width: none; }
   .catalogo-herramientas > .btn { flex-basis: 100%; }
 }
+
+/* Guarda el sitio de la franja de portadas hasta que catalogo-franja.js la dibuje
+   (misma altura que .pp-franja) */
+@media (scripting: enabled) {
+  #contenido-principal:not(:has(> .pp-franja))::before {
+    content: "";
+    display: block;
+    height: clamp(340px, 62vh, 640px);
+  }
+}

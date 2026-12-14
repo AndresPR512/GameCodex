@@ -216,7 +216,8 @@ function mostrarPortada(estado, juego) {
     }
   });
 
-  imagen.src = juego.imagen;
+  // Miniatura de 640 px: la tarjeta nunca se muestra mucho más ancha
+  imagen.src = juego.imagen.replace("img/juegos/", "img/juegos/mini/");
   estado.portada.appendChild(imagen);
 }
 
@@ -351,6 +352,9 @@ function rotarPortadas() {
     // Solo cambian las tarjetas visibles (no filtradas ni fuera de pantalla) y sin interacción
     if (estado.pausado || estado.cambiando || estado.candidatos.length < 2) return;
     if (tarjeta.classList.contains("oculto") || !tarjeta.classList.contains("visible")) return;
+    // "visible" solo marca que ya entró una vez: se mira dónde está ahora
+    const caja = tarjeta.getBoundingClientRect();
+    if (caja.bottom < 0 || caja.top > window.innerHeight) return;
 
     // Pequeño desfase para que no cambien todas a la vez
     setTimeout(function () {

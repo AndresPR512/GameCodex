@@ -8,6 +8,36 @@
 /* Tipografías (Google Fonts): Orbitron para títulos, Poppins para textos */
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Poppins:wght@400;500;600&display=swap');
 
+/* Respaldos con las medidas de las fuentes web: mientras cargan, el texto ocupa
+   casi lo mismo y la página no salta al llegar Orbitron y Poppins. */
+@font-face {
+  font-family: 'Poppins respaldo';
+  src: local('Arial');
+  font-weight: 100 500;
+  size-adjust: 112.5%;
+  ascent-override: 93.3%;
+  descent-override: 31.1%;
+  line-gap-override: 8.9%;
+}
+@font-face {
+  font-family: 'Poppins respaldo';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600 900;
+  size-adjust: 106.3%;
+  ascent-override: 98.8%;
+  descent-override: 32.9%;
+  line-gap-override: 9.4%;
+}
+@font-face {
+  font-family: 'Orbitron respaldo';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600 900;
+  size-adjust: 117.5%;
+  ascent-override: 86%;
+  descent-override: 20.4%;
+  line-gap-override: 0%;
+}
+
 :root {
   /* ---------- Colores base ---------- */
   --color-bg: #0B0E1A;            /* fondo principal */
@@ -38,8 +68,8 @@
   --gradiente: linear-gradient(135deg, #7C3AED, #22D3EE);
 
   /* ---------- Tipografía ---------- */
-  --font-title: 'Orbitron', sans-serif;
-  --font-body: 'Poppins', sans-serif;
+  --font-title: 'Orbitron', 'Orbitron respaldo', sans-serif;
+  --font-body: 'Poppins', 'Poppins respaldo', sans-serif;
 
   --text-h1: 2.5rem;
   --text-h2: 1.8rem;

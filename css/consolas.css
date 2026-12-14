@@ -611,3 +611,9 @@
   .plataforma-card:hover .plataforma-visual img { transform: none; transition: none; }
   .plataforma-card.por-revelar { opacity: 1; transform: none; }
 }
+
+/* Mientras carga la escena 3D el banner ya ocupa la pantalla, como cuando se
+   activa: así las plataformas de abajo no saltan. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .escena:not(.activa) .escena-fija { min-height: 100vh; }
+}
