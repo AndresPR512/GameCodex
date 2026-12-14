@@ -41,7 +41,7 @@
       titulo: "Descubrir recomendaciones",
       enlaces: [
         { texto: "Tops y recomendaciones", archivo: "recomendaciones.html", pagina: "recomendaciones", fase: "mvp" },
-        { texto: "Curiosidades", archivo: "curiosidades.html", pagina: "curiosidades", fase: "backlog" }
+        { texto: "Curiosidades", archivo: "curiosidades.html", pagina: "curiosidades", fase: "mvp" }
       ]
     },
     {
