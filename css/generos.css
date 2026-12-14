@@ -49,8 +49,39 @@
 }
 
 /* ---------- 2. Filtros ---------- */
-.generos-filtros { margin-bottom: var(--espacio-6); }
+.generos-filtros { margin-bottom: var(--espacio-6); align-content: flex-start; }
+.generos-filtros.animando { overflow: hidden; } /* mientras se pliega o despliega */
 .generos-filtros .chip { transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease; }
+
+/* "Mostrar más géneros": va justo debajo de los chips */
+.generos-filtros:has(+ .generos-mas-filtros) { margin-bottom: var(--espacio-3); }
+.generos-mas-filtros {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+  margin-bottom: var(--espacio-6);
+  padding: var(--espacio-2) var(--espacio-4);
+  background: transparent;
+  border: 1px solid var(--epic-4);
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: var(--peso-semibold);
+  transition: background-color 0.3s ease;
+}
+.generos-mas-filtros:hover { background: color-mix(in srgb, var(--epic-4) 20%, transparent); }
+.generos-mas-filtros svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: var(--epic-4);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s ease;
+}
+.generos-mas-filtros[aria-expanded="true"] svg { transform: rotate(180deg); }
 
 /* ---------- 3. Tarjeta de género ---------- */
 .genero-card {
@@ -277,7 +308,8 @@
 /* ---------- 6. Responsivo ---------- */
 @media (max-width: 600px) {
   .generos-lista { grid-template-columns: 1fr; }
-  .generos-filtros { margin-bottom: var(--espacio-5); }
+  .generos-filtros .chip { padding: var(--espacio-2) var(--espacio-3); }
+  .generos-mas-filtros { display: flex; width: 100%; margin-bottom: var(--espacio-5); }
 }
 
 /* ---------- 7. Movimiento reducido: sin animaciones ---------- */
