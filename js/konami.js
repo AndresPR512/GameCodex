@@ -31,6 +31,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!mandoVirtual || !ledEstado || !estadoSecuencia) return;
 
+  const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
+
   let indiceActual = 0;
   let desbloqueado = false;
   let trucosRenderizados = false;
@@ -53,9 +55,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!trucosRenderizados) {
       const fragmento = document.createDocumentFragment();
-      TRUCOS_DATOS.forEach((truco) => {
+      TRUCOS_DATOS.forEach((truco, indice) => {
         const card = document.createElement("article");
         card.className = "tarjeta-truco";
+        card.style.setProperty("--orden", indice); // entrada escalonada (curiosidades.css)
         const tieneImagen = typeof truco.imagen === "string" && truco.imagen.trim() !== "";
         const mediaHtml = tieneImagen
           ? `<div class="truco-media">
@@ -64,7 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
                  alt="Referencia visual de ${truco.juego}"
                  class="truco-imagen"
                  loading="lazy"
-                 onerror="const p=this.src.replace(/\.(jpg|jpeg|png|webp)$/i,'');if(!this.dataset.ext){this.dataset.ext='1';this.src=p+'.png';}else if(this.dataset.ext==='1'){this.dataset.ext='2';this.src=p+'.webp';}else if(this.dataset.ext==='2'){this.dataset.ext='3';this.src=p+'.jpg';}else{this.closest('.truco-media').remove();}"
+                 onerror="this.closest('.truco-media').remove()"
                />
              </div>`
           : "";
@@ -90,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     salaTrucos.hidden = false;
     salaTrucos.classList.remove("oculta");
-    salaTrucos.scrollIntoView({ behavior: "smooth", block: "start" });
+    salaTrucos.scrollIntoView({ behavior: reducirMovimiento.matches ? "auto" : "smooth", block: "start" });
   }
 
   function reiniciarSecuencia(mensaje = "Esperando entrada...", limpiarLed = true) {
@@ -160,29 +163,37 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  const MAPA_TECLAS = {
+    ArrowUp: "UP",
+    ArrowDown: "DOWN",
+    ArrowLeft: "LEFT",
+    ArrowRight: "RIGHT",
+    b: "B",
+    B: "B",
+    a: "A",
+    A: "A"
+  };
+
+  // El código también se puede teclear en cualquier parte de la página, sin
+  // quitarle las teclas al buscador ni impedir el desplazamiento con las flechas.
   document.addEventListener("keydown", (e) => {
-    const tag = document.activeElement ? document.activeElement.tagName : "";
-    if (tag === "INPUT" || tag === "TEXTAREA" || e.ctrlKey || e.metaKey || e.altKey) {
-      return;
-    }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target instanceof Element && e.target.closest("input, textarea, select, [contenteditable]")) return;
 
-    const mapaTeclas = {
-      ArrowUp: "UP",
-      ArrowDown: "DOWN",
-      ArrowLeft: "LEFT",
-      ArrowRight: "RIGHT",
-      b: "B",
-      B: "B",
-      a: "A",
-      A: "A"
-    };
-
-    const entrada = mapaTeclas[e.key];
+    const entrada = MAPA_TECLAS[e.key];
     if (!entrada) return;
 
-    if (e.key.startsWith("Arrow")) {
+    // Las flechas solo dejan de desplazar la página con el foco en el control
+    const enElMando = mandoVirtual.contains(document.activeElement);
+    if (enElMando && !desbloqueado && e.key.startsWith("Arrow")) {
       e.preventDefault();
     }
+
+    // Mantener una tecla pulsada cuenta una sola vez
+    if (e.repeat) return;
+    // Fuera del control, una flecha suelta al leer no enciende la luz roja
+    if (!enElMando && indiceActual === 0 && entrada !== SECUENCIA_KONAMI[0]) return;
+
     procesarEntrada(entrada);
   });
 });

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Curiosidades gamer de GameCodex: 40 datos sobre historia, términos, personajes, desarrollo y cultura, más el bonus del código Konami y sala de trucos." />
   <title>Curiosidades | GameCodex</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/variables.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/menu.css" />
@@ -36,7 +37,7 @@
       <div class="contenedor">
         <aside class="curio-aviso">
           <p>
-            <strong>Archivo de curiosidades (HU-18).</strong> Filtra por palabra clave o salta
+            <strong>Archivo de curiosidades.</strong> Filtra por palabra clave o salta
             directamente a cualquiera de las cinco categorías temáticas antes del bonus del código Konami.
           </p>
         </aside>
@@ -50,7 +51,7 @@
               placeholder="Buscar curiosidad (ej. Metroid, Game Boy, Tetris, Kirby...)"
             />
           </div>
-          <span id="contador-resultados" class="contador-resultados">Mostrando 40 curiosidades</span>
+          <span id="contador-resultados" class="contador-resultados" role="status">Mostrando 40 curiosidades</span>
         </div>
 
         <!-- Chips de acceso rápido por categoría -->
@@ -59,7 +60,7 @@
     </section>
 
     <!-- Secciones por categoría de curiosidades: curiosidades.js las dibuja aquí -->
-    <div id="curio-lista" aria-live="polite"></div>
+    <div id="curio-lista"></div>
 
     <!-- Bonus: el código Konami + control virtual -->
     <section id="bonus-konami" class="seccion" aria-labelledby="titulo-konami">
@@ -112,11 +113,11 @@
           <aside class="control-wrapper" aria-label="Control virtual para ingresar el código Konami">
             <figure class="konami-banner-media">
               <img
-                src="img/curiosidades/konami.jpg"
+                src="img/curiosidades/konami.webp"
                 alt="Referencia visual del código Konami"
                 class="konami-banner-img"
                 loading="lazy"
-                onerror="const p=this.src.replace(/\.(jpg|jpeg|png|webp)$/i,'');if(!this.dataset.ext){this.dataset.ext='1';this.src=p+'.png';}else if(this.dataset.ext==='1'){this.dataset.ext='2';this.src=p+'.webp';}else if(this.dataset.ext==='2'){this.dataset.ext='3';this.src=p+'.jpg';}else{this.closest('.konami-banner-media').remove();}"
+                onerror="this.closest('.konami-banner-media').remove()"
               />
             </figure>
 
@@ -168,6 +169,7 @@
             </div>
           </aside>
         </div>
+      </div>
       </section>
 
       <!-- Sala de trucos desbloqueable con el código Konami -->
