@@ -26,6 +26,15 @@ html.menu-abierto body { overflow: visible; }
 body { display: flex; flex-direction: column; }
 body > main { flex: 1 0 auto; }
 
+/* Guarda el sitio del header hasta que menu.js lo inserte, para que nada salte */
+@media (scripting: enabled) {
+  body:not(:has(> .barra-superior))::before {
+    content: "";
+    flex-shrink: 0;
+    height: var(--menu-alto-barra);
+  }
+}
+
 /* ---------- 2. Header ---------- */
 .barra-superior {
   position: sticky;
