@@ -1,4 +1,4 @@
-// GameCodex, HU-02: menú de navegación y pie de página compartidos.
+// GameCodex, HU-02: header, menú móvil y pie de página compartidos.
 // Se carga con defer en todas las páginas. Todo va dentro de una función
 // para no chocar con las variables globales de otros archivos (generos.js, etc.).
 
@@ -6,60 +6,41 @@
   "use strict";
 
   // ---------- 1. Datos de la navegación ----------
-  // Un grupo por épica del User Story Map (el color sale de --epic-N en CSS).
-  // fase "mvp" = enlace activo; "v2" y "backlog" se muestran deshabilitados.
-  // Sin "archivo" el ítem es solo informativo (las fichas necesitan ?id=).
-  const grupos = [
-    {
-      titulo: "Conocer GameCodex",
-      enlaces: [
-        { texto: "Inicio", archivo: "index.html", pagina: "index", fase: "mvp" }
-      ]
-    },
-    {
-      titulo: "Explorar videojuegos",
-      enlaces: [
-        { texto: "Catálogo", archivo: "catalogo.html", pagina: "catalogo", fase: "mvp" }
-      ]
-    },
-    {
-      titulo: "Consultar videojuegos",
-      enlaces: [
-        { texto: "Fichas de videojuegos", pagina: "ficha", fase: "mvp", nota: "Elige un juego en el catálogo" },
-        { texto: "Favoritos", archivo: "favoritos.html", pagina: "favoritos", fase: "mvp" },
-        { texto: "Galería", archivo: "galeria.html", pagina: "galeria", fase: "backlog" }
-      ]
-    },
-    {
-      titulo: "Aprender sobre videojuegos",
-      enlaces: [
-        { texto: "Géneros", archivo: "generos.html", pagina: "generos", fase: "mvp" },
-        { texto: "Consolas y plataformas", archivo: "consolas.html", pagina: "consolas", fase: "mvp" }
-      ]
-    },
-    {
-      titulo: "Descubrir recomendaciones",
-      enlaces: [
-        { texto: "Tops y recomendaciones", archivo: "recomendaciones.html", pagina: "recomendaciones", fase: "mvp" },
-        { texto: "Curiosidades", archivo: "curiosidades.html", pagina: "curiosidades", fase: "backlog" }
-      ]
-    },
-    {
-      titulo: "Participar en la Zona Gamer",
-      enlaces: [
-        { texto: "Trivia gamer", archivo: "trivia.html", pagina: "trivia", fase: "mvp" }
-      ]
-    }
-  ];
+  // De aquí salen el header, el menú móvil y los enlaces del pie.
+  // "pagina" coincide con el data-pagina del <body>.
+  // "tambien": otras páginas que marcan este enlace como sección actual.
+  // "disponible: false" oculta el enlace en los tres sitios.
+  const inicio = { pagina: "index", texto: "Inicio", archivo: "index.html", icono: "inicio" };
+  const catalogo = { pagina: "catalogo", texto: "Catálogo", archivo: "catalogo.html", icono: "catalogo", tambien: ["ficha"] };
+  const favoritos = { pagina: "favoritos", texto: "Favoritos", archivo: "favoritos.html", icono: "corazon" };
+  const trivia = { pagina: "trivia", texto: "Jugar trivia", textoPie: "Trivia gamer", archivo: "trivia.html", icono: "mando" };
+
+  // Un grupo se ve como desplegable en el header y como bloque en el menú móvil
+  const aprender = {
+    texto: "Aprender",
+    enlaces: [
+      { pagina: "generos", texto: "Géneros de videojuegos", corto: "Géneros", archivo: "generos.html",
+        icono: "generos", descripcion: "Acción, aventura, rol y más." },
+      { pagina: "consolas", texto: "Consolas y plataformas", corto: "Consolas", archivo: "consolas.html",
+        icono: "consolas", descripcion: "Dónde jugar y qué ofrece cada una." }
+    ]
+  };
+  const descubrir = {
+    texto: "Descubrir",
+    enlaces: [
+      { pagina: "recomendaciones", texto: "Tops y recomendaciones", archivo: "recomendaciones.html",
+        icono: "trofeo", descripcion: "Encuentra tu próximo juego." },
+      // HU-18: cuando curiosidades.html tenga contenido, cambiar a "disponible: true"
+      { pagina: "curiosidades", texto: "Curiosidades", archivo: "curiosidades.html",
+        icono: "bombilla", descripcion: "Historias y datos del mundo gamer.", disponible: false }
+    ]
+  };
 
   const eslogan = "Tu enciclopedia gamer";
   const integrantes = ["Andrés Paredes", "Adrian Rosales", "Juan Jaramillo", "Eric Núñez", "Mario González"];
 
-  // Etiqueta que se muestra junto a las páginas que aún no están disponibles
-  const etiquetasFase = {
-    v2: { texto: "V2", clase: "etiqueta-v2" },
-    backlog: { texto: "Backlog", clase: "etiqueta-backlog" }
-  };
+  // Desde este ancho se muestra el header completo (el mismo corte que usa menu.css)
+  const consultaEscritorio = window.matchMedia("(min-width: 960px)");
 
   // data-pagina del <body> indica en qué sección estamos
   const paginaActual = document.body.dataset.pagina || "";
@@ -74,13 +55,75 @@
     return elemento;
   }
 
+  // Trazos de los iconos (cuadrícula de 24x24, mismo estilo que los de Inicio)
+  const trazos = {
+    inicio: "M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10",
+    catalogo: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+    generos: "M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5",
+    consolas: "M3 4h18v12H3zM8 20h8M12 16v4",
+    trofeo: "M8 4h8v6a4 4 0 0 1-8 0V4ZM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 14v4M8 20h8M10 18h4",
+    bombilla: "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z",
+    corazon: "M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 6.6a4.5 4.5 0 0 1 8 2.9C20 15.4 12 20 12 20Z",
+    mando: "M7 7h10a5 5 0 0 1 5 5v1a5 5 0 0 1-8.5 3.5h-3A5 5 0 0 1 2 13v-1a5 5 0 0 1 5-5ZM7 10.5v4M5 12.5h4M16 11.500h.01M18.5 14h.01",
+    flecha: "m6 9 6 6 6-6"
+  };
+
+  // Icono SVG decorativo (los lectores de pantalla lo ignoran)
+  function crearIcono(nombre) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("class", "nav-icono nav-icono-" + nombre);
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    const trazo = document.createElementNS(ns, "path");
+    trazo.setAttribute("d", trazos[nombre]);
+    svg.appendChild(trazo);
+    return svg;
+  }
+
   // Logotipo "GameCodex" con "Codex" resaltado, enlazado al inicio
-  function crearLogo(clase) {
-    const logo = crear("a", clase, "Game");
+  function crearLogo(clase, conMarca) {
+    const logo = crear("a", clase);
     logo.href = "index.html";
     logo.setAttribute("aria-label", "GameCodex, ir al inicio");
-    logo.appendChild(crear("span", "", "Codex"));
+    const nombre = crear("span", "logo-nombre", "Game");
+    nombre.appendChild(crear("span", "logo-resalte", "Codex"));
+    if (conMarca) {
+      const marca = crear("span", "logo-marca", "G");
+      marca.setAttribute("aria-hidden", "true");
+      logo.appendChild(marca);
+    }
+    logo.appendChild(nombre);
     return logo;
+  }
+
+  // Enlaces de un grupo que se pueden mostrar
+  function disponibles(grupo) {
+    return grupo.enlaces.filter(function (item) { return item.disponible !== false; });
+  }
+
+  // ¿El enlace corresponde a la página abierta o a su sección?
+  function esSeccionActual(item) {
+    return item.pagina === paginaActual || Boolean(item.tambien && item.tambien.indexOf(paginaActual) !== -1);
+  }
+
+  // Enlace con el estado activo ya puesto
+  function crearEnlace(item, clase, texto) {
+    const enlace = crear("a", clase, texto);
+    enlace.href = item.archivo;
+    if (esSeccionActual(item)) {
+      enlace.classList.add("activo");
+      // "page" solo si es exactamente esta página; en una ficha, Catálogo es la sección
+      enlace.setAttribute("aria-current", item.pagina === paginaActual ? "page" : "true");
+    }
+    return enlace;
+  }
+
+  function enElemento(etiqueta, clase, hijo) {
+    const elemento = crear(etiqueta, clase);
+    elemento.appendChild(hijo);
+    return elemento;
   }
 
   // Botones y enlaces del panel que pueden recibir foco en este momento
@@ -90,65 +133,122 @@
     });
   }
 
-  // ---------- 3. Construcción del menú ----------
+  // ---------- 3. Header de escritorio ----------
 
-  // Un ítem de la lista: enlace, página no disponible o ítem informativo
-  function crearItem(item) {
-    const esEnlace = Boolean(item.archivo) && item.fase === "mvp";
-    const elemento = crear(esEnlace ? "a" : "span", esEnlace ? "menu-enlace" : "menu-enlace menu-enlace-inactivo");
+  const desplegables = [];
 
-    if (esEnlace) elemento.href = item.archivo;
-    if (item.pagina === paginaActual) {
-      elemento.classList.add("activo");
-      elemento.setAttribute("aria-current", "page");
-    }
-
-    const texto = crear("span", "menu-texto");
-    texto.appendChild(crear("span", "", item.texto));
-    if (item.nota) texto.appendChild(crear("span", "menu-nota", item.nota));
-    elemento.appendChild(texto);
-
-    // V2 y Backlog: etiqueta visible y aviso para lectores de pantalla
-    const fase = etiquetasFase[item.fase];
-    if (fase) {
-      elemento.appendChild(crear("span", "etiqueta-fase " + fase.clase, fase.texto));
-      elemento.appendChild(crear("span", "sr-only", "(próximamente)"));
-    }
-
-    const li = crear("li");
-    li.appendChild(elemento);
-    return li;
+  function ponerDesplegable(desplegable, abierto) {
+    desplegable.item.classList.toggle("abierto", abierto);
+    desplegable.boton.setAttribute("aria-expanded", abierto ? "true" : "false");
   }
 
-  // Un grupo desplegable. El grupo de la página actual empieza abierto.
-  function crearGrupo(grupo, numero) {
-    const idLista = "menu-grupo-" + numero;
-    const abierto = grupo.enlaces.some(function (item) { return item.pagina === paginaActual; });
+  function cerrarDesplegables() {
+    desplegables.forEach(function (desplegable) { ponerDesplegable(desplegable, false); });
+  }
 
-    const li = crear("li", "menu-grupo" + (abierto ? " abierto" : ""));
-    li.style.setProperty("--epica", "var(--epic-" + numero + ")");
+  // Tarjeta con icono, título y descripción dentro de un desplegable
+  function crearOpcion(item) {
+    const enlace = crearEnlace(item, "barra-opcion barra-opcion-" + item.pagina);
+    enlace.appendChild(enElemento("span", "barra-opcion-icono", crearIcono(item.icono)));
+    const texto = crear("span", "barra-opcion-texto");
+    texto.appendChild(crear("span", "barra-opcion-titulo", item.texto));
+    texto.appendChild(crear("span", "barra-opcion-descripcion", item.descripcion));
+    enlace.appendChild(texto);
+    return enElemento("li", "", enlace);
+  }
 
-    const boton = crear("button", "menu-grupo-boton");
+  function crearDesplegable(grupo, numero) {
+    const idPanel = "barra-grupo-" + numero;
+    const item = crear("li", "barra-grupo");
+
+    const boton = crear("button", "barra-enlace barra-grupo-boton");
     boton.type = "button";
-    boton.setAttribute("aria-expanded", abierto ? "true" : "false");
-    boton.setAttribute("aria-controls", idLista);
-    boton.appendChild(crear("span", "menu-punto"));
-    boton.appendChild(crear("span", "", grupo.titulo));
+    boton.setAttribute("aria-expanded", "false");
+    boton.setAttribute("aria-controls", idPanel);
+    boton.appendChild(crear("span", "", grupo.texto));
+    if (disponibles(grupo).some(esSeccionActual)) {
+      boton.classList.add("activo");
+      boton.appendChild(crear("span", "sr-only", "(sección actual)"));
+    }
+    boton.appendChild(crearIcono("flecha"));
+
+    const lista = crear("ul", "barra-opciones");
+    disponibles(grupo).forEach(function (enlace) { lista.appendChild(crearOpcion(enlace)); });
+    const panel = enElemento("div", "barra-desplegable", lista);
+    panel.id = idPanel;
+
+    const desplegable = { item: item, boton: boton };
+    desplegables.push(desplegable);
+
     boton.addEventListener("click", function () {
-      const ahoraAbierto = li.classList.toggle("abierto");
-      boton.setAttribute("aria-expanded", ahoraAbierto ? "true" : "false");
+      const abrirlo = !item.classList.contains("abierto");
+      cerrarDesplegables();
+      ponerDesplegable(desplegable, abrirlo);
+    });
+    // Se cierra al salir con Tab. Sin relatedTarget no se cierra: Safari no enfoca
+    // los enlaces al hacer clic y el desplegable desaparecería antes de navegar.
+    item.addEventListener("focusout", function (evento) {
+      if (evento.relatedTarget && !item.contains(evento.relatedTarget)) ponerDesplegable(desplegable, false);
     });
 
-    const lista = crear("ul", "menu-enlaces");
-    grupo.enlaces.forEach(function (item) { lista.appendChild(crearItem(item)); });
+    item.appendChild(boton);
+    item.appendChild(panel);
+    return item;
+  }
 
-    const sublista = crear("div", "menu-sublista");
-    sublista.id = idLista;
-    sublista.appendChild(lista);
+  // Header: logo, enlaces principales, favoritos, trivia y botón del menú móvil
+  function construirBarra() {
+    const nav = crear("nav", "barra-nav");
+    nav.setAttribute("aria-label", "Navegación principal");
+    const lista = crear("ul", "barra-lista");
+    [inicio, catalogo].forEach(function (item) {
+      lista.appendChild(enElemento("li", "", crearEnlace(item, "barra-enlace", item.texto)));
+    });
+    [aprender, descubrir].forEach(function (grupo, i) {
+      if (disponibles(grupo).length) lista.appendChild(crearDesplegable(grupo, i + 1));
+    });
+    nav.appendChild(lista);
 
-    li.appendChild(boton);
-    li.appendChild(sublista);
-    return li;
+    const acciones = crear("div", "barra-acciones");
+    const enlaceFavoritos = crearEnlace(favoritos, "barra-enlace barra-favoritos");
+    enlaceFavoritos.appendChild(crearIcono(favoritos.icono));
+    enlaceFavoritos.appendChild(crear("span", "", favoritos.texto));
+    const enlaceTrivia = crearEnlace(trivia, "boton-trivia");
+    enlaceTrivia.appendChild(crearIcono(trivia.icono));
+    enlaceTrivia.appendChild(crear("span", "", trivia.texto));
+    acciones.appendChild(enlaceFavoritos);
+    acciones.appendChild(enlaceTrivia);
+
+    const boton = crear("button", "menu-boton");
+    boton.type = "button";
+    boton.setAttribute("aria-label", "Menú de navegación");
+    boton.setAttribute("aria-expanded", "false");
+    boton.setAttribute("aria-controls", "menu-lateral");
+    for (let i = 0; i < 3; i++) boton.appendChild(crear("span", "menu-boton-linea"));
+
+    const contenido = crear("div", "barra-contenido");
+    contenido.appendChild(boton);
+    contenido.appendChild(crearLogo("menu-logo", true));
+    contenido.appendChild(nav);
+    contenido.appendChild(acciones);
+
+    document.body.prepend(enElemento("header", "barra-superior", contenido));
+    return boton;
+  }
+
+  // ---------- 4. Menú móvil ----------
+
+  function crearFilaPanel(item) {
+    const enlace = crearEnlace(item, "panel-enlace");
+    enlace.appendChild(crearIcono(item.icono));
+    enlace.appendChild(crear("span", "", item.corto || item.texto));
+    return enElemento("li", "", enlace);
+  }
+
+  function crearListaPanel(items) {
+    const lista = crear("ul", "panel-lista");
+    items.forEach(function (item) { lista.appendChild(crearFilaPanel(item)); });
+    return lista;
   }
 
   // Rellena el <nav id="menu-lateral"> y devuelve su botón de cerrar
@@ -160,35 +260,30 @@
     botonCerrar.setAttribute("aria-label", "Cerrar menú");
 
     const cabecera = crear("div", "menu-cabecera");
-    cabecera.appendChild(crearLogo("menu-logo"));
+    cabecera.appendChild(crearLogo("menu-logo", true));
     cabecera.appendChild(botonCerrar);
-
-    const lista = crear("ul", "menu-grupos");
-    grupos.forEach(function (grupo, i) { lista.appendChild(crearGrupo(grupo, i + 1)); });
-
     panel.appendChild(cabecera);
-    panel.appendChild(crear("p", "menu-eslogan", eslogan));
-    panel.appendChild(lista);
+    panel.appendChild(crearListaPanel([inicio, catalogo, favoritos]));
+
+    // Los grupos se muestran abiertos, con su título
+    [aprender, descubrir].forEach(function (grupo, i) {
+      if (!disponibles(grupo).length) return;
+      const titulo = crear("p", "panel-titulo", grupo.texto);
+      titulo.id = "panel-grupo-" + (i + 1);
+      const lista = crearListaPanel(disponibles(grupo));
+      lista.setAttribute("aria-labelledby", titulo.id);
+      panel.appendChild(titulo);
+      panel.appendChild(lista);
+    });
+
+    const enlaceTrivia = crearEnlace(trivia, "boton-trivia panel-trivia");
+    enlaceTrivia.appendChild(crearIcono(trivia.icono));
+    enlaceTrivia.appendChild(crear("span", "", trivia.texto));
+    panel.appendChild(enlaceTrivia);
     return botonCerrar;
   }
 
-  // Barra superior con la hamburguesa; devuelve el botón de abrir
-  function construirBarra() {
-    const boton = crear("button", "menu-boton");
-    boton.type = "button";
-    boton.setAttribute("aria-label", "Menú de navegación");
-    boton.setAttribute("aria-expanded", "false");
-    boton.setAttribute("aria-controls", "menu-lateral");
-    for (let i = 0; i < 3; i++) boton.appendChild(crear("span", "menu-boton-linea"));
-
-    const barra = crear("header", "barra-superior");
-    barra.appendChild(boton);
-    barra.appendChild(crearLogo("menu-logo"));
-    document.body.prepend(barra);
-    return boton;
-  }
-
-  // ---------- 4. Comportamiento: abrir, cerrar y teclado ----------
+  // ---------- 5. Comportamiento: abrir, cerrar y teclado ----------
   function iniciarMenu() {
     const panel = document.getElementById("menu-lateral");
     if (!panel) return;
@@ -226,14 +321,25 @@
     botonCerrar.addEventListener("click", function () { cerrar(true); });
     fondo.addEventListener("click", function () { cerrar(true); });
 
+    // Clic fuera de un desplegable: se cierra
+    document.addEventListener("click", function (evento) {
+      desplegables.forEach(function (desplegable) {
+        if (!desplegable.item.contains(evento.target)) ponerDesplegable(desplegable, false);
+      });
+    });
+
     // Escape cierra; Tab y Shift+Tab se quedan dentro del panel mientras está abierto
     document.addEventListener("keydown", function (evento) {
-      if (!abierto) return;
       if (evento.key === "Escape") {
+        desplegables.forEach(function (desplegable) {
+          if (!desplegable.item.classList.contains("abierto")) return;
+          if (desplegable.item.contains(document.activeElement)) desplegable.boton.focus({ preventScroll: true });
+          ponerDesplegable(desplegable, false);
+        });
         cerrar(true);
         return;
       }
-      if (evento.key !== "Tab") return;
+      if (!abierto || evento.key !== "Tab") return;
 
       const lista = enfocables(panel);
       const primero = lista[0];
@@ -249,13 +355,21 @@
       }
     });
 
+    // Al cruzar entre móvil y escritorio no debe quedar nada abierto ni bloqueado
+    consultaEscritorio.addEventListener("change", function () {
+      cerrar(false);
+      cerrarDesplegables();
+    });
+
     // Al volver con "Atrás" el navegador puede restaurar la página con el menú abierto
     window.addEventListener("pageshow", function (evento) {
-      if (evento.persisted) cerrar(false);
+      if (!evento.persisted) return;
+      cerrar(false);
+      cerrarDesplegables();
     });
   }
 
-  // ---------- 5. Pie de página ----------
+  // ---------- 6. Pie de página ----------
 
   // Columna del pie con título y una lista
   function crearColumna(titulo, lista) {
@@ -272,22 +386,15 @@
     pie.classList.add("pie");
 
     const marca = crear("div", "pie-marca");
-    marca.appendChild(crearLogo("pie-logo"));
+    marca.appendChild(crearLogo("pie-logo", false));
     marca.appendChild(crear("p", "pie-eslogan", eslogan));
 
-    // Enlaces rápidos: salen de la misma lista que el menú (solo páginas con enlace)
+    // Enlaces rápidos: salen de los mismos datos que el header
     const enlaces = crear("ul", "pie-lista");
-    grupos.forEach(function (grupo) {
-      grupo.enlaces.forEach(function (item) {
-        if (!item.archivo || item.fase !== "mvp") return;
-        const enlace = crear("a", item.pagina === paginaActual ? "activo" : "", item.texto);
-        enlace.href = item.archivo;
-        if (item.pagina === paginaActual) enlace.setAttribute("aria-current", "page");
-        const li = crear("li");
-        li.appendChild(enlace);
-        enlaces.appendChild(li);
+    [inicio, catalogo].concat(disponibles(aprender), disponibles(descubrir), [favoritos, trivia])
+      .forEach(function (item) {
+        enlaces.appendChild(enElemento("li", "", crearEnlace(item, "", item.textoPie || item.texto)));
       });
-    });
 
     const equipo = crear("ul", "pie-lista");
     integrantes.forEach(function (nombre) { equipo.appendChild(crear("li", "", nombre)); });
@@ -308,7 +415,7 @@
     pie.appendChild(contenedor);
   }
 
-  // ---------- 6. Inicio ----------
+  // ---------- 7. Inicio ----------
   iniciarMenu();
   iniciarPie();
 })();
