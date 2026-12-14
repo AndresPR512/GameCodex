@@ -10,7 +10,9 @@
   const lista = document.getElementById("reco-lista");
   if (!lista) return;
 
-  const AUTOR_POR_DEFECTO = "Equipo GameCodex";
+  const FIRMA_POR_DEFECTO = "Recomendación del equipo GameCodex";
+  // Las opiniones más largas se muestran recortadas con un botón "Leer más"
+  const LARGO_MAXIMO = 260;
 
   // ---------- Utilidades ----------
   // Crea un elemento usando textContent (los datos nunca se insertan como HTML).
@@ -21,8 +23,46 @@
     return el;
   }
 
-  function buscarJuego(id) {
-    return juegos.find(function (j) { return j.id === id; });
+  function normalizar(texto) {
+    return String(texto || "").trim().toLowerCase();
+  }
+
+  // Busca el juego por id y comprueba que el nombre coincida. Si el catálogo
+  // cambió de ids, lo busca por nombre para no mostrar un juego equivocado.
+  function buscarJuego(item) {
+    const porId = juegos.find(function (j) { return j.id === item.juegoId; });
+    if (porId && (!item.juego || normalizar(porId.nombre) === normalizar(item.juego))) {
+      return porId;
+    }
+    if (item.juego) {
+      const porNombre = juegos.find(function (j) { return normalizar(j.nombre) === normalizar(item.juego); });
+      if (porNombre) {
+        console.warn("Recomendaciones: \"" + item.juego + "\" cambió de id en juegos.js (ahora es " + porNombre.id + "). Actualiza juegoId en recomendaciones-datos.js.");
+        return porNombre;
+      }
+    }
+    return null;
+  }
+
+  // ---------- Opinión del equipo (con "Leer más" si es larga) ----------
+  function crearOpinion(texto) {
+    const contenedor = crear("div", "reco-opinion");
+    const parrafo = crear("p", "reco-motivo", texto);
+    contenedor.appendChild(parrafo);
+
+    if (texto.length > LARGO_MAXIMO) {
+      parrafo.classList.add("reco-motivo-corto");
+      const boton = crear("button", "reco-leer-mas", "Leer más");
+      boton.type = "button";
+      boton.setAttribute("aria-expanded", "false");
+      boton.addEventListener("click", function () {
+        const abierto = parrafo.classList.toggle("reco-motivo-corto") === false;
+        boton.textContent = abierto ? "Leer menos" : "Leer más";
+        boton.setAttribute("aria-expanded", abierto ? "true" : "false");
+      });
+      contenedor.appendChild(boton);
+    }
+    return contenedor;
   }
 
   // ---------- Tarjeta de un juego recomendado ----------
@@ -67,9 +107,9 @@
     });
     cuerpo.appendChild(generos);
 
-    // Opinión del equipo
-    cuerpo.appendChild(crear("p", "reco-motivo", item.motivo));
-    cuerpo.appendChild(crear("p", "reco-autor", "Opinión de: " + (item.autor || AUTOR_POR_DEFECTO)));
+    // Opinión del equipo y quién la firma
+    cuerpo.appendChild(crearOpinion(item.motivo));
+    cuerpo.appendChild(crear("p", "reco-autor", item.firma || FIRMA_POR_DEFECTO));
 
     tarjeta.appendChild(cuerpo);
     return tarjeta;
@@ -83,22 +123,15 @@
 
     const contenedor = crear("div", "contenedor");
 
-    const encabezado = crear("div", "encabezado-seccion");
-    const titulo = crear("h2", "", top.titulo);
-    titulo.id = top.id + "-titulo";
-    encabezado.appendChild(titulo);
-    if (top.descripcion) encabezado.appendChild(crear("p", "", top.descripcion));
-    contenedor.appendChild(encabezado);
-
     // <ol> si es un top con posiciones; <ul> si es una selección
     const grupo = crear(top.ranking ? "ol" : "ul", "cuadricula reco-grupo");
     let posicion = 0;
 
     top.items.forEach(function (item) {
-      const juego = buscarJuego(item.juegoId);
+      const juego = buscarJuego(item);
       if (!juego) {
-        // Si el id no existe en el catálogo se omite el juego sin romper la página
-        console.warn("Recomendaciones: no existe el juego con id " + item.juegoId + " en juegos.js");
+        // Si el juego no existe en el catálogo se omite sin romper la página
+        console.warn("Recomendaciones: no se encontró \"" + (item.juego || item.juegoId) + "\" en juegos.js");
         return;
       }
       posicion += 1;
@@ -107,6 +140,19 @@
       grupo.appendChild(elemento);
     });
 
+    const encabezado = crear("div", "encabezado-seccion");
+    const titulo = crear("h2", "", top.titulo);
+    titulo.id = top.id + "-titulo";
+    encabezado.appendChild(titulo);
+    if (top.descripcion) encabezado.appendChild(crear("p", "", top.descripcion));
+    // "8 juegos · Selección sin orden" (o "Lista numerada" en los tops)
+    encabezado.appendChild(crear(
+      "p",
+      "reco-meta",
+      posicion + (posicion === 1 ? " juego" : " juegos") + " · " + (top.ranking ? "Lista numerada" : "Selección sin orden")
+    ));
+
+    contenedor.appendChild(encabezado);
     contenedor.appendChild(grupo);
     seccion.appendChild(contenedor);
     return seccion;
